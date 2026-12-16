@@ -3,7 +3,7 @@
 Costs $0: ffprobe + Pillow + plain rules. A post with any error is held (logged, not sent);
 warnings are logged and the post still goes out.
 
-  python social/qc.py output/social/20261216/tiktok-1216-1830.mp4 --service tiktok --text "caption"
+  python social/social_qc.py output/social/20261216/tiktok-1216-1830.mp4 --service tiktok --text "caption"
 """
 from __future__ import annotations
 

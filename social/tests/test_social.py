@@ -94,7 +94,7 @@ def test_guess_niche_from_pipeline_subjects():
 
 
 # ---- QC agent ----
-import qc as Q  # noqa: E402
+import social_qc as Q  # noqa: E402
 
 
 def _video(tmp_path, size="1080x1920", secs=5, color="0x4B1A6B", noise=True):

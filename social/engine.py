@@ -24,7 +24,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(1, str(HERE.parent))
 
 import content as C  # noqa: E402
-import qc as Q  # noqa: E402
+import social_qc as Q  # noqa: E402
 import render as R  # noqa: E402
 
 PIPELINE = HERE.parent

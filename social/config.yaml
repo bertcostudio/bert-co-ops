@@ -53,7 +53,7 @@ video_formats:
 repeat_days: 14          # don't feature the same product on the same channel again within this many days
 pin_repeat_days: 30
 
-# QC agent (social/qc.py): every post is checked before Buffer. Errors hold the post, warnings just log.
+# QC agent (social/social_qc.py): every post is checked before Buffer. Errors hold the post, warnings just log.
 qc:
   live_links: true       # HEAD-check product links in live runs
 
