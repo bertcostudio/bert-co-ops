@@ -215,6 +215,8 @@ def cmd_run(args) -> None:
         slots = C.open_slots(cfg, name, real_log, now())
         if dry:
             slots = slots[:2]
+        if cfg.get("max_new_per_channel"):
+            slots = slots[:int(cfg["max_new_per_channel"])]
         for when in slots:
             if ch["kind"] == "video":
                 plan = video_plan(cfg, hooks, products, real_log, name, rnd, when)
@@ -250,8 +252,12 @@ def cmd_run(args) -> None:
                 row["dry"] = True
                 print(f"[dry] {name} {when:%a %H:%M} UTC {plan['format']} -> {path.name}")
             else:
-                url, gid = B.host_on_shopify(path, plan.get("hook") or plan.get("title", ""))
-                asset = B.upload_from_url(url, path.name, org)
+                gid = None
+                if cfg.get("hosting") == "shopify":
+                    url, gid = B.host_on_shopify(path, plan.get("hook") or plan.get("title", ""))
+                    asset = B.upload_from_url(url, path.name, org)
+                else:
+                    asset = B.upload_file(path, org)
                 wanted = dict(cfg["service_metadata"].get(ch["service"]) or {})
                 if ch["service"] == "pinterest":
                     wanted.update({"title": plan["title"], "url": plan["link"]})

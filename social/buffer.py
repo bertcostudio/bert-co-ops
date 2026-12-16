@@ -124,6 +124,58 @@ def upload_from_url(url: str, name: str, org: str, wait: int = 50) -> str:
     raise RuntimeError(f"Buffer asset {asset_id} still {status}")
 
 
+def upload_file(path: Path, org: str) -> str:
+    """Uploads a local file straight to Buffer (tus protocol at uploads.buffer.com) and returns the asset id.
+    No outside hosting needed."""
+    import base64
+    data = Path(path).read_bytes()
+    mime = "video/mp4" if str(path).lower().endswith(".mp4") else "image/png"
+    md = ",".join(f"{k} {base64.b64encode(v.encode()).decode()}" for k, v in
+                  {"filename": Path(path).name, "filetype": mime, "name": Path(path).name,
+                   "organizationId": org, "contentType": mime}.items())
+    auth = _headers()["Authorization"]
+    r = requests.post(UPLOADS, headers={"Authorization": auth, "Tus-Resumable": "1.0.0",
+                                        "Upload-Length": str(len(data)), "Upload-Metadata": md}, timeout=60)
+    if r.status_code != 201 or not r.headers.get("Location"):
+        raise RuntimeError(f"Buffer upload start HTTP {r.status_code}: {r.text[:300]}")
+    loc = r.headers["Location"]
+    if loc.startswith("/"):
+        loc = "https://uploads.buffer.com" + loc
+    asset_id = r.headers.get("asset-id")
+    offset, chunk = 0, 8 * 1024 * 1024
+    body: dict = {}
+    while offset < len(data):
+        part = data[offset:offset + chunk]
+        p = requests.patch(loc, headers={"Authorization": auth, "Tus-Resumable": "1.0.0", "Upload-Offset": str(offset),
+                                         "Content-Type": "application/offset+octet-stream"}, data=part, timeout=300)
+        if p.status_code not in (200, 204):
+            raise RuntimeError(f"Buffer upload HTTP {p.status_code}: {p.text[:300]}")
+        offset = int(p.headers.get("upload-offset") or offset + len(part))
+        try:
+            body = p.json()
+        except ValueError:
+            body = {}
+    asset_id = body.get("id") or asset_id
+    status = body.get("status")
+    delay = 5
+    for _ in range(14):
+        if status == "ready":
+            return asset_id
+        if status == "failed":
+            raise RuntimeError(f"Buffer could not process {Path(path).name}")
+        time.sleep(delay)
+        delay = min(60, delay * 2)
+        try:
+            got = gql("""query($ids: [AssetId!]!, $org: OrganizationId!) {
+                            assets(input: { ids: $ids, organizationId: $org }) { edges { node { id status } } } }""",
+                      {"ids": [asset_id], "org": org})["assets"]
+            nodes = [e["node"] for e in got.get("edges") or []]
+            status = (nodes or [{}])[0].get("status")
+        except Exception:  # noqa: BLE001  (schema differences: just keep waiting, then try the post)
+            status = status or None
+    return asset_id
+
+
 def create_post(channel_id: str, text: str, due_at_iso: str, asset_id: str, kind: str,
                 metadata: dict | None = None) -> str:
     asset = {"video": {"id": asset_id}} if kind == "video" else {"image": {"id": asset_id}}

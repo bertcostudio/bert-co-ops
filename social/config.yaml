@@ -1,6 +1,6 @@
 # Social content engine settings (Bert & Connie's + Bert Co.). The code reads nothing else.
 paused: false
-dry_run: true            # true = render videos and pins into output/social/ only, never send to Buffer
+dry_run: false           # true = render videos and pins into output/social/ only, never send to Buffer
 timezone: America/Los_Angeles
 site: https://bertandconnies.com
 shop_label: bertandconnies.com
@@ -9,6 +9,7 @@ copywriter: templates    # templates ($0, instant) or claude (Claude Code CLI on
 # Buffer free plan: 3 channels, 10 scheduled posts per channel at a time. The daily job tops each queue up.
 # channel ids come from `python social/engine.py buffer-check` after the channels are connected in Buffer.
 max_queue_per_channel: 9
+max_new_per_channel: 1   # first live run: one post per channel to check them in Buffer; then remove
 days_ahead: 7
 channels:
   tiktok:
@@ -38,7 +39,7 @@ channels:
 
 # Per-service post settings. Keys the Buffer API doesn't know are dropped automatically (see buffer.py).
 service_metadata:
-  pinterest: { board: "" }           # Buffer's board id, printed by buffer-check
+  pinterest: { board: "268034684012294917" }   # "Gift Ideas for Pet & Hobby Lovers" (Pinterest board id)
   instagram: { type: reel, shouldShareToFeed: true }
   youtube: { privacy: public, categoryId: "22", madeForKids: false }
   tiktok: {}
@@ -62,9 +63,9 @@ bertco:
   enabled: false
   site: fiverr.com/bertcostudio
 
-# Media hosting: Buffer pulls each file from a public URL. "shopify" uploads to the store's own Files CDN
-# (free; needs read_files + write_files scopes on the Shopify app). Files are removed 21 days after posting.
-hosting: shopify
+# Media: "buffer" uploads each file straight to Buffer (free, no keys beyond BUFFER_API_KEY).
+# "shopify" hosts on the store's Files CDN instead (needs Admin API keys with read_files + write_files).
+hosting: buffer
 cleanup_days: 21
 
 # Paid ads are NOT run by this code. Rule: nothing until 3 sales, then at most $5/day (Spark Ad on the best
