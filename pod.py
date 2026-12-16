@@ -508,7 +508,7 @@ def publish_drafts(cfg: dict, limit: int = 5) -> list[dict]:
     out = []
     data = pf("GET", f"/shops/{shop}/products.json", params={"limit": 50}).get("data", [])
     print(f"drafts: shop {shop} has {len(data)} products: " + "; ".join(
-        f"{p.get('title', '')[:30]} bp={p.get('blueprint_id')} live={bool(p.get('external'))} locked={p.get('is_locked')}"
+        f"{p.get('title', '')[:30]} bp={p.get('blueprint_id')} ext={p.get('external')} vis={p.get('visible')} locked={p.get('is_locked')}"
         for p in data[:10]))
     for prod in data:
         if len(out) >= limit:
