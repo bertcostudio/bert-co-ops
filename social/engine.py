@@ -327,16 +327,33 @@ def cmd_doctor(args) -> None:
             {"org": out.get("buffer_org")})["channels"]
         out["board_input_fields"] = sorted(B.input_fields("PinterestPostMetadataInput"))
         probe = {}
+        org = out.get("buffer_org")
+        probe["refresh_input"] = sorted(B.input_fields("RefreshPinterestBoardsInput"))
+        try:
+            probe["refresh"] = B.gql("""mutation($i: RefreshPinterestBoardsInput!) { refreshPinterestBoards(input: $i) {
+                __typename ... on RefreshPinterestBoardsSuccess { boards { id serviceId name } } } }""",
+                {"i": {"channelId": "6b21f14eb77058c040dd635e"}})
+        except Exception as e:  # noqa: BLE001
+            probe["refresh_error"] = str(e)[:300]
+        import base64
         png = HERE / "assets" / "bc-badge.png"
-        for path in ("", "/file", "/files", "/direct"):
-            try:
-                with png.open("rb") as fh:
-                    r = requests.post(f"{B.UPLOADS}{path}", headers={"Authorization": B._headers()["Authorization"]},
-                                      files={"file": ("bc-badge.png", fh, "image/png")},
-                                      data={"organizationId": out.get("buffer_org") or ""}, timeout=60)
-                probe[path or "/"] = f"{r.status_code} {r.text[:200]}"
-            except Exception as e:  # noqa: BLE001
-                probe[path or "/"] = str(e)[:200]
+        data = png.read_bytes()
+        md = ",".join(f"{k} {base64.b64encode(v.encode()).decode()}" for k, v in
+                      {"filename": png.name, "filetype": "image/png", "name": png.name,
+                       "organizationId": org or "", "contentType": "image/png"}.items())
+        auth = B._headers()["Authorization"]
+        r = requests.post(B.UPLOADS, headers={"Authorization": auth, "Tus-Resumable": "1.0.0",
+                                              "Upload-Length": str(len(data)), "Upload-Metadata": md}, timeout=60)
+        probe["create"] = [r.status_code, dict(r.headers), r.text[:300]]
+        loc = r.headers.get("Location")
+        if loc:
+            if loc.startswith("/"):
+                loc = "https://uploads.buffer.com" + loc
+            r2 = requests.patch(loc, headers={"Authorization": auth, "Tus-Resumable": "1.0.0", "Upload-Offset": "0",
+                                              "Content-Type": "application/offset+octet-stream"}, data=data, timeout=120)
+            probe["patch"] = [r2.status_code, dict(r2.headers), r2.text[:500]]
+            r3 = requests.head(loc, headers={"Authorization": auth, "Tus-Resumable": "1.0.0"}, timeout=30)
+            probe["head"] = [r3.status_code, dict(r3.headers)]
         out["buffer_upload_probe"] = probe
     except Exception as e:  # noqa: BLE001
         out["buffer_probe_error"] = str(e)[:300]
