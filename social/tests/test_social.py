@@ -91,3 +91,47 @@ def test_metadata_drops_unknown_keys(monkeypatch):
 def test_guess_niche_from_pipeline_subjects():
     niche, subject = C.guess_niche("Golden Retriever Dad Tee", [])
     assert (niche, subject) == ("dog-breed-gifts", "Golden Retriever")
+
+
+# ---- QC agent ----
+import qc as Q  # noqa: E402
+
+
+def _video(tmp_path, size="1080x1920", secs=5, color="0x4B1A6B", noise=True):
+    out = tmp_path / "v.mp4"
+    src = f"testsrc2=size={size}:rate=30:duration={secs}" if noise else f"color=c={color}:size={size}:rate=30:duration={secs}"
+    import subprocess
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", src, "-f", "lavfi", "-i",
+                    f"anullsrc=r=44100:cl=stereo", "-t", str(secs), "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", str(out)], check=True)
+    return out
+
+
+GOOD = "Connie's pick for corgi people: the Corgi Mom Mug. Shop at bertandconnies.com #corgi #giftideas"
+
+
+def test_qc_passes_good_video(tmp_path):
+    r = Q.check_post(_video(tmp_path), "tiktok", "video", GOOD)
+    assert r["ok"], r
+
+
+def test_qc_holds_bad_video_and_caption(tmp_path):
+    r = Q.check_post(_video(tmp_path, size="720x720", noise=False), "tiktok", "video",
+                     "Disney vibes {title} mug")
+    joined = " ".join(r["errors"])
+    assert not r["ok"] and "size" in joined and "blank" in joined and "disney" in joined and "leftover" in joined
+
+
+def test_qc_pin_link_and_repeat(tmp_path):
+    from PIL import Image
+    p = tmp_path / "p.png"
+    from PIL import ImageDraw
+    img = Image.new("RGB", (1000, 1500), "#FBF6EA")
+    ImageDraw.Draw(img).rectangle((100, 300, 900, 1100), fill="#4B1A6B")
+    img.save(p)
+    ok = Q.check_post(p, "pinterest", "pin", GOOD, title="Corgi Mom Mug", link="https://bertandconnies.com/products/x")
+    assert ok["ok"], ok
+    bad = Q.check_post(p, "pinterest", "pin", GOOD, title="", link="http://evil.example/x",
+                       channel="pinterest", log=[{"channel": "pinterest", "text": GOOD}])
+    j = " ".join(bad["errors"])
+    assert "title missing" in j and "https" in j and "off-brand" in j and "same caption" in j
