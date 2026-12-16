@@ -25,12 +25,12 @@ caps:
   phase1:
     products_per_day: 3
     max_live_products: 600
-    gemini_usd_per_month: 15
+    gemini_usd_per_month: 5       # mandate: extra spend under $10/mo in total until profit
     claude_usd_per_month: 10
   phase2:
-    products_per_day: 5
+    products_per_day: 3           # mandate guardrail: at most 3 new products a day until alberto says otherwise
     max_live_products: 1600
-    gemini_usd_per_month: 30
+    gemini_usd_per_month: 10      # raise only with alberto's yes, from profit (max 25% of last month's profit)
     claude_usd_per_month: 20
 
 # Rough per-call costs used to enforce the monthly caps. Check against your billing pages.
@@ -98,15 +98,16 @@ retire_after_days: 14          # products with no sales after this many days are
 etsy:
   enabled: true                # does nothing until an Etsy shop is connected in Printify (id found from the token)
   drafts_per_day: 2
-  only_proven_sellers: false   # drafts are free; Etsy charges $0.20 only when alberto publishes one
+  only_proven_sellers: true    # mandate: only designs that already sold on Shopify go to Etsy; alberto publishes each
   products: [mug, tee]
 
 support:
   enabled: true
-  dry_run: true                # true = log the replies and refunds it would make, send nothing
+  dry_run: true                # true = only log; false = save replies as Gmail drafts (agents never send or refund)
   store_name: "Bert & Connie's"
   signature: "The Bert & Connie's team"
-  auto_refund_max_usd: 40      # orders above this always go to alberto
+  # Refunds always need alberto (mandate). These limits only decide whether we RECOMMEND a refund in the flag.
+  auto_refund_max_usd: 40
   max_auto_refunds_per_month: 5
   max_auto_refund_usd_per_month: 120
   lost_after_days: 25          # days after shipping before a missing parcel is refunded

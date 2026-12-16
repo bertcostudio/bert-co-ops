@@ -19,7 +19,7 @@ Gemini draws, Claude writes briefs, checks quality and writes listings, Printify
 7. **Support inbox**: create a Gmail for the store (e.g. hello.bertandconnies@gmail.com), turn on 2-step verification,
    then make an App Password (Google Account > Security > App passwords). Add secrets `SUPPORT_EMAIL` and
    `SUPPORT_APP_PASSWORD`. Put this address on the store's contact page.
-8. **Shopify API app** (for refunds and hiding unsold products): in the Shopify Dev Dashboard (dev.shopify.com) create
+8. **Shopify API app** (for order lookups and hiding unsold products): in the Shopify Dev Dashboard (dev.shopify.com) create
    an app in the same organization as the store, give it the Admin API scopes `read_orders`, `write_orders`,
    `read_products`, `write_products`, and install it on the store. Add secrets `SHOPIFY_STORE`
    (yourstore.myshopify.com), `SHOPIFY_CLIENT_ID`, `SHOPIFY_CLIENT_SECRET`.
@@ -55,14 +55,15 @@ Once the style looks right, set `dry_run: false` in `config.yaml`. From then on 
 Spend caps are enforced from estimated per-call costs in `cost_estimates_usd`; the budget alerts in Google Cloud
 and the Anthropic console are the real backstop.
 
-## Customer support autopilot (support.py, every 3 hours)
+## Customer support drafter (support.py, every 3 hours)
 
-Claude reads new emails, matches them to Shopify orders, and answers "where is my order", product questions and
-photo requests on its own. Refunds happen automatically only when all of these hold: order under $40, not already
-refunded, under 5 auto-refunds and $120 a month, and either a photo that shows damage, misprint or wrong item,
-no delivery 25 days after shipping, or a cancel request within 12 hours. Angry customers, chargebacks, legal
-threats, business offers and custom requests are labeled `needs-alberto` in Gmail and listed in the weekly report.
-It starts with `support.dry_run: true` (logs what it would do in data/support.jsonl, sends nothing).
+Per the Mandate (CLAUDE.md), agents never send email and never refund. Claude reads new emails, matches them to
+Shopify orders, and saves a reply for "where is my order", product questions and photo requests as a Gmail draft
+that alberto reviews and sends. Refund requests are labeled `needs-alberto` with a recommendation: we recommend a
+refund only when the order is under $40, not already refunded, under 5 refunds and $120 this month, and there is
+a photo of damage, misprint or wrong item, no delivery 25 days after shipping, or a cancel request within 12
+hours. Angry customers, chargebacks, legal threats, business offers and custom requests are labeled too.
+It starts with `support.dry_run: true` (logs what it would draft in data/support.jsonl).
 
 ## QC agent (qc.py, every product)
 

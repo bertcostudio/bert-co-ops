@@ -62,23 +62,6 @@ def order_by_name(name: str) -> dict | None:
     return nodes[0] if nodes else None
 
 
-def refund(order: dict, amount: float, note: str) -> dict:
-    """Refund `amount` against the order's successful sale or capture transaction and email the customer."""
-    parents = [t for t in order["transactions"] if t["status"] == "SUCCESS" and t["kind"] in ("SALE", "CAPTURE")]
-    if not parents:
-        raise RuntimeError("no refundable transaction")
-    p = parents[0]
-    data = gql("""mutation($input: RefundInput!) { refundCreate(input: $input) {
-                    refund { id } userErrors { field message } } }""",
-               {"input": {"orderId": order["id"], "notify": True, "note": note,
-                          "transactions": [{"orderId": order["id"], "gateway": p["gateway"], "kind": "REFUND",
-                                            "amount": f"{amount:.2f}", "parentId": p["id"]}]}})
-    errs = data["refundCreate"]["userErrors"]
-    if errs:
-        raise RuntimeError(f"refund failed: {errs}")
-    return data["refundCreate"]["refund"]
-
-
 def set_product_status(product_gid: str, status: str) -> None:
     """status: ACTIVE, DRAFT or ARCHIVED. DRAFT hides a product from the store and can be undone."""
     data = gql("""mutation($p: ProductUpdateInput!) { productUpdate(product: $p) {

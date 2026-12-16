@@ -1,7 +1,11 @@
-"""Customer support autopilot: read the support inbox, answer routine emails, refund within limits, escalate the rest.
+"""Customer support drafter: read the support inbox, draft replies, flag refunds and anything unusual for alberto.
 
-Env: SUPPORT_EMAIL, SUPPORT_APP_PASSWORD (a Gmail app password), plus the Shopify and Anthropic env vars.
-Every action is logged to data/support.jsonl. Anything outside the rules is labeled "needs-alberto" and left unread.
+Mandate (Dec 16): agents never send email and never refund. Replies are saved as Gmail drafts for alberto to
+review and send in the morning review; refunds that meet the rules are flagged "needs-alberto" with a
+recommendation, and alberto issues them himself.
+
+Env: SUPPORT_EMAIL, SUPPORT_APP_PASSWORD (a Gmail app password), plus the Shopify and Claude env vars.
+Every action is logged to data/support.jsonl.
 """
 from __future__ import annotations
 
@@ -12,7 +16,7 @@ import imaplib
 import json
 import os
 import re
-import smtplib
+import time
 from email.message import EmailMessage
 from email.header import decode_header, make_header
 
@@ -20,7 +24,7 @@ import pod
 import shopify
 
 SUPPORT_LOG = pod.DATA / "support.jsonl"
-IMAP_HOST, SMTP_HOST = "imap.gmail.com", "smtp.gmail.com"
+IMAP_HOST, DRAFTS = "imap.gmail.com", '"[Gmail]/Drafts"'
 SKIP_SENDERS = re.compile(r"no-?reply|mailer-daemon|postmaster|notifications?@|@shopify\.com|@printify\.com", re.I)
 
 
@@ -34,7 +38,7 @@ def month_refunds() -> tuple[int, float]:
 
 def refund_decision(cfg: dict, intent: str, order: dict | None, has_photo_proof: bool,
                     days_since_fulfilled: float | None) -> tuple[bool, str]:
-    """Return (auto_refund_ok, reason). Conservative: any doubt escalates to alberto."""
+    """Return (refund_recommended, reason). Only a recommendation: alberto issues every refund himself."""
     rules = cfg["support"]
     if order is None:
         return False, "no matching order"
@@ -75,16 +79,15 @@ def text_of(msg: email.message.Message) -> tuple[str, list[bytes]]:
     return text[:4000], images
 
 
-def send(to: str, subject: str, body: str, in_reply_to: str | None) -> None:
+def save_draft(imap: imaplib.IMAP4_SSL, to: str, subject: str, body: str, in_reply_to: str | None) -> None:
+    """Save the reply as a Gmail draft. Agents never send (mandate); alberto reviews and presses send."""
     m = EmailMessage()
     m["From"], m["To"] = os.environ["SUPPORT_EMAIL"], to
     m["Subject"] = subject if subject.lower().startswith("re:") else f"Re: {subject}"
     if in_reply_to:
         m["In-Reply-To"] = m["References"] = in_reply_to
     m.set_content(body)
-    with smtplib.SMTP_SSL(SMTP_HOST, 465) as s:
-        s.login(os.environ["SUPPORT_EMAIL"], os.environ["SUPPORT_APP_PASSWORD"])
-        s.send_message(m)
+    imap.append(DRAFTS, "\\Draft", imaplib.Time2Internaldate(time.time()), m.as_bytes())
 
 
 # ---------------------------------------------------------------- Claude steps
@@ -156,7 +159,7 @@ def handle(cfg: dict, imap: imaplib.IMAP4_SSL, uid: bytes) -> None:
         return
     # loop guard: at most N automatic replies per customer per week
     week = (pod.now() - pod.dt.timedelta(days=7)).isoformat()
-    recent = [r for r in pod.read_jsonl(SUPPORT_LOG) if r.get("to") == sender and r["at"] >= week and r.get("action") == "reply"]
+    recent = [r for r in pod.read_jsonl(SUPPORT_LOG) if r.get("to") == sender and r["at"] >= week and r.get("action") == "draft"]
     text, images = text_of(msg)
     orders = shopify.orders_for_email(sender) if shopify.configured() else []
     c = classify(cfg, sender, subject, text, orders)
@@ -176,18 +179,12 @@ def handle(cfg: dict, imap: imaplib.IMAP4_SSL, uid: bytes) -> None:
         order = order or (orders[0] if orders else None)
         proof = c["intent"] in ("damaged", "misprint", "wrong_item") and photo_shows_problem(cfg, c["intent"], images)
         ok, why = refund_decision(cfg, c["intent"], order, proof, days_since_fulfilled(order) if order else None)
-        if ok and not cfg["support"].get("dry_run", True):
-            amount = float(order["totalPriceSet"]["shopMoney"]["amount"])
-            shopify.refund(order, amount, f"auto: {c['intent']}; {why}")
-            log({"action": "refund", "order": order["name"], "amount": amount, "reason": why, "to": sender})
-            reply += f"\n\nWe've refunded your order {order['name']} in full (${amount:.2f}). It should show on your statement in 5 to 10 business days."
-        elif ok:
-            log({"action": "refund_dry_run", "order": order["name"], "reason": why, "to": sender})
-        elif c["intent"] in ("damaged", "misprint", "wrong_item") and not images:
+        if c["intent"] in ("damaged", "misprint", "wrong_item") and not images:
             reply += "\n\nCould you reply with a photo of the item? As soon as we see it we'll make it right."
         else:
+            # refunds always need alberto (mandate): flag with our recommendation, never refund here
             escalate = True
-            c["summary"] += f" (refund not automatic: {why})"
+            c["summary"] += f" (refund {'recommended' if ok else 'not recommended'}: {why})"
 
     if escalate:
         imap.uid("store", uid, "+X-GM-LABELS", "needs-alberto")
@@ -195,10 +192,10 @@ def handle(cfg: dict, imap: imaplib.IMAP4_SSL, uid: bytes) -> None:
         log({"action": "escalate", "from": sender, "subject": subject, "intent": c["intent"], "summary": c["summary"]})
         return
     if cfg["support"].get("dry_run", True):
-        log({"action": "reply_dry_run", "to": sender, "intent": c["intent"], "reply": reply})
+        log({"action": "draft_dry_run", "to": sender, "intent": c["intent"], "reply": reply})
     else:
-        send(sender, subject, reply, msg_id)
-        log({"action": "reply", "to": sender, "intent": c["intent"], "summary": c["summary"]})
+        save_draft(imap, sender, subject, reply, msg_id)
+        log({"action": "draft", "to": sender, "intent": c["intent"], "summary": c["summary"]})
     imap.uid("store", uid, "+FLAGS", "(\\Seen)")
 
 
