@@ -34,6 +34,7 @@ jobs:
           PRINTIFY_TOKEN: ${{ secrets.PRINTIFY_TOKEN }}
           PRINTIFY_SHOP_ID: ${{ secrets.PRINTIFY_SHOP_ID }}
           PRINTIFY_ETSY_SHOP_ID: ${{ secrets.PRINTIFY_ETSY_SHOP_ID }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       - name: Write today's status report for the daily ops check
         if: always()
         run: python pod.py report > data/daily_report.txt 2>&1 || true

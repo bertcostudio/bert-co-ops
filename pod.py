@@ -653,9 +653,13 @@ def cmd_etsy() -> None:
     sold = sold_product_ids() if e.get("only_proven_sellers", True) else None
     pool = etsy_candidates(rows, sold, done, max(left, 0)) if sold is not None else \
         [r for r in reversed(rows) if r.get("status") == "published" and r["idea_key"] not in done and r.get("image_id")][:max(left, 0)]
+    etsy_shop = os.environ["PRINTIFY_ETSY_SHOP_ID"]
+    existing = {p.get("title") for p in pf("GET", f"/shops/{etsy_shop}/products.json", params={"limit": 50}).get("data", [])}
     for r in pool:
         made = {}
         for kind in e.get("products", list(cfg["products"])):
+            if (r.get("listing") or {}).get("titles", {}).get(kind) in existing:
+                continue  # already copied (e.g. an earlier run stopped before logging it)
             if cfg["products"].get(kind, {}).get("blueprint_id"):
                 made[kind] = create_product(cfg, kind, r["image_id"], r["listing"], None,
                                             shop=os.environ["PRINTIFY_ETSY_SHOP_ID"], publish=False,
