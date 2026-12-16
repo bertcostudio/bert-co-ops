@@ -1,6 +1,6 @@
 # Store pipeline settings. Change values here; the code reads nothing else.
 paused: false          # true stops every job (kill switch)
-dry_run: true          # true = make designs and listings, never create or publish on Printify
+dry_run: false         # true = make designs and listings, never create or publish on Printify
 
 # Niches the store sells, with weights (higher = more products). 0 turns a niche off.
 # Each niche lives in data/niches/<name>/ with subjects.txt, styles.txt, phrases.txt.
