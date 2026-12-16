@@ -2,3 +2,5 @@
 {"month": "2026-12", "service": "claude", "kind": "claude_call", "usd": 0.01, "at": "2026-12-16T08:17:23.847830+00:00"}
 {"month": "2026-12", "service": "claude", "kind": "claude_call", "usd": 0.01, "at": "2026-12-16T08:19:00.017803+00:00"}
 {"month": "2026-12", "service": "gemini", "kind": "gemini_draft_image", "usd": 0.034, "at": "2026-12-16T08:19:04.900563+00:00"}
+{"month": "2026-12", "service": "claude", "kind": "claude_call", "usd": 0.01, "at": "2026-12-16T08:23:57.509497+00:00"}
+{"month": "2026-12", "service": "gemini", "kind": "gemini_draft_image", "usd": 0.034, "at": "2026-12-16T08:24:02.909966+00:00"}
