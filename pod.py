@@ -505,6 +505,9 @@ def publish_drafts(cfg: dict, limit: int = 5) -> list[dict]:
     shop = os.environ["PRINTIFY_SHOP_ID"]
     kinds = {p["blueprint_id"]: k for k, p in cfg["products"].items() if p.get("blueprint_id")}
     held = {(r["product_id"], r.get("updated_at")) for r in read_jsonl(QC_LOG) if not r["pass"]}
+    # Products the pipeline made itself were already QC'd at creation; only hand-made drafts are checked here.
+    ours = {str(v.get("product_id")) for r in read_jsonl(LOG) if r.get("status") in ("published", "qc_failed")
+            and not str(r.get("idea_key", "")).startswith("manual|") for v in (r.get("printify") or {}).values()}
     out = []
     data = pf("GET", f"/shops/{shop}/products.json", params={"limit": 50}).get("data", [])
     print(f"drafts: shop {shop} has {len(data)} products: " + "; ".join(
@@ -515,7 +518,7 @@ def publish_drafts(cfg: dict, limit: int = 5) -> list[dict]:
             break
         if (prod.get("external") or {}).get("id") or prod.get("is_locked") or prod["blueprint_id"] not in kinds:
             continue
-        if (prod["id"], prod.get("updated_at")) in held:
+        if (prod["id"], prod.get("updated_at")) in held or str(prod["id"]) in ours:
             continue
         kind = kinds[prod["blueprint_id"]]
         ship = shipping_cents(prod["blueprint_id"], prod["print_provider_id"])
