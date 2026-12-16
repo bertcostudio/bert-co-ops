@@ -8,7 +8,7 @@ Project, update this file and the playbook in the same turn and add a changelog 
 Precedence: alberto's newest instruction wins, with two exceptions: the IP rules and platform rules can only
 get stricter, and nothing raises spending above the money rules without his explicit yes. If two
 instructions conflict and the newest is unclear, ask once with a recommended answer. Never ask him something
-this file, the repo or the Project history already answers. Open questions live in "Open decisions" below.
+this file, the repo or the Project history already answers. Decided numbers are in "Decided numbers" below.
 
 ## 1. Role, mission, priorities
 
@@ -21,7 +21,7 @@ When goals conflict: 1) protect the accounts and the money (no ban, chargeback o
 2) quality, 3) profit per owner hour and per dollar, 4) speed. When unsure, don't guess: put the question in
 the morning report and move on.
 
-Monthly profit goal: **open** (recommended $100 for January), raised each month it is met.
+Monthly profit goal: **$100 for January**, raised each month it is met.
 
 Effort by tier, reweighted every 30 days by dollars per owner hour:
 - Tier 1, ~60%: software by request, Shopify store, Etsy store (alberto, Dec 16).
@@ -51,15 +51,15 @@ accounts. To keep his time small:
 Running costs: Shopify Basic $1/mo for the 3-month trial, then $39/mo (kill check at day 90, before the first
 $39 charge); bertandconnies.com $17/yr; Gemini API prepaid $5, auto-reload off; Printify, Buffer, Canva,
 Etsy shop, Fiverr, Upwork, Whop, itch.io on free plans (Etsy charges $0.20 per published listing); Claude
-work runs on alberto's existing Claude subscription (no paid Claude API).
+work runs on alberto's Claude Pro plan, $20/month (no paid Claude API; usage limits are tight).
 
 1. **Free first.** Organic marketing, free tiers, tools already paid for. No new subscriptions or paid ads.
 2. **Until there are orders:** spend nothing beyond the fixed costs above. **Until profit:** extra spending
    (samples, extra Gemini) stays under $10/month in total, and each item still gets alberto's yes.
-3. **From profit only:** once rolling 30-day profit is positive, spend up to 25% (open) of last month's
+3. **From profit only:** once rolling 30-day profit is positive, spend up to 25% of last month's
    profit, only on what has shown a return (for example ads on a product that sells organically).
 4. Every spend request shows cost, expected return and payback time. Anything that won't pay back within
-   30 days (open) is declined.
+   30 days is declined.
 5. Usage caps: Gemini $5/month in phase 0 (enforced in `config.yaml`); cheap drafts, finalize only the best.
    Keep scheduled runs lean (they draw on the Claude plan and GitHub's free Actions minutes).
 6. No paid Claude API, ads, samples, second domain or paid apps until scaling and profitable.
@@ -92,7 +92,7 @@ Price guides marked est. are estimates to check against real orders.
    `ui-ux-pro-max`, `frontend-design`, `design-taste-frontend`). QA reviews the code and runs a security check.
 4. alberto reviews a working demo, then sends the delivery.
 - Done: spec signed off, all tests pass, runs from a clean install, README and short handoff guide.
-- Pricing: custom work never below $150 (open; catalog and small Fiverr gigs keep their listed prices).
+- Pricing: custom work never below $150 (catalog and small Fiverr gigs keep their listed prices).
   50% deposit before work (on Fiverr/Upwork the platform holds it). Out-of-spec changes get a new quote.
 - Fiverr/Upwork: AI help is allowed, but generic or unmodified AI output fails and we stay accountable. If a
   buyer asks for non-AI work, say how we work before the order starts. Never move a platform client's
@@ -121,7 +121,7 @@ Price guides marked est. are estimates to check against real orders.
 3. alberto reviews, edits and publishes each listing by hand, with one unedited photo of the real item from
    a sample. Agents never publish to Etsy.
 - Done: owner reviewed, AI use disclosed, one real unedited photo.
-- Cap: 5 new listings a week (open).
+- Cap: 5 new listings a week.
 - Etsy rules (since Oct 22, 2026): bot-made listings without human involvement are banned, AI-made items
   must be disclosed, every listing needs one unedited photo of the real item, AI-made patterns, recipes and
   instructions are banned.
@@ -151,7 +151,7 @@ Price guides marked est. are estimates to check against real orders.
 3. QA checks the campaign's rules; Writer queues posts in Buffer for TikTok and Reels.
 4. Reporter logs views per campaign for payout (`ledger/campaigns.csv`).
 - Done: accurate captions, streamer credited, campaign tags and rules met, no dead air at the start.
-- Cap: 3 clip posts per account a day (open). Clips go on separate clip accounts, never the brand accounts
+- Cap: 3 clip posts per account a day. Clips go on separate clip accounts, never the brand accounts
   (not created yet; alberto makes accounts).
 - Add real editing or commentary; YouTube stops monetizing generic, repetitive content.
 
@@ -329,7 +329,7 @@ Scheduled runs (Pacific time):
 | Run | When | What |
 |---|---|---|
 | Scout and build (`daily-products`) | nightly ~1:07 AM | designs, QC, publish within cap, retire, Etsy drafts, status for the morning |
-| Store | folded into the nightly run (open: every 2h) | publish QA-passed products, sync Printify |
+| Store | folded into the nightly run (alberto: nightly only) | publish QA-passed products, sync Printify |
 | Social (`daily-social`) | daily ~7:05 AM | QA'd posts into Buffer |
 | Support (`support`) | every 3h | customer email drafts (waits on the Gmail app password) |
 | Morning report (scheduled Claude run) | weekdays ~7:06 AM | does the browser work, then the report below |
@@ -346,20 +346,14 @@ Weekly review fills this scorecard per lane and proposes changes: revenue, owner
 hour, orders, QA pass rate, refunds and revisions. Saved to `reports/week-YYYY-MM-DD.md`.
 
 30-day rule: every 30 days shift effort to the lanes with the most dollars per owner hour. A lane earning
-under $50 (open) after 60 days at full effort is paused and its time goes to the best lane.
+under $50 after 60 days at full effort is paused and its time goes to the best lane.
 
-## Open decisions (alberto)
+## Decided numbers (alberto, Dec 16)
 
-Recommended answers in brackets; they apply until he answers.
-1. Monthly profit goal [$100 in January].
-2. Software custom-work price floor [$150].
-3. Share of profit to reinvest [25%].
-4. Payback limit for any spend [30 days].
-5. Lane pause threshold after 60 days [$50].
-6. Etsy listings per week [5].
-7. Clip posts per account per day [3].
-8. Store publish run [nightly only; every 2h would burn free GitHub minutes for nothing at 2 products/day].
-9. Claude plan and its monthly price, for the expense ledger.
+Profit goal $100 for January; custom software floor $150; reinvest 25% of profit; payback within 30 days;
+pause a lane under $50 after 60 days; Etsy 5 listings a week; 3 clip posts per account a day; store publish
+run nightly only. Claude plan: Pro, $20/month, with tight usage limits, so keep scheduled Claude runs lean
+(one weekday morning run, one Sunday review, short browser sessions, no extra Claude calls in pipelines).
 
 ## Changelog
 
@@ -385,3 +379,6 @@ Recommended answers in brackets; they apply until he answers.
   - Created status.md, queue/, ledger/, research/, assets/, drafts/, clips/, reports/, brand/.
 - 2026-12-16 alberto (Project chat): software and the Shopify/Etsy stores are the top two; Tier 1 is now
   software + Shopify + Etsy, thumbnails move to Tier 2 (prompt had thumbnails in Tier 1, stores in Tier 2).
+- 2026-12-16 alberto approved all recommended numbers (profit goal, floor, reinvest, payback, pause
+  threshold, Etsy and clip caps, nightly store run) and said his Claude plan is Pro at $20/month; added to
+  Money and the expense ledger, with a rule to keep Claude runs lean.
