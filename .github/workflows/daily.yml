@@ -1,0 +1,48 @@
+name: daily-products
+on:
+  schedule:
+    - cron: "17 14 * * *"     # 14:17 UTC every day
+  workflow_dispatch: {}
+permissions:
+  contents: write              # commits the log back so caps and history persist
+concurrency: { group: pod, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - run: npm install -g @anthropic-ai/claude-code
+      - run: python pod.py run
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          PRINTIFY_TOKEN: ${{ secrets.PRINTIFY_TOKEN }}
+          PRINTIFY_SHOP_ID: ${{ secrets.PRINTIFY_SHOP_ID }}
+      - run: python pod.py retire
+        env:
+          PRINTIFY_TOKEN: ${{ secrets.PRINTIFY_TOKEN }}
+          PRINTIFY_SHOP_ID: ${{ secrets.PRINTIFY_SHOP_ID }}
+          SHOPIFY_STORE: ${{ secrets.SHOPIFY_STORE }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+      - run: python pod.py etsy
+        env:
+          PRINTIFY_TOKEN: ${{ secrets.PRINTIFY_TOKEN }}
+          PRINTIFY_SHOP_ID: ${{ secrets.PRINTIFY_SHOP_ID }}
+          PRINTIFY_ETSY_SHOP_ID: ${{ secrets.PRINTIFY_ETSY_SHOP_ID }}
+      - name: Keep today's designs and listings for review (90 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: designs, path: output/, if-no-files-found: ignore }
+      - name: Save log and spend ledger
+        if: always()
+        run: |
+          git config user.name "pod-bot"
+          git config user.email "pod-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "daily run $(date -u +%F)"
+          git pull --rebase && git push

@@ -1,0 +1,40 @@
+# One term per line, case-insensitive. QA rejects any brief, design text or listing containing these.
+disney
+pixar
+marvel
+nike
+adidas
+starbucks
+coca-cola
+harry potter
+star wars
+pokemon
+snoopy
+scooby
+lady and the tramp
+101 dalmatians
+paw patrol
+bluey
+clifford
+nfl
+nba
+mlb
+nhl
+ncaa
+taylor swift
+barbie
+hello kitty
+lisa frank
+yeti
+stanley
+grinch
+peanuts
+garfield
+lucky dog
+best in show
+westminster
+akc
+american kennel club
+it's a dog thing
+dog mom af
+rescue is my favorite breed

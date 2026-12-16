@@ -1,0 +1,111 @@
+# Store pipeline settings. Change values here; the code reads nothing else.
+paused: false          # true stops every job (kill switch)
+dry_run: true          # true = make designs and listings, never create or publish on Printify
+
+# Niches the store sells, with weights (higher = more products). 0 turns a niche off.
+# Each niche lives in data/niches/<name>/ with subjects.txt, styles.txt, phrases.txt.
+niches:
+  dog-breed-gifts: 3
+  cat-breed-gifts: 2
+  hobby-humor: 2
+  job-pride: 1
+  nature-outdoors: 1
+  coffee-and-books: 1
+max_niches: 10          # new-niche stops adding past this
+# auto = phase0 until the first order, phase1 until 10 orders, then phase2 (order count read from Printify).
+# Rule: nothing beyond the bare minimum is spent until orders exist. No ads, samples or inventory, ever, without alberto's yes.
+phase: auto
+
+caps:
+  phase0:                       # before any order: keep AI spend tiny
+    products_per_day: 2
+    max_live_products: 200      # counts each product type, so 1 design = 4 products
+    gemini_usd_per_month: 5
+    claude_usd_per_month: 3       # on the subscription this is a call-count limiter, not a bill
+  phase1:
+    products_per_day: 3
+    max_live_products: 600
+    gemini_usd_per_month: 15
+    claude_usd_per_month: 10
+  phase2:
+    products_per_day: 5
+    max_live_products: 1600
+    gemini_usd_per_month: 30
+    claude_usd_per_month: 20
+
+# Rough per-call costs used to enforce the monthly caps. Check against your billing pages.
+cost_estimates_usd:
+  gemini_draft_image: 0.034     # Gemini has no free API tier for images (Dec 2026)
+  gemini_final_image: 0.034
+  claude_call: 0.01
+
+models:
+  # Gemini image model ids change often; check https://ai.google.dev/gemini-api/docs/models
+  gemini_draft: gemini-2.5-flash-image
+  gemini_final: gemini-2.5-flash-image
+  final_image_size: ""          # e.g. "4K" if the final model supports imageConfig.imageSize
+  claude: sonnet                # Claude Code CLI model alias, runs on the Claude subscription
+  claude_api: claude-haiku-5-5  # only if you ever switch to a paid API key
+
+pricing:
+  markup: 1.6                   # price = (product cost + first-item shipping) * markup, rounded up to .99
+  bands_usd:                    # price is clamped into these bands; never below the markup floor
+    mug: [16.99, 24.99]
+    tee: [24.99, 32.99]
+    hoodie: [44.99, 59.99]
+    poster: [19.99, 44.99]
+
+# Fill these with `python pod.py discover` once the Printify token is set.
+# blueprint_id / print_provider_id come from the Printify catalog.
+products:
+  mug:
+    search: "Accent Coffee Mug"
+    blueprint_id: null
+    print_provider_id: null
+    position: front
+  tee:
+    search: "Unisex Heavy Cotton Tee"
+    blueprint_id: null
+    print_provider_id: null
+    position: front
+    colors: [White, Black, Sport Grey, Navy, Natural]
+  hoodie:
+    search: "Unisex Heavy Blend Hooded Sweatshirt"
+    blueprint_id: null
+    print_provider_id: null
+    position: front
+    colors: [White, Black, Sport Grey, Navy]
+  poster:
+    search: "Matte Vertical Posters"
+    blueprint_id: null
+    print_provider_id: null
+    position: front
+
+# Added to every description. Required on Etsy, honest everywhere.
+disclosure_line: "Original design created with AI assistance and printed to order by our production partner."
+
+retire_after_days: 14          # products with no sales after this many days are set to draft (hidden, reversible)
+
+etsy:
+  enabled: false               # turn on once the Etsy shop is connected to Printify
+  drafts_per_day: 2
+  only_proven_sellers: true    # only designs that already sold on Shopify (Etsy charges $0.20 per listing)
+  products: [mug, tee]
+
+support:
+  enabled: true
+  dry_run: true                # true = log the replies and refunds it would make, send nothing
+  store_name: "Bert & Connie's"
+  signature: "The Bert & Connie's team"
+  auto_refund_max_usd: 40      # orders above this always go to alberto
+  max_auto_refunds_per_month: 5
+  max_auto_refund_usd_per_month: 120
+  lost_after_days: 25          # days after shipping before a missing parcel is refunded
+  cancel_window_hours: 12
+  max_emails_per_run: 25
+  max_replies_per_customer_per_week: 4
+  always_escalate: [complaint_or_angry, legal_or_chargeback, wholesale_or_business, custom_request, other]
+
+pinterest:
+  pins_per_day: 5
+  board_id: ""                  # set after creating the board

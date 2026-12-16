@@ -1,0 +1,68 @@
+# Social content engine settings (Bert & Connie's + Bert Co.). The code reads nothing else.
+paused: false
+dry_run: true            # true = render videos and pins into output/social/ only, never send to Buffer
+timezone: America/Los_Angeles
+site: https://bertandconnies.com
+shop_label: bertandconnies.com
+copywriter: templates    # templates ($0, instant) or claude (Claude Code CLI on the subscription, also $0)
+
+# Buffer free plan: 3 channels, 10 scheduled posts per channel at a time. The daily job tops each queue up.
+# channel ids come from `python social/engine.py buffer-check` after the channels are connected in Buffer.
+max_queue_per_channel: 9
+days_ahead: 7
+channels:
+  tiktok:
+    enabled: true
+    service: tiktok
+    buffer_channel_id: ""
+    kind: video
+    times: ["18:30"]                 # Pacific. Raise to ["11:30", "18:30"] after 2 weeks if views are growing.
+  instagram:
+    enabled: true
+    service: instagram
+    buffer_channel_id: ""
+    kind: video                      # posted as a Reel; turn on "share Reels to Facebook" in Instagram once
+    times: ["12:15"]
+  pinterest:
+    enabled: true
+    service: pinterest
+    buffer_channel_id: ""
+    kind: pin
+    times: ["07:30", "13:00", "20:30"]
+  youtube:                           # not on Buffer's free plan (3 channels). Turn on after 3 sales if wanted.
+    enabled: false
+    service: youtube
+    buffer_channel_id: ""
+    kind: video
+    times: ["16:00"]
+
+# Per-service post settings. Keys the Buffer API doesn't know are dropped automatically (see buffer.py).
+service_metadata:
+  pinterest: { board: "" }           # Buffer's board id, printed by buffer-check
+  instagram: { type: reel, shouldShareToFeed: true }
+  youtube: { privacy: public, categoryId: "22", madeForKids: false }
+  tiktok: {}
+
+# Which video format to make, by weight. new_drop only fires when a product is under 4 days old.
+video_formats:
+  connie_pick: 3
+  gift_for: 3
+  this_or_that: 2
+  new_drop: 2
+  rate_it: 1
+repeat_days: 14          # don't feature the same product on the same channel again within this many days
+pin_repeat_days: 30
+
+# Bert Co. lane (software). Off until it has its own channel; `make --brand bertco` renders it on demand.
+bertco:
+  enabled: false
+  site: fiverr.com/bertcostudio
+
+# Media hosting: Buffer pulls each file from a public URL. "shopify" uploads to the store's own Files CDN
+# (free; needs read_files + write_files scopes on the Shopify app). Files are removed 21 days after posting.
+hosting: shopify
+cleanup_days: 21
+
+# Paid ads are NOT run by this code. Rule: nothing until 3 sales, then at most $5/day (Spark Ad on the best
+# organic TikTok, or a promoted pin), and only with alberto's yes.
+ads: { unlock_after_sales: 3, max_usd_per_day: 5 }

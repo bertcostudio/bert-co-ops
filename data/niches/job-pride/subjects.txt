@@ -1,0 +1,15 @@
+nurse
+teacher
+electrician
+vet tech
+dental hygienist
+pharmacist
+plumber
+librarian
+social worker
+paramedic
+respiratory therapist
+welder
+hairstylist
+software engineer
+accountant

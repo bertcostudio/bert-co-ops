@@ -1,0 +1,80 @@
+Corgi
+Golden Retriever
+Labrador Retriever
+French Bulldog
+Dachshund
+German Shepherd
+Beagle
+Border Collie
+Australian Shepherd
+Shiba Inu
+Pug
+Boston Terrier
+Bernese Mountain Dog
+Cavalier King Charles Spaniel
+Siberian Husky
+Great Dane
+Greyhound
+Whippet
+Italian Greyhound
+Rottweiler
+Doberman
+Boxer
+Miniature Schnauzer
+Shih Tzu
+Yorkshire Terrier
+Pomeranian
+Chihuahua
+Poodle
+Goldendoodle
+Bernedoodle
+Cocker Spaniel
+English Springer Spaniel
+Vizsla
+Weimaraner
+Rhodesian Ridgeback
+Basset Hound
+Bloodhound
+Samoyed
+Akita
+Alaskan Malamute
+Newfoundland
+Saint Bernard
+Great Pyrenees
+Jack Russell Terrier
+Bull Terrier
+Staffordshire Bull Terrier
+Pit Bull
+Scottish Terrier
+West Highland White Terrier
+Cairn Terrier
+Havanese
+Maltese
+Bichon Frise
+Papillon
+Shetland Sheepdog
+Collie
+Old English Sheepdog
+Australian Cattle Dog
+Belgian Malinois
+Dalmatian
+English Bulldog
+Mastiff
+Cane Corso
+Leonberger
+Irish Wolfhound
+Irish Setter
+Brittany Spaniel
+German Shorthaired Pointer
+Labradoodle
+Cockapoo
+Basenji
+Saluki
+Borzoi
+Afghan Hound
+Lhasa Apso
+Chow Chow
+Keeshond
+Norwegian Elkhound
+Welsh Corgi Cardigan
+Miniature Pinscher

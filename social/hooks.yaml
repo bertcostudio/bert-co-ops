@@ -1,0 +1,111 @@
+# Words on screen and in captions. Placeholders: {who} {who_short} {subject} {title} {price} {n} {site} {season}
+# Connie is the shop's "manager": every video is told from her side. Keep hooks under ~9 words.
+
+niches:
+  dog-breed-gifts:
+    who: "{subject} people"
+    who_short: dog people
+    tags: ["#doglover", "#dogmom", "#giftsfordoglovers", "#{subject_tag}"]
+  cat-breed-gifts:
+    who: "{subject} people"
+    who_short: cat people
+    tags: ["#catlover", "#catmom", "#giftsforcatlovers", "#{subject_tag}"]
+  hobby-humor:
+    who: "anyone obsessed with {subject}"
+    who_short: hobby people
+    tags: ["#{subject_tag}", "#giftideas", "#hobbygifts"]
+  job-pride:
+    who: "the {subject} in your life"
+    who_short: hard workers
+    tags: ["#{subject_tag}", "#{subject_tag}life", "#giftideas"]
+  nature-outdoors:
+    who: "your outdoorsy friend"
+    who_short: outdoorsy people
+    tags: ["#outdoorgifts", "#naturelover", "#hikinggifts"]
+  coffee-and-books:
+    who: "book and coffee people"
+    who_short: readers
+    tags: ["#booktok", "#booklover", "#coffeelover"]
+  _default:
+    who: "someone who has everything"
+    who_short: gift hunters
+    tags: ["#giftideas", "#uniquegifts"]
+
+brand_tags: ["#bertandconnies", "#smallbusiness", "#dogsoftiktok"]
+
+formats:
+  connie_pick:
+    hooks:
+      - "Connie picked this week's favorites"
+      - "My dog runs a gift shop. Here are her picks"
+      - "Store manager Connie approved these"
+      - "Things Connie would buy if she had thumbs"
+      - "Connie's picks for {who_short}"
+    slide: "Connie's pick #{n}"
+    caption: "Connie (store manager, very good girl) picked these. Which one would you get? Everything's at {site}"
+  gift_for:
+    hooks:
+      - "Gift ideas for {who}"
+      - "Gifts {who_short} actually want"
+      - "Stop buying {who} candles. Try these"
+      - "Under ${price}: gifts for {who}"
+      - "If you know {who}, send them this"
+    slide: "{title}"
+    caption: "Gift ideas for {who}. Tag the one who needs one. All original designs at {site}"
+  this_or_that:
+    hooks:
+      - "A or B? Connie can't decide"
+      - "Help Connie pick. Comment A or B"
+      - "Only one can stay in the shop"
+    slide: "{title}"
+    caption: "Connie is stuck. A or B? Comment below. Both at {site}"
+  new_drop:
+    hooks:
+      - "New in the shop today"
+      - "Fresh from the wizard's workshop"
+      - "Connie just approved a new design"
+      - "This one is brand new. Thoughts?"
+    slide: "{title}"
+    caption: "Brand new at Bert & Connie's. Made to order, shipped in the US. {site}"
+  rate_it:
+    hooks:
+      - "Rate this design 1 to 10. Be honest"
+      - "Connie gave this a 10. You?"
+      - "Would you gift this? Be honest"
+    slide: "{title}"
+    caption: "Honest ratings only, Connie can take it. {site}"
+
+end_card:
+  - "New designs every day"
+  - "Made to order, shipped in the US"
+  - "Little gifts, big magic"
+
+pin:
+  titles:
+    - "{title}"
+    - "Gift idea for {who}"
+    - "{subject} gift idea"
+  description: "{title}. An original design from Bert & Connie's, printed to order and shipped in the US. Gift ideas for {who}."
+
+# Date windows (month-day, inclusive) that add a seasonal hook. Never promise delivery dates.
+seasons:
+  - { start: "12-16", end: "12-25", hooks: ["Too late to ship? Send a gift card", "Last-minute gift? Connie has a gift card"], requires: gift_card }
+  - { start: "12-26", end: "01-15", hooks: ["New year, new mug", "Treat yourself, it's January"] }
+  - { start: "01-16", end: "02-12", hooks: ["Valentine's gifts for {who}", "For your Valentine (or your dog)"] }
+  - { start: "04-15", end: "05-09", hooks: ["Mother's Day gifts for {who}", "For the {subject} mom"] }
+  - { start: "05-25", end: "06-19", hooks: ["Father's Day gifts for {who}", "For the {subject} dad"] }
+  - { start: "10-01", end: "10-31", hooks: ["Spooky season, Connie edition"] }
+  - { start: "11-01", end: "12-08", hooks: ["Holiday gifts for {who}", "Gift list: {who}"] }
+
+bertco:
+  tips:
+    - hook: "3 free automations every small business should have"
+      points: ["Missed call? Auto text back in 10 seconds", "Every quote gets a follow-up after 3 days", "Unpaid invoice? Polite reminder, no awkward call"]
+    - hook: "Your Google Sheet can email you Monday numbers"
+      points: ["Sales, leads and jobs in one email", "Runs every Monday at 7 AM", "No new software, it's your Sheet"]
+    - hook: "Stop losing leads from your website form"
+      points: ["Every form lands in one Sheet", "You get a text the same minute", "The lead gets a friendly reply right away"]
+    - hook: "A chatbot that only answers from YOUR FAQ"
+      points: ["Hours, prices, service area", "Hands off anything it doesn't know", "Lives on your site, no monthly app fee"]
+  caption: "Small tools that save small businesses hours. Built by Bert Co. Message us on Fiverr: {site}"
+  tags: ["#smallbusiness", "#automation", "#googlesheets", "#smallbusinesstips"]
