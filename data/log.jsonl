@@ -1,2 +1,3 @@
 {"at": "2026-12-16T08:24:03.046981+00:00", "status": "blocked_gemini_quota", "reason": "Gemini returned 429: this API key has no image quota. Image models need billing turned on for the key in Google AI Studio (the free tier allows 0 images)."}
 {"at": "2026-12-16T08:27:50.735098+00:00", "status": "blocked_gemini_quota", "reason": "Gemini returned 429: this API key has no image quota. Image models need billing turned on for the key in Google AI Studio (the free tier allows 0 images)."}
+{"at": "2026-12-16T08:30:47.794996+00:00", "status": "blocked_gemini_quota", "reason": "Gemini returned 429: this API key has no image quota. Image models need billing turned on for the key in Google AI Studio (the free tier allows 0 images)."}
