@@ -1,20 +1,28 @@
 name: weekly-report
 on:
   schedule:
-    - cron: "0 15 * * 1"      # Mondays 15:00 UTC
+    - cron: "0 2 * * 1"       # Sundays 6 PM Pacific (winter): weekly review data
   workflow_dispatch: {}
 jobs:
   report:
     runs-on: ubuntu-latest
+    permissions: { contents: write }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install requests pyyaml
-      - run: python pod.py report >> "$GITHUB_STEP_SUMMARY"
+      - run: mkdir -p reports && python pod.py report | tee "reports/store-week-$(date -u +%F).md" >> "$GITHUB_STEP_SUMMARY"
         env:
           PRINTIFY_TOKEN: ${{ secrets.PRINTIFY_TOKEN }}
           PRINTIFY_SHOP_ID: ${{ secrets.PRINTIFY_SHOP_ID }}
+      - name: Save the store numbers for the weekly review
+        run: |
+          git config user.name "pod-bot"
+          git config user.email "pod-bot@users.noreply.github.com"
+          git add reports
+          git diff --cached --quiet || git commit -m "weekly store report $(date -u +%F)"
+          git pull --rebase && git push
   new-niche:
     runs-on: ubuntu-latest
     permissions: { contents: write }

@@ -1,7 +1,7 @@
 name: daily-products
 on:
   schedule:
-    - cron: "17 14 * * *"     # 14:17 UTC every day
+    - cron: "7 9 * * *"       # 1:07 AM Pacific (winter): nightly scout and build
   workflow_dispatch: {}
 permissions:
   contents: write              # commits the log back so caps and history persist
