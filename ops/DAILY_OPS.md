@@ -54,6 +54,10 @@ If Chrome isn't reachable (laptop off), do the GitHub parts and say which parts 
   test it, deliver through the platform before the deadline. Revisions the same way.
 - Turn down anything on the decline list (scraping logins, spam tools, cheats, adult, crypto/finance trading).
 
-## 7. Report
+## 7. Tidy up
+Close every Chrome tab this run opened, and its tab group, unless alberto needs it for a pending step today
+(leave that one tab open and name it in the report).
+
+## 8. Report
 Post one short summary in the ops thread: what was done, numbers (orders, revenue, emails answered, posts,
 listings), and at most ONE next step for alberto. If nothing needs him, say so.
