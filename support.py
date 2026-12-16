@@ -206,6 +206,8 @@ def cmd_support() -> None:
     cfg = pod.load_config()
     if cfg.get("paused") or not cfg.get("support", {}).get("enabled"):
         print("support paused or disabled"); return
+    if not os.environ.get("SUPPORT_APP_PASSWORD"):
+        print("no SUPPORT_APP_PASSWORD; the daily ops run answers the inbox in Chrome instead"); return
     imap = imaplib.IMAP4_SSL(IMAP_HOST)
     imap.login(os.environ["SUPPORT_EMAIL"], os.environ["SUPPORT_APP_PASSWORD"])
     imap.select("INBOX")
