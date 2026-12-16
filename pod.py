@@ -506,7 +506,11 @@ def publish_drafts(cfg: dict, limit: int = 5) -> list[dict]:
     kinds = {p["blueprint_id"]: k for k, p in cfg["products"].items() if p.get("blueprint_id")}
     held = {(r["product_id"], r.get("updated_at")) for r in read_jsonl(QC_LOG) if not r["pass"]}
     out = []
-    for prod in pf("GET", f"/shops/{shop}/products.json", params={"limit": 50}).get("data", []):
+    data = pf("GET", f"/shops/{shop}/products.json", params={"limit": 50}).get("data", [])
+    print(f"drafts: shop {shop} has {len(data)} products: " + "; ".join(
+        f"{p.get('title', '')[:30]} bp={p.get('blueprint_id')} live={bool(p.get('external'))} locked={p.get('is_locked')}"
+        for p in data[:10]))
+    for prod in data:
         if len(out) >= limit:
             break
         if prod.get("external") or prod.get("is_locked") or prod["blueprint_id"] not in kinds:
