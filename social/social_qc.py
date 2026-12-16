@@ -184,6 +184,10 @@ def check_post(path: Path, service: str, kind: str, text: str, *, title: str = "
         check_pin(path, errors, warnings)
     check_text(text, service, errors, warnings, title if service == "pinterest" else "")
     check_link(link, errors, warnings, live_links)
+    if "/products/" not in (text or "") and "/products/" not in (link or ""):
+        errors.append("no product link to the store")
+    elif "/products/" not in (text or "") and service != "pinterest":
+        errors.append("caption has no product link")
     if log:
         check_repeat(text, channel or service, log, errors)
     return {"ok": not errors, "errors": errors, "warnings": warnings}

@@ -60,7 +60,7 @@ def fetch_products(site: str) -> list[dict]:
                 continue
             niche, subject = guess_niche(n["title"], n.get("tags") or [])
             out.append({"id": n["id"], "title": n["title"], "image": img["url"],
-                        "url": n.get("onlineStoreUrl") or f"{site}/products/{n['handle']}",
+                        "url": f"{site.rstrip('/')}/products/{n['handle']}",
                         "price": float(n["priceRangeV2"]["minVariantPrice"]["amount"]),
                         "created_at": n["createdAt"], "niche": niche, "subject": subject,
                         "gift_card": bool(n.get("isGiftCard"))})
@@ -158,7 +158,11 @@ def build_video_plan(fmt: str, products: list[dict], hooks: dict, cfg: dict, rnd
         slides.append({"product_id": p["id"], "image": p["image"], "text": text, "label": label,
                        "price": price_label(p["price"]) if fmt != "this_or_that" else None})
     tags = list(dict.fromkeys(info["tags"] + hooks["brand_tags"]))[:5]
-    caption = spec["caption"].format(**fill) + "\n\n" + " ".join(tags)
+    caption = spec["caption"].format(**fill)
+    shop = "\n".join(f"{('A' if fmt == 'this_or_that' and i == 0 else 'B' if fmt == 'this_or_that' else '')}"
+                     f"{': ' if fmt == 'this_or_that' else ''}{short_title(p['title'])} → {p['url']}"
+                     for i, p in enumerate(products))
+    caption = f"{caption}\n\nShop it:\n{shop}\n\n" + " ".join(tags)
     return {"format": fmt, "hook": hook, "slides": slides, "caption": caption,
             "end_line": rnd.choice(hooks["end_card"]), "product_ids": [p["id"] for p in products],
             "link": products[0]["url"]}
@@ -175,7 +179,8 @@ def build_pin_plan(p: dict, hooks: dict, cfg: dict, rnd: random.Random) -> dict:
     title = rnd.choice(hooks["pin"]["titles"]).format(title=short_title(p["title"]), **info)
     desc = hooks["pin"]["description"].format(title=short_title(p["title"]), **info)
     tags = " ".join(t for t in info["tags"][:3])
-    return {"format": "pin", "title": title[:100], "description": f"{desc} {tags}"[:500], "image": p["image"],
+    desc = f"{desc} Shop: {p['url']} {tags}"
+    return {"format": "pin", "title": title[:100], "description": desc[:500], "image": p["image"],
             "product_ids": [p["id"]], "link": p["url"]}
 
 

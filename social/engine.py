@@ -282,6 +282,44 @@ def cmd_buffer_check(args) -> None:
     print("  Channel fields:", [f["name"] for f in ch_fields])
 
 
+def cmd_doctor(args) -> None:
+    """Checks every outside dependency and writes data/social_doctor.json (committed by the workflow)."""
+    out: dict = {"ts": now().isoformat()}
+    try:
+        import shopify
+        d = shopify.gql("{ currentAppInstallation { accessScopes { handle } } shop { name primaryDomain { url } } }")
+        out["shopify_scopes"] = sorted(s["handle"] for s in d["currentAppInstallation"]["accessScopes"])
+        out["shop"] = d["shop"]
+        out["products"] = len(C.fetch_products(C.load_yaml("config.yaml")["site"]))
+    except Exception as e:  # noqa: BLE001
+        out["shopify_error"] = str(e)[:400]
+    try:
+        import buffer as B
+        org = B.organization_id()
+        out["buffer_org"] = org
+        out["channels"] = B.channels(org)
+        def tfields(name):
+            t = B.gql('query($n: String!) { __type(name: $n) { kind fields { name type { name kind ofType { name kind ofType { name kind } } } } possibleTypes { name } } }', {"n": name})["__type"]
+            return t
+        out["Channel"] = tfields("Channel")
+        names = set()
+        for f in (out["Channel"] or {}).get("fields") or []:
+            t = f["type"]
+            while t and not t.get("name"):
+                t = t.get("ofType")
+            if t and t.get("name"):
+                names.add(t["name"])
+        all_types = B.gql("{ __schema { types { name } } }")["__schema"]["types"]
+        names |= {t["name"] for t in all_types if any(k in t["name"] for k in ("Board", "Pinterest", "Upload", "Asset"))}
+        out["types"] = {n: tfields(n) for n in sorted(names) if not n.startswith("__")}
+        out["mutations"] = [f["name"] for f in B.gql('{ __type(name: "Mutation") { fields { name } } }')["__type"]["fields"]]
+    except Exception as e:  # noqa: BLE001
+        out["buffer_error"] = str(e)[:400]
+    path = PIPELINE / "data" / "social_doctor.json"
+    path.write_text(json.dumps(out, indent=1, default=str))
+    print(json.dumps({k: v for k, v in out.items() if k not in ("types", "Channel")}, indent=1, default=str)[:4000])
+
+
 def cmd_cleanup(args) -> None:
     cfg = C.load_yaml("config.yaml")
     import buffer as B
@@ -311,9 +349,10 @@ def main() -> None:
     r = sub.add_parser("run")
     r.add_argument("--dry", action="store_true")
     sub.add_parser("buffer-check")
+    sub.add_parser("doctor")
     sub.add_parser("cleanup")
     a = ap.parse_args()
-    {"demo": cmd_demo, "make": cmd_make, "run": cmd_run, "buffer-check": cmd_buffer_check,
+    {"demo": cmd_demo, "make": cmd_make, "run": cmd_run, "buffer-check": cmd_buffer_check, "doctor": cmd_doctor,
      "cleanup": cmd_cleanup}[a.cmd](a)
 
 

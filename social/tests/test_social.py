@@ -107,7 +107,7 @@ def _video(tmp_path, size="1080x1920", secs=5, color="0x4B1A6B", noise=True):
     return out
 
 
-GOOD = "Connie's pick for corgi people: the Corgi Mom Mug. Shop at bertandconnies.com #corgi #giftideas"
+GOOD = "Connie's pick for corgi people: the Corgi Mom Mug. Shop it: https://bertandconnies.com/products/corgi-mom-mug #corgi #giftideas"
 
 
 def test_qc_passes_good_video(tmp_path):
