@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-16T22:45:46.743069+00:00",
+ "ts": "2026-12-16T22:49:16.791550+00:00",
  "shopify_error": "400 Client Error: Bad Request for url: https://8p6tay-ei.myshopify.com/admin/oauth/access_token",
  "buffer_org": "6b21ee9eb4c6b8b10d023d9f",
  "channels": [
@@ -1249,5 +1249,42 @@
   "deletePostTemplate",
   "updatePostTemplate",
   "createIdea"
- ]
+ ],
+ "public_products": [
+  "https://bertandconnies.com/products/just-one-more-chapter-mug-book-lover-coffee-mug-reading-gift",
+  "https://bertandconnies.com/products/corgi-line-art-mug-minimalist-corgi-coffee-mug-corgi-lover-gift",
+  "https://bertandconnies.com/products/easily-distracted-by-birds-tee-retro-birding-shirt-bird-lover-gift",
+  "https://bertandconnies.com/products/board-games-shirt-board-games-club-vintage-park-emblem-tee",
+  "https://bertandconnies.com/products/west-highland-white-terrier-shirt-cozy-scarf-westie-tee"
+ ],
+ "pinterest_boards": [
+  {
+   "id": "6b21f249b77058c040dd76ec",
+   "service": "instagram",
+   "metadata": {}
+  },
+  {
+   "id": "6b21f14eb77058c040dd635e",
+   "service": "pinterest",
+   "metadata": {
+    "boards": []
+   }
+  },
+  {
+   "id": "6b21f111b77058c040dd5d3a",
+   "service": "tiktok",
+   "metadata": {}
+  }
+ ],
+ "board_input_fields": [
+  "boardServiceId",
+  "title",
+  "url"
+ ],
+ "buffer_upload_probe": {
+  "/": "412 Tus-Resumable Required: send the header \"Tus-Resumable: 1.0.0\" with every request but OPTIONS. See https://tus.io/protocols/resumable-upload#tus-resumable\n",
+  "/file": "412 Tus-Resumable Required: send the header \"Tus-Resumable: 1.0.0\" with every request but OPTIONS. See https://tus.io/protocols/resumable-upload#tus-resumable\n",
+  "/files": "412 Tus-Resumable Required: send the header \"Tus-Resumable: 1.0.0\" with every request but OPTIONS. See https://tus.io/protocols/resumable-upload#tus-resumable\n",
+  "/direct": "412 Tus-Resumable Required: send the header \"Tus-Resumable: 1.0.0\" with every request but OPTIONS. See https://tus.io/protocols/resumable-upload#tus-resumable\n"
+ }
 }

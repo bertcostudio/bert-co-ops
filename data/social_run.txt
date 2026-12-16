@@ -1,19 +1,7 @@
-Traceback (most recent call last):
-  File "/home/runner/work/bert-co-ops/bert-co-ops/social/engine.py", line 360, in <module>
-    main()
-  File "/home/runner/work/bert-co-ops/bert-co-ops/social/engine.py", line 355, in main
-    {"demo": cmd_demo, "make": cmd_make, "run": cmd_run, "buffer-check": cmd_buffer_check, "doctor": cmd_doctor,
-  File "/home/runner/work/bert-co-ops/bert-co-ops/social/engine.py", line 200, in cmd_run
-    products = C.fetch_products(cfg["site"])
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/bert-co-ops/bert-co-ops/social/content.py", line 56, in fetch_products
-    data = shopify.gql(q, {"after": after})["products"]
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/bert-co-ops/bert-co-ops/shopify.py", line 34, in gql
-    headers={"X-Shopify-Access-Token": token()},
-                                       ^^^^^^^
-  File "/home/runner/work/bert-co-ops/bert-co-ops/shopify.py", line 27, in token
-    r.raise_for_status()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
-    raise HTTPError(http_error_msg, response=self)
-requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://8p6tay-ei.myshopify.com/admin/oauth/access_token
+[dry] tiktok Thu 02:30 UTC new_drop -> tiktok-1217-0230.mp4
+[dry] tiktok Fri 02:30 UTC connie_pick -> tiktok-1218-0230.mp4
+[dry] instagram Thu 20:15 UTC connie_pick -> instagram-1217-2015.mp4
+[dry] instagram Fri 20:15 UTC this_or_that -> instagram-1218-2015.mp4
+[dry] pinterest Thu 04:30 UTC pin -> pinterest-1217-0430.png
+[dry] pinterest Thu 15:30 UTC pin -> pinterest-1217-1530.png
+done: 6 item(s) (dry run)
