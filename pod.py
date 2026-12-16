@@ -361,7 +361,7 @@ def run_qc(cfg: dict, kind: str, shop: str, product_id: str, listing: dict, ship
             if score is not None and score < q.get("min_score", 6):
                 problems.append(f"mockup: sellability score {score} is under {q.get('min_score', 6)}")
     append_jsonl(QC_LOG, {"at": now().isoformat(), "kind": kind, "shop": shop, "product_id": product_id,
-                          "updated_at": updated_at, "title": prod.get("title"), "pass": not problems,
+                          "updated_at": updated_at or prod.get("updated_at"), "title": prod.get("title"), "pass": not problems,
                           "problems": problems, "score": score})
     return problems, score
 

@@ -63,6 +63,7 @@ products:
     blueprint_id: 635             # Accent Coffee Mug (11, 15oz)
     print_provider_id: 99
     position: front
+    scale: 0.42                   # print area is ~2.1:1, so a square design must be under half its width or it gets clipped
   tee:
     search: "Unisex Heavy Cotton Tee"
     blueprint_id: 6               # Gildan 5000
