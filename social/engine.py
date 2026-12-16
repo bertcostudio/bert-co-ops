@@ -315,6 +315,31 @@ def cmd_doctor(args) -> None:
         out["mutations"] = [f["name"] for f in B.gql('{ __type(name: "Mutation") { fields { name } } }')["__type"]["fields"]]
     except Exception as e:  # noqa: BLE001
         out["buffer_error"] = str(e)[:400]
+    try:
+        out["public_products"] = [p["url"] for p in C.fetch_public_products(C.load_yaml("config.yaml")["site"])]
+    except Exception as e:  # noqa: BLE001
+        out["public_products_error"] = str(e)[:300]
+    try:
+        import buffer as B
+        import requests
+        out["pinterest_boards"] = B.gql("""query($org: OrganizationId!) { channels(input: { organizationId: $org }) {
+            id service metadata { ... on PinterestMetadata { boards { id serviceId name url } } } } }""",
+            {"org": out.get("buffer_org")})["channels"]
+        out["board_input_fields"] = sorted(B.input_fields("PinterestPostMetadataInput"))
+        probe = {}
+        png = HERE / "assets" / "bc-badge.png"
+        for path in ("", "/file", "/files", "/direct"):
+            try:
+                with png.open("rb") as fh:
+                    r = requests.post(f"{B.UPLOADS}{path}", headers={"Authorization": B._headers()["Authorization"]},
+                                      files={"file": ("bc-badge.png", fh, "image/png")},
+                                      data={"organizationId": out.get("buffer_org") or ""}, timeout=60)
+                probe[path or "/"] = f"{r.status_code} {r.text[:200]}"
+            except Exception as e:  # noqa: BLE001
+                probe[path or "/"] = str(e)[:200]
+        out["buffer_upload_probe"] = probe
+    except Exception as e:  # noqa: BLE001
+        out["buffer_probe_error"] = str(e)[:300]
     path = PIPELINE / "data" / "social_doctor.json"
     path.write_text(json.dumps(out, indent=1, default=str))
     print(json.dumps({k: v for k, v in out.items() if k not in ("types", "Channel")}, indent=1, default=str)[:4000])

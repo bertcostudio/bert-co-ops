@@ -45,6 +45,9 @@ def fetch_products(site: str) -> list[dict]:
     sys.path.insert(0, str(PIPELINE))
     import shopify  # noqa: E402  (pipeline/shopify.py)
 
+    if not shopify.configured():
+        return fetch_public_products(site)
+
     q = """query($after: String) { products(first: 100, after: $after, query: "status:active",
              sortKey: CREATED_AT, reverse: true) {
              pageInfo { hasNextPage endCursor }
@@ -67,6 +70,34 @@ def fetch_products(site: str) -> list[dict]:
         if not data["pageInfo"]["hasNextPage"]:
             break
         after = data["pageInfo"]["endCursor"]
+    return out
+
+
+def fetch_public_products(site: str) -> list[dict]:
+    """No Admin API keys needed: the storefront's public products.json lists every published product."""
+    import requests
+    out, page = [], 1
+    while page <= 10:
+        r = requests.get(f"{site.rstrip('/')}/products.json", params={"limit": 250, "page": page},
+                         headers={"User-Agent": "bc-social"}, timeout=30)
+        r.raise_for_status()
+        items = r.json().get("products") or []
+        for n in items:
+            imgs = n.get("images") or []
+            if not imgs:
+                continue
+            tags = n.get("tags") or []
+            if isinstance(tags, str):
+                tags = [t.strip() for t in tags.split(",") if t.strip()]
+            niche, subject = guess_niche(n["title"], tags)
+            prices = [float(v["price"]) for v in n.get("variants") or [] if v.get("price")]
+            out.append({"id": f"gid://shopify/Product/{n['id']}", "title": n["title"], "image": imgs[0]["src"],
+                        "url": f"{site.rstrip('/')}/products/{n['handle']}", "price": min(prices or [0]),
+                        "created_at": n.get("created_at") or n.get("published_at"), "niche": niche,
+                        "subject": subject, "gift_card": (n.get("product_type") or "").lower() == "gift card"})
+        if len(items) < 250:
+            break
+        page += 1
     return out
 
 
