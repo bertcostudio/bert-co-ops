@@ -42,7 +42,7 @@ formats:
       - "Things Connie would buy if she had thumbs"
       - "Connie's picks for {who_short}"
     slide: "Connie's pick #{n}"
-    caption: "Connie (store manager, very good girl) picked these. Which one would you get? Everything's at {site}"
+    caption: "Connie (store manager, very good girl) picked these for {who}. Which one would you get?"
   gift_for:
     hooks:
       - "Gift ideas for {who}"
@@ -51,29 +51,29 @@ formats:
       - "Under ${price}: gifts for {who}"
       - "If you know {who}, send them this"
     slide: "{title}"
-    caption: "Gift ideas for {who}. Tag the one who needs one. All original designs at {site}"
+    caption: "Gift ideas for {who}. Original designs, printed when you order and shipped in the US."
   this_or_that:
     hooks:
       - "A or B? Connie can't decide"
-      - "Help Connie pick. Comment A or B"
+      - "Help Connie pick: A or B"
       - "Only one can stay in the shop"
     slide: "{title}"
-    caption: "Connie is stuck. A or B? Comment below. Both at {site}"
+    caption: "Connie is stuck between these two. Which one would you pick, A or B?"
   new_drop:
     hooks:
       - "New in the shop today"
       - "Fresh from the wizard's workshop"
       - "Connie just approved a new design"
-      - "This one is brand new. Thoughts?"
+      - "Brand new design, made for {who_short}"
     slide: "{title}"
-    caption: "Brand new at Bert & Connie's. Made to order, shipped in the US. {site}"
+    caption: "New at Bert & Connie's, for {who}. Printed when you order and shipped in the US."
   rate_it:
     hooks:
       - "Rate this design 1 to 10. Be honest"
       - "Connie gave this a 10. You?"
       - "Would you gift this? Be honest"
     slide: "{title}"
-    caption: "Honest ratings only, Connie can take it. {site}"
+    caption: "Rate it 1 to 10 in the comments. Connie can take it."
 
 end_card:
   - "New designs every day"
