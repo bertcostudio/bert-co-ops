@@ -1,6 +1,6 @@
 id: T001
 lane: thumbnails
-tier: 1
+tier: 2
 status: todo
 owner_gate: approve (alberto picks which pieces go on the gig)
 brief: Build 10 original portfolio thumbnails before launching the thumbnail gig. 1280x720, under 2 MB,
