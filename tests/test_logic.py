@@ -73,8 +73,7 @@ def test_dry_run_end_to_end(tmp_path, monkeypatch):
     """Full run with Gemini and Claude faked: writes drafts, never calls Printify."""
     import io
     from PIL import Image
-    buf = io.BytesIO(); Image.new("RGB", (64, 64), "white").save(buf, "PNG")
-    png = buf.getvalue()
+    png = _png((4000, 4000), (1000, 1000, 3000, 3000))
     monkeypatch.setattr(pod, "LOG", tmp_path / "log.jsonl")
     monkeypatch.setattr(pod, "SPEND", tmp_path / "spend.jsonl")
     monkeypatch.setattr(pod, "OUT", tmp_path / "out")
@@ -173,3 +172,86 @@ def test_etsy_only_proven_sellers():
 def test_etsy_off_by_default(capsys):
     pod.cmd_etsy()
     assert "skipped" in capsys.readouterr().out
+
+
+# ---------------------------------------------------------------- QC agent
+import io as _io
+import qc
+
+DISC = "Original design created with AI assistance and printed to order by our production partner."
+GOOD_DESC = ("<p>For the reader who says just one more chapter and means five. A cozy stack of books and coffee.</p>"
+             "<p>11oz ceramic mug with a colored handle and interior. A sweet gift for book club friends.</p>"
+             f"<p>{DISC}</p>")
+GOOD_TAGS = ["book lover mug", "reading gift", "book club gift", "librarian gift", "teacher mug"]
+
+
+def _png(size, box=None, mode="RGBA"):
+    from PIL import Image, ImageDraw
+    img = Image.new(mode, size, (0, 0, 0, 0) if mode == "RGBA" else (255, 255, 255))
+    if box:
+        ImageDraw.Draw(img).rectangle(box, fill=(20, 20, 20, 255) if mode == "RGBA" else (20, 20, 20))
+    b = _io.BytesIO(); img.save(b, "PNG"); return b.getvalue()
+
+
+def test_qc_design():
+    assert qc.check_design(_png((4000, 4000), (1000, 1000, 3000, 3000))) == []
+    assert any("too small" in x for x in qc.check_design(_png((1000, 1000), (200, 200, 800, 800))))
+    assert any("nearly empty" in x for x in qc.check_design(_png((4000, 4000))))
+    assert any("whole canvas" in x for x in qc.check_design(_png((4000, 4000), (0, 0, 4000, 4000))))
+    assert any("transparent" in x for x in qc.check_design(_png((4000, 4000), (10, 10, 50, 50), mode="RGB")))
+
+
+def test_qc_listing():
+    title = "Just One More Chapter Mug, Book Lover Coffee Mug"
+    assert qc.check_listing(title, GOOD_DESC, GOOD_TAGS, DISC, ["disney"]) == []
+    assert any("missing the AI" in x for x in qc.check_listing(title, GOOD_DESC.replace(DISC, ""), GOOD_TAGS, DISC, []))
+    assert any("handmade" in x for x in qc.check_listing("Handmade " + title, GOOD_DESC, GOOD_TAGS, DISC, []))
+    assert any("disney" in x for x in qc.check_listing(title + " Disney", GOOD_DESC, GOOD_TAGS, DISC, ["disney"]))
+    assert any("tags" in x for x in qc.check_listing(title, GOOD_DESC, GOOD_TAGS[:2], DISC, []))
+    long = GOOD_TAGS + ["easily distracted by birds"]
+    assert qc.check_listing(title, GOOD_DESC, long, DISC, []) == []
+    assert any("20 characters" in x for x in qc.check_listing(title, GOOD_DESC, long, DISC, [], etsy=True))
+
+
+def test_qc_prices():
+    band = [16.99, 24.99]
+    ok = [{"id": 1, "price": 1799, "cost": 640}]
+    assert qc.check_prices(ok, {1: 729}, band, 0.35) == []
+    assert any("band minimum" in x for x in qc.check_prices([{"id": 1, "price": 999, "cost": 640}], {}, band, 0.35))
+    assert any("margin" in x for x in qc.check_prices([{"id": 1, "price": 1799, "cost": 1500}], {}, band, 0.35))
+    assert qc.check_prices([{"id": 1, "price": 100, "cost": 640, "is_enabled": False}], {}, band, 0.35) == []
+
+
+def test_qc_mockup():
+    assert qc.check_mockup(lambda p, i: {"pass": True, "score": 8}, b"x", "mug", "t", "") == ([], 8)
+    probs, _ = qc.check_mockup(lambda p, i: {"pass": False, "reasons": ["text cut off"]}, b"x", "mug", "t", "")
+    assert probs == ["mockup: text cut off"]
+
+
+def test_failed_qc_is_never_published(tmp_path, monkeypatch):
+    monkeypatch.setattr(pod, "QC_LOG", tmp_path / "qc.jsonl")
+    calls = []
+    prod = {"id": "p1", "title": "Corgi Line Art Mug, Minimalist Corgi Coffee Mug", "description": GOOD_DESC,
+            "tags": GOOD_TAGS, "variants": [{"id": 1, "price": 1799, "cost": 640, "is_enabled": True}],
+            "images": [{"src": "http://x/m.png", "is_default": True}]}
+    def fake_pf(method, path, **kw):
+        calls.append((method, path))
+        return prod if method in ("POST", "GET") and "publish" not in path else {}
+    monkeypatch.setattr(pod, "pf", fake_pf)
+    monkeypatch.setattr(pod, "pick_variants", lambda bp, pp, c: [{"id": 1}])
+    monkeypatch.setattr(pod, "shipping_cents", lambda bp, pp: {1: 729})
+    monkeypatch.setattr(pod, "first_mockup_png", lambda s, p: b"png")
+    cfg = pod.load_config()
+    cfg["disclosure_line"] = DISC
+    cfg["products"]["mug"].update(blueprint_id=635, print_provider_id=99)
+    listing = {"titles": {"mug": prod["title"]}, "description_html": GOOD_DESC, "tags": GOOD_TAGS}
+
+    monkeypatch.setattr(pod, "claude_json", lambda c, p, i=None: {"pass": False, "reasons": ["art cropped"], "score": 7})
+    r = pod.create_product(cfg, "mug", "img", listing, None, shop="s")
+    assert r["qc_pass"] is False and not any("publish" in c[1] for c in calls)
+
+    calls.clear()
+    monkeypatch.setattr(pod, "claude_json", lambda c, p, i=None: {"pass": True, "score": 8})
+    r = pod.create_product(cfg, "mug", "img", listing, None, shop="s")
+    assert r["qc_pass"] is True and any("publish" in c[1] for c in calls)
+    assert len(pod.read_jsonl(tmp_path / "qc.jsonl")) == 2

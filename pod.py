@@ -29,11 +29,14 @@ from pathlib import Path
 import requests
 import yaml
 
+import qc
+
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 OUT = ROOT / "output"
 LOG = DATA / "log.jsonl"
 SPEND = DATA / "spend.jsonl"
+QC_LOG = DATA / "qc.jsonl"
 CONFIG = ROOT / "config.yaml"
 
 PRINTIFY = "https://api.printify.com/v1"
@@ -280,7 +283,7 @@ def pick_variants(bp: int, pp: int, colors: list[str] | None) -> list[dict]:
 
 
 def create_product(cfg: dict, kind: str, image_id: str, listing: dict, suggested: float | None,
-                   shop: str | None = None, publish: bool = True) -> dict:
+                   shop: str | None = None, publish: bool = True, phrase: str = "") -> dict:
     p = cfg["products"][kind]
     bp, pp = p["blueprint_id"], p["print_provider_id"]
     variants = pick_variants(bp, pp, p.get("colors"))
@@ -305,12 +308,52 @@ def create_product(cfg: dict, kind: str, image_id: str, listing: dict, suggested
                "price": price_cents(v["cost"], ship.get(v["id"], 0), cfg["pricing"]["markup"], band, suggested)}
               for v in prod["variants"] if v["id"] in ids]
     pf("PUT", f"/shops/{shop}/products/{prod['id']}.json", json={"variants": priced})
-    if not publish:
-        return {"product_id": prod["id"], "prices": sorted({v["price"] for v in priced})}
+    result = {"product_id": prod["id"], "prices": sorted({v["price"] for v in priced})}
+    problems, score = run_qc(cfg, kind, shop, prod["id"], listing, ship, band, phrase, etsy=not publish)
+    result.update({"qc_pass": not problems, "qc_problems": problems, "qc_score": score})
+    if not publish or problems:
+        return result
     pf("POST", f"/shops/{shop}/products/{prod['id']}/publish.json",
        json={"title": True, "description": True, "images": True, "variants": True,
              "tags": True, "keyFeatures": True, "shipping_template": True})
-    return {"product_id": prod["id"], "prices": sorted({v["price"] for v in priced})}
+    return result
+
+
+def first_mockup_png(shop: str, product_id: str) -> bytes | None:
+    """Printify renders mockups a few seconds after creation; wait briefly for the default one."""
+    for _ in range(6):
+        prod = pf("GET", f"/shops/{shop}/products/{product_id}.json")
+        imgs = [i for i in prod.get("images", []) if i.get("is_default")] or prod.get("images", [])
+        if imgs:
+            r = requests.get(imgs[0]["src"], timeout=60)
+            if r.ok:
+                return r.content
+        time.sleep(5)
+    return None
+
+
+def run_qc(cfg: dict, kind: str, shop: str, product_id: str, listing: dict, ship: dict,
+           band: list[float], phrase: str, etsy: bool = False) -> tuple[list[str], int | None]:
+    """QC agent: listing, price and mockup checks on the created (still unpublished) product."""
+    q = cfg.get("qc", {})
+    prod = pf("GET", f"/shops/{shop}/products/{product_id}.json")
+    problems = qc.check_listing(prod.get("title", ""), prod.get("description", ""), prod.get("tags", []),
+                                cfg.get("disclosure_line", ""), lines("blocklist.txt"), etsy=etsy)
+    problems += qc.check_prices(prod.get("variants", []), ship, band, q.get("min_margin", 0.35))
+    score = None
+    if q.get("mockup_check", True):
+        png = first_mockup_png(shop, product_id)
+        if png is None:
+            problems.append("mockup: Printify did not return a mockup image")
+        else:
+            more, score = qc.check_mockup(lambda prompt, img: claude_json(cfg, prompt, img), png, kind,
+                                          prod.get("title", ""), phrase)
+            problems += more
+            if score is not None and score < q.get("min_score", 6):
+                problems.append(f"mockup: sellability score {score} is under {q.get('min_score', 6)}")
+    append_jsonl(QC_LOG, {"at": now().isoformat(), "kind": kind, "shop": shop, "product_id": product_id,
+                          "title": prod.get("title"), "pass": not problems, "problems": problems, "score": score})
+    return problems, score
 
 
 # ---------------------------------------------------------------- pipeline steps
@@ -420,6 +463,9 @@ def make_one(cfg: dict) -> dict:
     folder = OUT / f"{now():%Y%m%d-%H%M%S}-{slug}"
     folder.mkdir(parents=True, exist_ok=True)
     print_png = to_print_file(final)
+    design_problems = qc.check_design(print_png, cfg.get("qc", {}).get("min_design_px", 2400))
+    if design_problems:
+        return {**idea, "status": "qc_failed", "reasons": design_problems}
     (folder / "design.png").write_bytes(print_png)
     (folder / "listing.json").write_text(json.dumps({"idea": idea, "brief": brief, "listing": listing,
                                                      "qa": final_verdict}, indent=2))
@@ -436,7 +482,10 @@ def make_one(cfg: dict) -> dict:
         if not p.get("blueprint_id"):
             continue
         suggested = (listing.get("suggested_price_usd") or {}).get(kind)
-        products[kind] = create_product(cfg, kind, up["id"], listing, suggested)
+        products[kind] = create_product(cfg, kind, up["id"], listing, suggested, phrase=idea.get("phrase", ""))
+    if not any(v.get("qc_pass") for v in products.values()):
+        return {**row, "status": "qc_failed", "printify": products,
+                "reasons": sorted({x for v in products.values() for x in v.get("qc_problems", [])})}
     return {**row, "status": "published", "printify": products, "image_id": up["id"], "listing": listing}
 
 
@@ -547,7 +596,8 @@ def cmd_etsy() -> None:
         for kind in e.get("products", list(cfg["products"])):
             if cfg["products"].get(kind, {}).get("blueprint_id"):
                 made[kind] = create_product(cfg, kind, r["image_id"], r["listing"], None,
-                                            shop=os.environ["PRINTIFY_ETSY_SHOP_ID"], publish=False)
+                                            shop=os.environ["PRINTIFY_ETSY_SHOP_ID"], publish=False,
+                                            phrase=r.get("phrase", ""))
         append_jsonl(LOG, {"at": now().isoformat(), "status": "etsy_draft", "idea_key": r["idea_key"],
                            "design_name": r.get("design_name"), "printify": made})
         print(f"  Etsy draft ready for review: {r.get('design_name')}")
@@ -624,6 +674,12 @@ def cmd_report() -> None:
     for r in sup:
         acts[r["action"]] = acts.get(r["action"], 0) + 1
     print(f"Support last 7 days: {acts}")
+    qcr = [r for r in read_jsonl(QC_LOG) if r.get("at", "") >= week]
+    if qcr:
+        failed = [r for r in qcr if not r["pass"]]
+        print(f"QC last 7 days: {len(qcr) - len(failed)} passed, {len(failed)} held back as drafts")
+        for r in failed[:10]:
+            print(f"  QC held: {r.get('title')}: {'; '.join(r['problems'][:3])}")
     etsy_new = [r for r in recent if r.get("status") == "etsy_draft"]
     if etsy_new:
         print(f"Etsy drafts waiting for alberto to review and publish in Printify: {[r.get('design_name') for r in etsy_new]}")

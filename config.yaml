@@ -84,6 +84,14 @@ products:
 # Added to every description. Required on Etsy, honest everywhere.
 disclosure_line: "Original design created with AI assistance and printed to order by our production partner."
 
+# QC agent: every product is checked as an unpublished draft and only published if all checks pass.
+# Failures stay as drafts in Printify and are listed in data/qc.jsonl and the weekly report.
+qc:
+  min_design_px: 2400          # long side of the print file
+  min_margin: 0.35             # profit / price after product cost and card fees
+  mockup_check: true           # Claude looks at the real mockup (runs on the subscription, no API bill)
+  min_score: 6                 # 1-10 sellability score from the mockup check
+
 retire_after_days: 14          # products with no sales after this many days are set to draft (hidden, reversible)
 
 etsy:

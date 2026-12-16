@@ -64,6 +64,21 @@ no delivery 25 days after shipping, or a cancel request within 12 hours. Angry c
 threats, business offers and custom requests are labeled `needs-alberto` in Gmail and listed in the weekly report.
 It starts with `support.dry_run: true` (logs what it would do in data/support.jsonl, sends nothing).
 
+## QC agent (qc.py, every product)
+
+Nothing goes live without passing QC. Each product is created in Printify as an unpublished draft, checked, and
+only then published. A failure stays a draft and shows up in `data/qc.jsonl` and the weekly report.
+
+| Check | What fails it | Cost |
+|---|---|---|
+| Design file | under 2400px, no transparent background, nearly empty, or a solid block | free (code) |
+| Listing | title over 70 characters, short description, missing the AI + production-partner line, "handmade"/"official"/"free shipping" style claims, blocklisted terms, under 5 or duplicate tags; Etsy: over 13 tags or tags over 20 characters | free (code) |
+| Price | any variant under its band minimum or under 35% margin after product cost and card fees | free (code) |
+| Mockup | Claude looks at the real Printify mockup: cropped or off-center art, misspelled text, poor contrast on the product color, halos or blur, lookalikes of brands or other sellers, title not matching the image; or a sellability score under 6 | Claude subscription |
+
+This is on top of the design QA that already runs on every Gemini image before it is used. Settings are under
+`qc:` in `config.yaml`.
+
 ## Product rotation
 
 `python pod.py retire` (runs daily) sets any product with no sales after 14 days to draft. It disappears from the
