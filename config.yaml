@@ -96,9 +96,9 @@ qc:
 retire_after_days: 14          # products with no sales after this many days are set to draft (hidden, reversible)
 
 etsy:
-  enabled: false               # turn on once the Etsy shop is connected to Printify
+  enabled: true                # does nothing until an Etsy shop is connected in Printify (id found from the token)
   drafts_per_day: 2
-  only_proven_sellers: true    # only designs that already sold on Shopify (Etsy charges $0.20 per listing)
+  only_proven_sellers: false   # drafts are free; Etsy charges $0.20 only when alberto publishes one
   products: [mug, tee]
 
 support:

@@ -268,6 +268,10 @@ def ensure_shop_id():
         pick = [s for s in shops if s.get("sales_channel") == "shopify"] or shops
         if pick:
             os.environ["PRINTIFY_SHOP_ID"] = str(pick[0]["id"])
+    if os.environ.get("PRINTIFY_TOKEN") and not os.environ.get("PRINTIFY_ETSY_SHOP_ID"):
+        etsy = [s for s in (pf("GET", "/shops.json") or []) if s.get("sales_channel") == "etsy"]
+        if etsy:
+            os.environ["PRINTIFY_ETSY_SHOP_ID"] = str(etsy[0]["id"])
 
 
 def shipping_cents(bp: int, pp: int) -> dict[int, int]:
