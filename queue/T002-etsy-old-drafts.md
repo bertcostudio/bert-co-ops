@@ -1,6 +1,6 @@
 id: T002
 lane: etsy
-tier: 2
+tier: 1
 status: held
 owner_gate: publish
 brief: Two Etsy drafts (Board Games Club Park Emblem, Cozy Scarf Westie) were made on Dec 16 before the

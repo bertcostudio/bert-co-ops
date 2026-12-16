@@ -24,8 +24,8 @@ the morning report and move on.
 Monthly profit goal: **open** (recommended $100 for January), raised each month it is met.
 
 Effort by tier, reweighted every 30 days by dollars per owner hour:
-- Tier 1, ~60%: software by request, YouTube thumbnails.
-- Tier 2, ~30%: Shopify store, Etsy store.
+- Tier 1, ~60%: software by request, Shopify store, Etsy store (alberto, Dec 16).
+- Tier 2, ~30%: YouTube thumbnails.
 - Tier 3, ~10%: 2D game assets, clipping.
 
 ## 2. Owner time
@@ -366,7 +366,7 @@ Recommended answers in brackets; they apply until he answers.
 - 2026-12-16 Merged alberto's master operating prompt (Dec 16) into the Mandate (was: playbook.md +
   this file's skills notes + ops/DAILY_OPS.md). Sources: his prompt, project memory (playbook,
   shopify-pod-store, social-marketing, smb-ai-offer, business-ideas, brand, daily-ops, agent-skills).
-  - Added: six-lane model with tiers (software + thumbnails first), role/mission and conflict order, owner
+  - Added: six-lane model with tiers, role/mission and conflict order, owner
     time list, agent team, skills by agent, lane playbooks with done checks, quality scores, guardrail
     table, IP rules (USPTO check, takedown steps), repo layout, run schedule, morning report and weekly
     scorecard, 30-day reweighting.
@@ -383,3 +383,5 @@ Recommended answers in brackets; they apply until he answers.
     lead-finder -> prospecting, seo-ai-visibility -> ai-search-optimization/ai-seo, proposal-builder ->
     sales-enablement/offers, outreach-composer -> cold-email, report-builder -> performance-report.
   - Created status.md, queue/, ledger/, research/, assets/, drafts/, clips/, reports/, brand/.
+- 2026-12-16 alberto (Project chat): software and the Shopify/Etsy stores are the top two; Tier 1 is now
+  software + Shopify + Etsy, thumbnails move to Tier 2 (prompt had thumbnails in Tier 1, stores in Tier 2).

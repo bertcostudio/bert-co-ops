@@ -46,7 +46,7 @@ do the GitHub parts and say what waited.
    links to its bertandconnies.com page. Fix or unschedule any that don't. Draft replies to comments and DMs
    into `drafts/` for alberto. No ads unless the Money rules allow and he said yes.
 
-7. **Queue.** Advance the top tasks by tier (Tier 1 first: software, thumbnails). Update each task file and
+7. **Queue.** Advance the top tasks by tier (Tier 1 first: software, Shopify, Etsy). Update each task file and
    `status.md`.
 
 8. **Tidy.** Close the run's Chrome tabs and tab group, unless alberto needs one for a pending step today.
