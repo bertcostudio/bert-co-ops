@@ -182,7 +182,11 @@ def claude_cli(cfg: dict, prompt: str, image_png: bytes | None = None) -> str:
             path.write_bytes(image_png)
             prompt = f"First use the Read tool to look at the image at {path}. Then answer.\n\n{prompt}"
             args += ["--allowedTools", "Read"]
-        r = subprocess.run(args, input=prompt, capture_output=True, text=True, timeout=300, cwd=tmp)
+        env = dict(os.environ)
+        if env.get("CLAUDE_CODE_OAUTH_TOKEN"):
+            # Tokens pasted from a terminal often carry a line wrap; the CLI rejects any whitespace.
+            env["CLAUDE_CODE_OAUTH_TOKEN"] = "".join(env["CLAUDE_CODE_OAUTH_TOKEN"].split())
+        r = subprocess.run(args, input=prompt, capture_output=True, text=True, timeout=300, cwd=tmp, env=env)
     try:
         out = json.loads(r.stdout)
     except ValueError:
