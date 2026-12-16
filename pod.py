@@ -250,6 +250,15 @@ def pf(method: str, path: str, **kw):
     raise RuntimeError("Printify rate limited 5 times")
 
 
+def ensure_shop_id():
+    """If PRINTIFY_SHOP_ID is not set, find the Shopify-connected shop with the token."""
+    if os.environ.get("PRINTIFY_TOKEN") and not os.environ.get("PRINTIFY_SHOP_ID"):
+        shops = pf("GET", "/shops.json") or []
+        pick = [s for s in shops if s.get("sales_channel") == "shopify"] or shops
+        if pick:
+            os.environ["PRINTIFY_SHOP_ID"] = str(pick[0]["id"])
+
+
 def shipping_cents(bp: int, pp: int) -> dict[int, int]:
     """First-item US shipping cost per variant id."""
     data = pf("GET", f"/catalog/blueprints/{bp}/print_providers/{pp}/shipping.json")
@@ -629,6 +638,7 @@ def cmd_report() -> None:
 
 
 if __name__ == "__main__":
+    ensure_shop_id()
     cmd = sys.argv[1] if len(sys.argv) > 1 else "run"
     {"run": cmd_run, "discover": cmd_discover, "report": cmd_report, "new-niche": cmd_new_niche,
      "retire": cmd_retire, "etsy": cmd_etsy}[cmd]()
