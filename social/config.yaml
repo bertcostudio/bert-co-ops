@@ -9,7 +9,6 @@ copywriter: templates    # templates ($0, instant) or claude (Claude Code CLI on
 # Buffer free plan: 3 channels, 10 scheduled posts per channel at a time. The daily job tops each queue up.
 # channel ids come from `python social/engine.py buffer-check` after the channels are connected in Buffer.
 max_queue_per_channel: 9
-max_new_per_channel: 1   # first live run: one post per channel to check them in Buffer; then remove
 days_ahead: 7
 channels:
   tiktok:
