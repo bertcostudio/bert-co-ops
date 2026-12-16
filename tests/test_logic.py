@@ -294,3 +294,8 @@ def test_publish_hand_made_drafts(tmp_path, monkeypatch):
     assert pod.publish_drafts(cfg) == [] and published == []
     good["updated_at"] = "u2"
     assert len(pod.publish_drafts(cfg)) == 1
+
+
+def test_qc_listing_handles_html_entities():
+    desc = GOOD_DESC.replace(DISC, DISC.replace(" ", "&nbsp;", 3))
+    assert qc.check_listing("Just One More Chapter Mug, Book Lover Coffee Mug", desc, GOOD_TAGS, DISC, []) == []

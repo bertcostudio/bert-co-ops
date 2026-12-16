@@ -21,8 +21,10 @@ BANNED_CLAIMS = ["handmade", "hand made", "hand-drawn", "hand drawn", "hand pain
 HTML_TAG = re.compile(r"<[^>]+>")
 
 
-def plain(html: str) -> str:
-    return re.sub(r"\s+", " ", HTML_TAG.sub(" ", html or "")).strip()
+def plain(html_text: str) -> str:
+    import html
+    text = html.unescape(HTML_TAG.sub(" ", html_text or "")).replace("\u00a0", " ")
+    return re.sub(r"\s+", " ", text).strip()
 
 
 # ---------------------------------------------------------------- design file
@@ -57,7 +59,7 @@ def check_listing(title: str, description_html: str, tags: list[str], disclosure
     if len(desc) < 150:
         problems.append(f"description too short ({len(desc)} characters)")
     if disclosure and disclosure.lower().rstrip(".") not in desc.lower():
-        problems.append("description is missing the AI and production-partner line")
+        problems.append(f"description is missing the AI and production-partner line (ends: ...{desc[-90:]!r})")
     for word in BANNED_CLAIMS:
         if word in low:
             problems.append(f"misleading claim: '{word}'")
