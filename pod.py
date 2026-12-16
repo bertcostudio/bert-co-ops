@@ -753,6 +753,10 @@ def cmd_report() -> None:
         data = orders.get("data", [])
         stuck = [o["id"] for o in data if o.get("status") in ("on-hold", "payment-not-received")]
         print(f"Printify orders on first page: {len(data)}; needing attention: {stuck}")
+        for o in data:
+            if o.get("created_at", "")[:10] >= week[:10] or o.get("status") not in ("fulfilled", "canceled"):
+                print(f"  order {o.get('metadata', {}).get('shop_order_label', o['id'])}: {o.get('status')}, "
+                      f"created {o.get('created_at', '')[:10]}, total ${o.get('total_price', 0) / 100:.2f}")
 
 
 if __name__ == "__main__":

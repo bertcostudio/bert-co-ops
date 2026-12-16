@@ -9,3 +9,4 @@
 | design-taste-frontend | Leonxlnx/taste-skill @ 952435f | MIT | Node checker scripts + 38 MB assets; Stop hook gates only during an active build. |
 | in-your-own-words | cursor/plugins (pstack) @ 517abfc | MIT | Changed: allowed automatic use (upstream was slash-command only). |
 | 46 marketing skills (ab-testing … video) | coreyhaines31/marketingskills @ 913b902 | MIT | Evals dropped. Some reference paid tools: ask before using any. |
+| grill-me, grilling | mattpocock/skills @ 0cf239c | MIT | Markdown only. Changed: grill-me allowed automatic use (upstream was slash-command only) and its description names customer software intake. |
