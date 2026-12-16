@@ -91,6 +91,8 @@ def test_dry_run_end_to_end(tmp_path, monkeypatch):
     monkeypatch.setattr(pod, "claude_json", fake_json)
     monkeypatch.setattr(pod, "_ORDERS", None)
     monkeypatch.delenv("PRINTIFY_TOKEN", raising=False)
+    real_load = pod.load_config
+    monkeypatch.setattr(pod, "load_config", lambda: {**real_load(), "dry_run": True})
     pod.cmd_run()
     rows = pod.read_jsonl(pod.LOG)
     assert len(rows) == pod.load_config()["caps"]["phase0"]["products_per_day"] and all(r["status"] == "draft" for r in rows)
@@ -255,3 +257,39 @@ def test_failed_qc_is_never_published(tmp_path, monkeypatch):
     r = pod.create_product(cfg, "mug", "img", listing, None, shop="s")
     assert r["qc_pass"] is True and any("publish" in c[1] for c in calls)
     assert len(pod.read_jsonl(tmp_path / "qc.jsonl")) == 2
+
+
+def test_publish_hand_made_drafts(tmp_path, monkeypatch):
+    monkeypatch.setattr(pod, "LOG", tmp_path / "log.jsonl")
+    monkeypatch.setattr(pod, "QC_LOG", tmp_path / "qc.jsonl")
+    monkeypatch.setenv("PRINTIFY_SHOP_ID", "s")
+    good = {"id": "a", "blueprint_id": 635, "print_provider_id": 99, "updated_at": "u1",
+            "title": "Corgi Line Art Mug, Minimalist Corgi Coffee Mug", "description": GOOD_DESC, "tags": GOOD_TAGS,
+            "variants": [{"id": 1, "price": 1799, "cost": 640, "is_enabled": True}], "images": []}
+    live = dict(good, id="b", external={"id": "x"})
+    other = dict(good, id="c", blueprint_id=999)
+    published = []
+    def fake_pf(method, path, **kw):
+        if path.endswith("products.json"):
+            return {"data": [good, live, other]}
+        if "publish" in path:
+            published.append(path); return {}
+        return good
+    monkeypatch.setattr(pod, "pf", fake_pf)
+    monkeypatch.setattr(pod, "shipping_cents", lambda bp, pp: {1: 729})
+    monkeypatch.setattr(pod, "first_mockup_png", lambda s, p: b"png")
+    prompts = []
+    monkeypatch.setattr(pod, "claude_json", lambda c, p, i=None: prompts.append(p) or {"pass": True, "score": 8})
+    cfg = pod.load_config(); cfg["disclosure_line"] = DISC
+    rows = pod.publish_drafts(cfg)
+    assert [r["status"] for r in rows] == ["published_draft"] and published == ["/shops/s/products/a/publish.json"]
+    assert "spelled correctly" in prompts[0]
+    assert pod.live_count() == 1
+
+    # a held-back draft is not re-checked until it is edited
+    monkeypatch.setattr(pod, "claude_json", lambda c, p, i=None: {"pass": False, "reasons": ["blurry"]})
+    good["id"] = "d"; published.clear()
+    assert pod.publish_drafts(cfg)[0]["status"] == "qc_failed"
+    assert pod.publish_drafts(cfg) == [] and published == []
+    good["updated_at"] = "u2"
+    assert len(pod.publish_drafts(cfg)) == 1

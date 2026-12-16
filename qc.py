@@ -104,7 +104,7 @@ def check_prices(variants: list[dict], ship_cents: dict, band_usd: list[float], 
 # ---------------------------------------------------------------- mockup (Claude vision)
 
 MOCKUP_PROMPT = """You are the final quality check before a print-on-demand product goes on sale.
-Product: {kind}. Title: {title!r}. Text that must appear on the design exactly (empty means none): {phrase!r}.
+Product: {kind}. Title: {title!r}. Text on the design: {phrase_rule}
 Look at this real product mockup and fail it if ANY of these is true:
 - the design is cut off, off-center, tiny, or runs past the printable area
 - text is misspelled, garbled, upside down or hard to read at normal size
@@ -115,9 +115,15 @@ Look at this real product mockup and fail it if ANY of these is true:
 Return JSON keys: "pass" (true/false), "reasons" (list of short strings), "score" (1-10 how sellable it looks)."""
 
 
-def check_mockup(ask_claude, mockup_png: bytes, kind: str, title: str, phrase: str) -> tuple[list[str], int | None]:
+def check_mockup(ask_claude, mockup_png: bytes, kind: str, title: str, phrase: str | None) -> tuple[list[str], int | None]:
     """ask_claude(prompt, png) -> dict. Returns (problems, score)."""
-    verdict = ask_claude(MOCKUP_PROMPT.format(kind=kind, title=title, phrase=phrase or ""), mockup_png)
+    if phrase is None:
+        rule = "not given; any text must be spelled correctly and make sense with the title."
+    elif phrase:
+        rule = f"must read exactly {phrase!r}."
+    else:
+        rule = "none expected; fail it if words appear."
+    verdict = ask_claude(MOCKUP_PROMPT.format(kind=kind, title=title, phrase_rule=rule), mockup_png)
     if verdict.get("pass"):
         return [], verdict.get("score")
     return [f"mockup: {r}" for r in (verdict.get("reasons") or ["failed visual check"])], verdict.get("score")

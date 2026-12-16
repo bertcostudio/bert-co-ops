@@ -60,13 +60,13 @@ pricing:
 products:
   mug:
     search: "Accent Coffee Mug"
-    blueprint_id: null
-    print_provider_id: null
+    blueprint_id: 635             # Accent Coffee Mug (11, 15oz)
+    print_provider_id: 99
     position: front
   tee:
     search: "Unisex Heavy Cotton Tee"
-    blueprint_id: null
-    print_provider_id: null
+    blueprint_id: 6               # Gildan 5000
+    print_provider_id: 99
     position: front
     colors: [White, Black, Sport Grey, Navy, Natural]
   hoodie:

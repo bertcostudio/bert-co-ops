@@ -128,7 +128,7 @@ def published_today() -> int:
 
 def live_count() -> int:
     rows = read_jsonl(LOG)
-    kinds = sum(len(r.get("printify") or {}) or 1 for r in rows if r.get("status") == "published")
+    kinds = sum(len(r.get("printify") or {}) or 1 for r in rows if r.get("status") in ("published", "published_draft"))
     return kinds - sum(1 for r in rows if r.get("status") == "retired")
 
 
@@ -291,7 +291,7 @@ def pick_variants(bp: int, pp: int, colors: list[str] | None) -> list[dict]:
 
 
 def create_product(cfg: dict, kind: str, image_id: str, listing: dict, suggested: float | None,
-                   shop: str | None = None, publish: bool = True, phrase: str = "") -> dict:
+                   shop: str | None = None, publish: bool = True, phrase: str | None = "") -> dict:
     p = cfg["products"][kind]
     bp, pp = p["blueprint_id"], p["print_provider_id"]
     variants = pick_variants(bp, pp, p.get("colors"))
@@ -341,7 +341,8 @@ def first_mockup_png(shop: str, product_id: str) -> bytes | None:
 
 
 def run_qc(cfg: dict, kind: str, shop: str, product_id: str, listing: dict, ship: dict,
-           band: list[float], phrase: str, etsy: bool = False) -> tuple[list[str], int | None]:
+           band: list[float], phrase: str | None, etsy: bool = False,
+           updated_at: str | None = None) -> tuple[list[str], int | None]:
     """QC agent: listing, price and mockup checks on the created (still unpublished) product."""
     q = cfg.get("qc", {})
     prod = pf("GET", f"/shops/{shop}/products/{product_id}.json")
@@ -360,7 +361,8 @@ def run_qc(cfg: dict, kind: str, shop: str, product_id: str, listing: dict, ship
             if score is not None and score < q.get("min_score", 6):
                 problems.append(f"mockup: sellability score {score} is under {q.get('min_score', 6)}")
     append_jsonl(QC_LOG, {"at": now().isoformat(), "kind": kind, "shop": shop, "product_id": product_id,
-                          "title": prod.get("title"), "pass": not problems, "problems": problems, "score": score})
+                          "updated_at": updated_at, "title": prod.get("title"), "pass": not problems,
+                          "problems": problems, "score": score})
     return problems, score
 
 
@@ -497,11 +499,44 @@ def make_one(cfg: dict) -> dict:
     return {**row, "status": "published", "printify": products, "image_id": up["id"], "listing": listing}
 
 
+def publish_drafts(cfg: dict, limit: int = 5) -> list[dict]:
+    """Drafts made by hand in Printify (no pipeline row) get the same QC and are published if they pass.
+    Drafts QC already held back are not re-checked until someone edits them."""
+    shop = os.environ["PRINTIFY_SHOP_ID"]
+    kinds = {p["blueprint_id"]: k for k, p in cfg["products"].items() if p.get("blueprint_id")}
+    held = {(r["product_id"], r.get("updated_at")) for r in read_jsonl(QC_LOG) if not r["pass"]}
+    out = []
+    for prod in pf("GET", f"/shops/{shop}/products.json", params={"limit": 50}).get("data", []):
+        if len(out) >= limit:
+            break
+        if prod.get("external") or prod.get("is_locked") or prod["blueprint_id"] not in kinds:
+            continue
+        if (prod["id"], prod.get("updated_at")) in held:
+            continue
+        kind = kinds[prod["blueprint_id"]]
+        ship = shipping_cents(prod["blueprint_id"], prod["print_provider_id"])
+        problems, score = run_qc(cfg, kind, shop, prod["id"], {}, ship, cfg["pricing"]["bands_usd"][kind], None,
+                                 updated_at=prod.get("updated_at"))
+        if not problems:
+            pf("POST", f"/shops/{shop}/products/{prod['id']}/publish.json",
+               json={"title": True, "description": True, "images": True, "variants": True,
+                     "tags": True, "keyFeatures": True, "shipping_template": True})
+        row = {"at": now().isoformat(), "status": "published_draft" if not problems else "qc_failed",
+               "idea_key": f"manual|{prod['id']}", "design_name": prod.get("title"), "qc_score": score,
+               "printify": {kind: {"product_id": prod["id"]}}, "reasons": problems}
+        append_jsonl(LOG, row)
+        print(f"  {row['status']}: {prod.get('title')} {problems or ''}")
+        out.append(row)
+    return out
+
+
 def cmd_run() -> None:
     cfg = load_config()
     if cfg.get("paused"):
         print("paused: true in config.yaml; nothing to do")
         return
+    if not cfg["dry_run"] and os.environ.get("PRINTIFY_TOKEN") and os.environ.get("PRINTIFY_SHOP_ID"):
+        publish_drafts(cfg)
     c = caps(cfg)
     todo = min(c["products_per_day"] - published_today(), c["max_live_products"] - live_count())
     if cfg["dry_run"]:
@@ -517,6 +552,14 @@ def cmd_run() -> None:
             print(f"stopped: {e}")
             append_jsonl(LOG, {"at": now().isoformat(), "status": "cap", "reason": str(e)})
             break
+        except requests.HTTPError as e:
+            if e.response is not None and e.response.status_code == 429 and GEMINI in str(e.response.url):
+                msg = ("Gemini returned 429: this API key has no image quota. Image models need billing "
+                       "turned on for the key in Google AI Studio (the free tier allows 0 images).")
+                print(f"stopped: {msg}")
+                append_jsonl(LOG, {"at": now().isoformat(), "status": "blocked_gemini_quota", "reason": msg})
+                break
+            raise
         row["at"] = now().isoformat()
         append_jsonl(LOG, row)
         print(f"  {row['status']}: {row.get('design_name', row['idea_key'])}")
@@ -544,7 +587,7 @@ def retire_candidates(rows: list[dict], sold: set[str], days: int, retired: set[
     cutoff = (now() - dt.timedelta(days=days)).isoformat()
     out = []
     for r in rows:
-        if r.get("status") != "published" or r["at"] >= cutoff:
+        if r.get("status") not in ("published", "published_draft") or r["at"] >= cutoff:
             continue
         for kind, info in (r.get("printify") or {}).items():
             pid = str(info["product_id"])
