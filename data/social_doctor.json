@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-16T22:49:16.791550+00:00",
+ "ts": "2026-12-16T22:52:34.158687+00:00",
  "shopify_error": "400 Client Error: Bad Request for url: https://8p6tay-ei.myshopify.com/admin/oauth/access_token",
  "buffer_org": "6b21ee9eb4c6b8b10d023d9f",
  "channels": [
@@ -1282,9 +1282,81 @@
   "url"
  ],
  "buffer_upload_probe": {
-  "/": "412 Tus-Resumable Required: send the header \"Tus-Resumable: 1.0.0\" with every request but OPTIONS. See https://tus.io/protocols/resumable-upload#tus-resumable\n",
-  "/file": "412 Tus-Resumable Required: send the header \"Tus-Resumable: 1.0.0\" with every request but OPTIONS. See https://tus.io/protocols/resumable-upload#tus-resumable\n",
-  "/files": "412 Tus-Resumable Required: send the header \"Tus-Resumable: 1.0.0\" with every request but OPTIONS. See https://tus.io/protocols/resumable-upload#tus-resumable\n",
-  "/direct": "412 Tus-Resumable Required: send the header \"Tus-Resumable: 1.0.0\" with every request but OPTIONS. See https://tus.io/protocols/resumable-upload#tus-resumable\n"
+  "refresh_input": [
+   "channelId"
+  ],
+  "refresh_error": "Buffer errors: [{'message': 'Insufficient scope. Required: channels:write. Granted: account:read, posts:read, posts:write, assets:read, assets:write, insights:read, engagements:read.', 'locations': [{'line': 1, 'column': 46}], 'path': ['refreshPinterestBoards'], 'extensions': {'code': 'INSUFFICIENT_",
+  "create": [
+   201,
+   {
+    "Date": "Wed, 16 Dec 2026 22:52:41 GMT",
+    "Content-Type": "text/plain;charset=UTF-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Location": "https://uploads.buffer.com/uploads/NmIyMWVlOWViNGM2YjhiMTBkMDIzZDlmLzZiMjMxNjM5ZTkzZjdiYmZiZjZmNGUwYg",
+    "CF-Ray": "a6b14284dfc7ceeb-SEA",
+    "CF-Cache-Status": "DYNAMIC",
+    "Server": "cloudflare",
+    "Set-Cookie": "AWSALBTG=E2jAu/Fuei327o4wO296Ing4QT0fzPnjGdQ/afqYLBKnDMT0Z4FVUHQkWRabiJDCBCHxNJK8l32gDekg3b6qLsoDh6DgyI171PjYl6PuJD84rjnnF9Wyosmd6PMv4EqbNdMd2KKv6uMCp4qLgRqmfAiVshKvIh5wQ79ozSnEf5Q2; Expires=Wed, 23 Dec 2026 22:52:41 GMT; Path=/, AWSALBTGCORS=E2jAu/Fuei327o4wO296Ing4QT0fzPnjGdQ/afqYLBKnDMT0Z4FVUHQkWRabiJDCBCHxNJK8l32gDekg3b6qLsoDh6DgyI171PjYl6PuJD84rjnnF9Wyosmd6PMv4EqbNdMd2KKv6uMCp4qLgRqmfAiVshKvIh5wQ79ozSnEf5Q2; Expires=Wed, 23 Dec 2026 22:52:41 GMT; Path=/; SameSite=None; Secure",
+    "Strict-Transport-Security": "max-age=15552000",
+    "Vary": "Origin, accept-encoding",
+    "X-Content-Type-Options": "nosniff",
+    "access-control-allow-credentials": "true",
+    "access-control-expose-headers": "Authorization, Content-Type, Location, Tus-Extension, Tus-Max-Size, Tus-Resumable, Tus-Version, Upload-Concat, Upload-Defer-Length, Upload-Length, Upload-Metadata, Upload-Offset, X-HTTP-Method-Override, X-Requested-With, X-Forwarded-Host, X-Forwarded-Proto, Forwarded, RateLimit,RateLimit-Policy",
+    "asset-id": "6b231639e93f7bbfbf6f4e0b",
+    "ratelimit": "\"1m\"; r=29; t=60",
+    "ratelimit-policy": "\"1m\"; q=30; w=60",
+    "tus-resumable": "1.0.0",
+    "alt-svc": "h3=\":443\"; ma=86400"
+   },
+   ""
+  ],
+  "patch": [
+   200,
+   {
+    "Date": "Wed, 16 Dec 2026 22:52:42 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "CF-Ray": "a6b142862fccec84-SEA",
+    "CF-Cache-Status": "DYNAMIC",
+    "Server": "cloudflare",
+    "Set-Cookie": "AWSALBTG=kC1b1ZpMPCLgN9vlj92i4vl2BP3TgXw86N+LohwsZB7zcf6ksbU/H3zf7F7gbaE23/ztMTOX2E64v+1YEKFtD04Aay9+mreqxTZwA7RWFnysGAI6Foy+Ita/fVy2ppBJsOgRWHFdIMMtCktJ6oN1srwNXl4L18b+Z4GuOSCWvTCw; Expires=Wed, 23 Dec 2026 22:52:41 GMT; Path=/, AWSALBTGCORS=kC1b1ZpMPCLgN9vlj92i4vl2BP3TgXw86N+LohwsZB7zcf6ksbU/H3zf7F7gbaE23/ztMTOX2E64v+1YEKFtD04Aay9+mreqxTZwA7RWFnysGAI6Foy+Ita/fVy2ppBJsOgRWHFdIMMtCktJ6oN1srwNXl4L18b+Z4GuOSCWvTCw; Expires=Wed, 23 Dec 2026 22:52:41 GMT; Path=/; SameSite=None; Secure",
+    "Strict-Transport-Security": "max-age=15552000",
+    "Vary": "Origin, accept-encoding",
+    "X-Content-Type-Options": "nosniff",
+    "access-control-allow-credentials": "true",
+    "access-control-expose-headers": "Authorization, Content-Type, Location, Tus-Extension, Tus-Max-Size, Tus-Resumable, Tus-Version, Upload-Concat, Upload-Defer-Length, Upload-Length, Upload-Metadata, Upload-Offset, X-HTTP-Method-Override, X-Requested-With, X-Forwarded-Host, X-Forwarded-Proto, Forwarded, RateLimit,RateLimit-Policy",
+    "tus-resumable": "1.0.0",
+    "upload-offset": "787152",
+    "Content-Encoding": "gzip",
+    "alt-svc": "h3=\":443\"; ma=86400"
+   },
+   "{\"id\":\"6b231639e93f7bbfbf6f4e0b\",\"type\":\"image\",\"mimeType\":\"image/png\",\"size\":787152,\"status\":\"ready\",\"source\":\"https://buffer-media-uploads.s3.amazonaws.com/6b21ee9eb4c6b8b10d023d9f/6b231639e93f7bbfbf6f4e0b\",\"thumbnail\":\"https://buffer-media-uploads.s3.amazonaws.com/6b21ee9eb4c6b8b10d023d9f/6b231639e93f7bbfbf6f4e0b\",\"image\":{\"width\":900,\"height\":900}}"
+  ],
+  "head": [
+   200,
+   {
+    "Date": "Wed, 16 Dec 2026 22:52:42 GMT",
+    "Content-Type": "text/plain;charset=UTF-8",
+    "Connection": "keep-alive",
+    "CF-Ray": "a6b1428bee931846-SEA",
+    "CF-Cache-Status": "DYNAMIC",
+    "Cache-Control": "no-store",
+    "Server": "cloudflare",
+    "Set-Cookie": "AWSALBTG=8dcCE7XVQ3VIe2TO2PEQ8kWGkqsDbt83Rc8x8twVnhfkpbEUsLT/4PXXnWdx5RpPffat5vROE+7OlTAEEdPlzJu/AJzY+9wzCEinikrrbthIozGAu0/w5/RjSKuceF+tU3Uw2W30Oa1el1QrK57rp9QscPrWXGl6S2qWX1JLJMS5; Expires=Wed, 23 Dec 2026 22:52:42 GMT; Path=/, AWSALBTGCORS=8dcCE7XVQ3VIe2TO2PEQ8kWGkqsDbt83Rc8x8twVnhfkpbEUsLT/4PXXnWdx5RpPffat5vROE+7OlTAEEdPlzJu/AJzY+9wzCEinikrrbthIozGAu0/w5/RjSKuceF+tU3Uw2W30Oa1el1QrK57rp9QscPrWXGl6S2qWX1JLJMS5; Expires=Wed, 23 Dec 2026 22:52:42 GMT; Path=/; SameSite=None; Secure",
+    "Strict-Transport-Security": "max-age=15552000",
+    "Vary": "Origin, accept-encoding",
+    "X-Content-Type-Options": "nosniff",
+    "access-control-allow-credentials": "true",
+    "access-control-expose-headers": "Authorization, Content-Type, Location, Tus-Extension, Tus-Max-Size, Tus-Resumable, Tus-Version, Upload-Concat, Upload-Defer-Length, Upload-Length, Upload-Metadata, Upload-Offset, X-HTTP-Method-Override, X-Requested-With, X-Forwarded-Host, X-Forwarded-Proto, Forwarded, RateLimit,RateLimit-Policy",
+    "tus-resumable": "1.0.0",
+    "upload-length": "787152",
+    "upload-metadata": "filename YmMtYmFkZ2UucG5n,filetype aW1hZ2UvcG5n,name YmMtYmFkZ2UucG5n,organizationId NmIyMWVlOWViNGM2YjhiMTBkMDIzZDlm,contentType aW1hZ2UvcG5n",
+    "upload-offset": "787152",
+    "Content-Encoding": "gzip",
+    "alt-svc": "h3=\":443\"; ma=86400"
+   }
+  ]
  }
 }

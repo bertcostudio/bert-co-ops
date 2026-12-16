@@ -1,6 +1,6 @@
-[dry] tiktok Thu 02:30 UTC new_drop -> tiktok-1217-0230.mp4
-[dry] tiktok Fri 02:30 UTC connie_pick -> tiktok-1218-0230.mp4
-[dry] instagram Thu 20:15 UTC connie_pick -> instagram-1217-2015.mp4
+[dry] tiktok Thu 02:30 UTC gift_for -> tiktok-1217-0230.mp4
+[dry] tiktok Fri 02:30 UTC rate_it -> tiktok-1218-0230.mp4
+[dry] instagram Thu 20:15 UTC gift_for -> instagram-1217-2015.mp4
 [dry] instagram Fri 20:15 UTC this_or_that -> instagram-1218-2015.mp4
 [dry] pinterest Thu 04:30 UTC pin -> pinterest-1217-0430.png
 [dry] pinterest Thu 15:30 UTC pin -> pinterest-1217-1530.png
