@@ -4,3 +4,5 @@
 {"month": "2026-12", "service": "gemini", "kind": "gemini_draft_image", "usd": 0.034, "at": "2026-12-16T08:19:04.900563+00:00"}
 {"month": "2026-12", "service": "claude", "kind": "claude_call", "usd": 0.01, "at": "2026-12-16T08:23:57.509497+00:00"}
 {"month": "2026-12", "service": "gemini", "kind": "gemini_draft_image", "usd": 0.034, "at": "2026-12-16T08:24:02.909966+00:00"}
+{"month": "2026-12", "service": "claude", "kind": "claude_call", "usd": 0.01, "at": "2026-12-16T08:27:45.146909+00:00"}
+{"month": "2026-12", "service": "gemini", "kind": "gemini_draft_image", "usd": 0.034, "at": "2026-12-16T08:27:50.618989+00:00"}
