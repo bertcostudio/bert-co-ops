@@ -27,7 +27,7 @@ jobs:
           SHOPIFY_STORE: ${{ secrets.SHOPIFY_STORE }}
           SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
           SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
-      - run: python social/engine.py run
+      - run: set -o pipefail; python social/engine.py run 2>&1 | tee data/social_run.txt
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           SHOPIFY_STORE: ${{ secrets.SHOPIFY_STORE }}
@@ -49,6 +49,6 @@ jobs:
         run: |
           git config user.name "pod-bot"
           git config user.email "pod-bot@users.noreply.github.com"
-          git add data/social_log.jsonl data/social_doctor.json 2>/dev/null || true
+          for f in data/social_log.jsonl data/social_doctor.json data/social_run.txt; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet || git commit -m "social run $(date -u +%F)"
           git pull --rebase && git push
