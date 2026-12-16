@@ -265,7 +265,8 @@ def test_publish_hand_made_drafts(tmp_path, monkeypatch):
     monkeypatch.setenv("PRINTIFY_SHOP_ID", "s")
     good = {"id": "a", "blueprint_id": 635, "print_provider_id": 99, "updated_at": "u1",
             "title": "Corgi Line Art Mug, Minimalist Corgi Coffee Mug", "description": GOOD_DESC, "tags": GOOD_TAGS,
-            "variants": [{"id": 1, "price": 1799, "cost": 640, "is_enabled": True}], "images": []}
+            "variants": [{"id": 1, "price": 1799, "cost": 640, "is_enabled": True}], "images": [],
+            "external": {"id": "", "handle": ""}}
     live = dict(good, id="b", external={"id": "x"})
     other = dict(good, id="c", blueprint_id=999)
     published = []
