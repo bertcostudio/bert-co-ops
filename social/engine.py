@@ -24,6 +24,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(1, str(HERE.parent))
 
 import content as C  # noqa: E402
+import qc as Q  # noqa: E402
 import render as R  # noqa: E402
 
 PIPELINE = HERE.parent
@@ -195,7 +196,7 @@ def cmd_run(args) -> None:
         return
     dry = cfg["dry_run"] or args.dry
     log = C.read_jsonl(LOG)
-    real_log = [r for r in log if not r.get("dry")]
+    real_log = [r for r in log if not r.get("dry") and not r.get("held")]
     products = C.fetch_products(cfg["site"])
     if not products:
         print("no active products in the store yet; nothing to post")
@@ -232,6 +233,19 @@ def cmd_run(args) -> None:
             row = {"ts": now().isoformat(), "channel": name, "service": ch["service"], "kind": ch["kind"],
                    "format": plan["format"], "product_ids": plan["product_ids"], "due_at": when.isoformat(),
                    "file": str(path.relative_to(PIPELINE)), "text": text}
+            res = Q.check_post(path, ch["service"], ch["kind"], text, title=plan.get("title", ""),
+                               link=plan.get("link", ""), channel=name, log=real_log,
+                               live_links=(cfg.get("qc") or {}).get("live_links", True) and not dry)
+            row["qc"] = res
+            if not res["ok"]:
+                row["held"] = True
+                if dry:
+                    row["dry"] = True
+                C.append_jsonl(LOG, row)
+                print(f"[qc hold] {name} {when:%a %H:%M} {plan['format']}: {'; '.join(res['errors'])}")
+                continue
+            for w in res["warnings"]:
+                print(f"[qc warn] {name} {path.name}: {w}")
             if dry:
                 row["dry"] = True
                 print(f"[dry] {name} {when:%a %H:%M} UTC {plan['format']} -> {path.name}")

@@ -14,19 +14,19 @@ channels:
   tiktok:
     enabled: true
     service: tiktok
-    buffer_channel_id: ""
+    buffer_channel_id: "6b21f111b77058c040dd5d3a"   # @bert.connies, connected Dec 16
     kind: video
     times: ["18:30"]                 # Pacific. Raise to ["11:30", "18:30"] after 2 weeks if views are growing.
   instagram:
     enabled: true
     service: instagram
-    buffer_channel_id: ""
+    buffer_channel_id: "6b21f249b77058c040dd76ec"   # bertco.studio, connected Dec 16
     kind: video                      # posted as a Reel; turn on "share Reels to Facebook" in Instagram once
     times: ["12:15"]
   pinterest:
     enabled: true
     service: pinterest
-    buffer_channel_id: ""
+    buffer_channel_id: "6b21f14eb77058c040dd635e"   # bertcohq, connected Dec 16
     kind: pin
     times: ["07:30", "13:00", "20:30"]
   youtube:                           # not on Buffer's free plan (3 channels). Turn on after 3 sales if wanted.
@@ -52,6 +52,10 @@ video_formats:
   rate_it: 1
 repeat_days: 14          # don't feature the same product on the same channel again within this many days
 pin_repeat_days: 30
+
+# QC agent (social/qc.py): every post is checked before Buffer. Errors hold the post, warnings just log.
+qc:
+  live_links: true       # HEAD-check product links in live runs
 
 # Bert Co. lane (software). Off until it has its own channel; `make --brand bertco` renders it on demand.
 bertco:
