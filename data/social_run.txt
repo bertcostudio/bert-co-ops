@@ -1,7 +1,4 @@
-[dry] tiktok Thu 02:30 UTC gift_for -> tiktok-1217-0230.mp4
-[dry] tiktok Fri 02:30 UTC rate_it -> tiktok-1218-0230.mp4
-[dry] instagram Thu 20:15 UTC gift_for -> instagram-1217-2015.mp4
-[dry] instagram Fri 20:15 UTC this_or_that -> instagram-1218-2015.mp4
-[dry] pinterest Thu 04:30 UTC pin -> pinterest-1217-0430.png
-[dry] pinterest Thu 15:30 UTC pin -> pinterest-1217-1530.png
-done: 6 item(s) (dry run)
+tiktok Thu 02:30 UTC gift_for -> buffer 6b2317889cdc00899a5ecf29
+instagram Thu 20:15 UTC new_drop -> buffer 6b23178d9d055cc19da84803
+pinterest Thu 04:30 UTC pin -> buffer 6b23178fb6be098f593c0f36
+done: 3 item(s)
