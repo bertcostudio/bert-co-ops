@@ -183,9 +183,13 @@ def claude_cli(cfg: dict, prompt: str, image_png: bytes | None = None) -> str:
             prompt = f"First use the Read tool to look at the image at {path}. Then answer.\n\n{prompt}"
             args += ["--allowedTools", "Read"]
         r = subprocess.run(args, input=prompt, capture_output=True, text=True, timeout=300, cwd=tmp)
-    if r.returncode != 0:
-        raise RuntimeError(f"claude CLI failed: {r.stderr[:500] or r.stdout[:500]}")
-    out = json.loads(r.stdout)
+    try:
+        out = json.loads(r.stdout)
+    except ValueError:
+        out = None
+    if r.returncode != 0 or out is None:
+        detail = (out or {}).get("result") or (out or {}).get("subtype") or r.stderr[:500] or r.stdout[:500]
+        raise RuntimeError(f"claude CLI failed (exit {r.returncode}): {str(detail)[:500]}")
     if out.get("is_error"):
         raise RuntimeError(f"claude CLI error: {out.get('result', '')[:300]}")
     return out.get("result", "")
