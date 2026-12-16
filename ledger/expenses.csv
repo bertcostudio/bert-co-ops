@@ -2,3 +2,4 @@ date,lane,item,amount_usd,recurring,approved_by,notes
 2026-12-15,all,bertandconnies.com domain (1 yr),17.00,yearly,alberto,
 2026-12-16,shopify,Shopify Basic trial month 1,1.00,monthly,alberto,$1/mo x3 then $39/mo; kill check day 90
 2026-12-16,all,Gemini API prepaid credit,5.00,no,alberto,auto-reload off
+2026-12-16,all,Claude Pro plan,20.00,monthly,alberto,existing subscription; runs all Claude work
