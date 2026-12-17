@@ -174,7 +174,7 @@ Price guides marked est. are estimates to check against real orders.
 - Keys and passwords live only in GitHub secrets or a password manager, never in files, docs or chat.
 - The Gmail connector is alberto's PERSONAL inbox: never use it for business. Business accounts are reached
   in Claude in Chrome, signed in as bertco.hq. Chrome: reuse existing tabs, close finished ones, no new tab
-  groups. Prefill signups when alberto is on his laptop; he does ID and payment.
+  groups, and delete a tab group (close all its tabs) as soon as the work in it is done (alberto, Dec 17). Prefill signups when alberto is on his laptop; he does ID and payment.
 - Privacy: alberto's name and face stay off the brand. Never post to or invite from his personal Facebook.
 - Legal: sole proprietor with his SSN for now; free EIN later; LLC once profitable. Dedicated BofA checking.
 
@@ -394,3 +394,4 @@ run nightly only. Claude plan: Pro, $20/month, with tight usage limits, so keep 
   Added the rule to section 11, `research/winners-playbook.md`, `data/winners.yaml` (pod.py takes proven rows
   first for half of daily ideas), two niches (introvert-humor, cozy-fantasy). IP line unchanged: no copying or
   light edits of a specific design, image, text or video; lookalike QA stays.
+- 2026-12-17 alberto: delete browser tab groups once the work in them is done; they clutter his toolbar.
