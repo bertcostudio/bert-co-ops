@@ -114,6 +114,13 @@ if __name__ == "__main__":
         make_line()
     elif args == ["publish-line"]:
         publish_line()
+    elif args == ["status-line"]:
+        pod.ensure_shop_id()
+        shop = os.environ["PRINTIFY_SHOP_ID"]
+        for r in pod.read_jsonl(OUT / "line.jsonl"):
+            p = pod.pf("GET", f"/shops/{shop}/products/{r['product_id']}.json")
+            print("status", r["slug"], "external:", p.get("external"), "locked:", p.get("is_locked"),
+                  "visible:", p.get("visible"), "enabled:", sum(v["is_enabled"] for v in p["variants"]))
     else:
         for job in (args or list(JOBS)):
             run(job, 2)
