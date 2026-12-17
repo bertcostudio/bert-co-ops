@@ -1,0 +1,8 @@
+google-genai>=3.0
+pillow>=11
+numpy
+imagehash
+yt-dlp
+faster-whisper
+# optional, better background removal for asset packs (downloads a ~170 MB model on first use):
+# rembg onnxruntime
