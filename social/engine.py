@@ -267,7 +267,7 @@ def cmd_run(args) -> None:
                 post_id = B.create_post(ch["buffer_channel_id"], text, when.isoformat().replace("+00:00", "Z"),
                                         asset, "video" if ch["kind"] == "video" else "image", meta)
                 row.update({"buffer_post_id": post_id, "shopify_file": gid,
-                            "music": ch["kind"] == "video" and any(MUSIC.glob("*.m4a"))})
+                            "music": ch["kind"] == "video" and ("library" if any(MUSIC.glob("*.mp3")) else False)})
                 real_log.append(row)
                 print(f"{name} {when:%a %H:%M} UTC {plan['format']} -> buffer {post_id}")
             C.append_jsonl(LOG, row)
@@ -381,7 +381,7 @@ def cmd_remusic(args) -> None:
     done = 0
     for row in log:
         if (row.get("dry") or row.get("held") or row.get("kind") != "video" or not row.get("buffer_post_id")
-                or row.get("music") or dt.datetime.fromisoformat(row["due_at"]) < now() + dt.timedelta(minutes=40)):
+                or row.get("music") == "library" or dt.datetime.fromisoformat(row["due_at"]) < now() + dt.timedelta(minutes=40)):
             continue
         picks = [products[i] for i in row["product_ids"] if i in products]
         if len(picks) != len(row["product_ids"]):
@@ -401,7 +401,7 @@ def cmd_remusic(args) -> None:
         B.edit_post_media(row["buffer_post_id"], asset, "video", row["text"],
                           when.astimezone(dt.timezone.utc).isoformat().replace("+00:00", "Z"),
                           ch["buffer_channel_id"], meta)
-        row["music"] = True
+        row["music"] = "library"
         row["file"] = str(path.relative_to(PIPELINE))
         done += 1
         print(f"music added: {row['channel']} {when:%a %H:%M} -> {row['buffer_post_id']}")
