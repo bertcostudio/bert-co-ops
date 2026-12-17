@@ -1,4 +1,4 @@
-[qc hold] pinterest Sat 21:00 pin: same caption already posted on this channel
+pinterest Sat 21:00 UTC pin -> buffer 6b24302f390dd77b15fcd253
 [qc hold] pinterest Sun 04:30 pin: same caption already posted on this channel
 [qc hold] pinterest Sun 15:30 pin: same caption already posted on this channel
-done: 0 item(s)
+done: 1 item(s)
