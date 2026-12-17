@@ -1,0 +1,3 @@
+# Append-only logs: keep both sides' lines when two runs push at once
+data/*.jsonl merge=union
+data/daily_report.txt merge=union
