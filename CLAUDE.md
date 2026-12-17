@@ -132,6 +132,8 @@ Price guides marked est. are estimates to check against real orders.
 3. alberto picks and polishes the best one, then sends the delivery.
 4. Before launch, build 10 portfolio pieces (queue task T001).
 - Done: 1280x720, under 2 MB, readable at phone size, 5 words or fewer, one focal point, matches the brief.
+  People and animals must look like real photos, never obviously AI (plastic skin, glossy fur, cartoon faces);
+  QC fails anything that does (alberto, Dec 17).
 - Faces only from photos the client supplies with permission. No celebrity faces, no misleading clickbait.
 
 ### 5. 2D game assets
@@ -389,3 +391,5 @@ run nightly only. Claude plan: Pro, $20/month, with tight usage limits, so keep 
 - 2026-12-17 alberto (call): don't rely on Gemini alone for clipping. Added chat-spike moment finding,
   TwitchTracker-style streamer picking, Opus Clip free tier as a second opinion (paid plans need his yes),
   and retainer/Fiverr clip offers to lane 6.
+- 2026-12-17 alberto: thumbnails with people or pets must not look obviously AI; added to lane 4 done
+  check and thumbnail QC.
