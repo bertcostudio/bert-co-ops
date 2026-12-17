@@ -146,14 +146,18 @@ Price guides marked est. are estimates to check against real orders.
 ### 6. Clipping
 1. Scout finds paid clipping campaigns (Whop Content Rewards) or streamers with written permission. alberto
    approves each one.
-2. Clipper pulls the VOD, finds 20-60 second moments, cuts 9:16, adds captions and a hook in the first 2
-   seconds (runs on alberto's PC; the cloud container can't reach YouTube).
+2. Clipper pulls the VOD and its chat replay, finds 20-60 second moments (chat spikes first via
+   `chat_spikes.py`, then the transcript; Opus Clip free tier only as a second opinion, never its exports),
+   cuts 9:16, adds captions and a hook in the first 2 seconds (runs on alberto's PC; the cloud container
+   can't reach YouTube or Twitch). Scout picks streamers from TwitchTracker-style stats by hand.
 3. QA checks the campaign's rules; Writer queues posts in Buffer for TikTok and Reels.
 4. Reporter logs views per campaign for payout (`ledger/campaigns.csv`).
 - Done: accurate captions, streamer credited, campaign tags and rules met, no dead air at the start.
 - Cap: 3 clip posts per account a day. Clips go on separate clip accounts, never the brand accounts
   (not created yet; alberto makes accounts).
 - Add real editing or commentary; YouTube stops monetizing generic, repetitive content.
+- Better-paying offers to test (Whop pays ~$1-3/1K): monthly clipping retainers for small streamers and a
+  Fiverr clip-editing gig (`drafts/`). alberto approves every streamer before contact and sends every pitch.
 
 ## 5. Tools and how far agents may act
 
@@ -382,3 +386,6 @@ run nightly only. Claude plan: Pro, $20/month, with tight usage limits, so keep 
 - 2026-12-16 alberto approved all recommended numbers (profit goal, floor, reinvest, payback, pause
   threshold, Etsy and clip caps, nightly store run) and said his Claude plan is Pro at $20/month; added to
   Money and the expense ledger, with a rule to keep Claude runs lean.
+- 2026-12-17 alberto (call): don't rely on Gemini alone for clipping. Added chat-spike moment finding,
+  TwitchTracker-style streamer picking, Opus Clip free tier as a second opinion (paid plans need his yes),
+  and retainer/Fiverr clip offers to lane 6.

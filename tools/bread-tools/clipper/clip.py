@@ -78,13 +78,17 @@ def lines_with_times(words: list[dict], every: float = 8.0) -> str:
 
 # ---------- 3. pick moments ----------
 
-def pick_with_gemini(words, n, min_len, max_len, brief) -> list[dict]:
+def pick_with_gemini(words, n, min_len, max_len, brief, spikes=None) -> list[dict]:
+    chat = ""
+    if spikes:
+        chat = "\nTwitch chat exploded at these times (seconds, score); the moment usually happens 5-20s before the peak. Strongly prefer these:\n" + \
+            "\n".join(f"- {s['peak']}s score {s['score']}: chat said {'; '.join(s['sample'][:4])}" for s in spikes) + "\n"
     prompt = f"""You are an expert short-form video editor picking clips for TikTok, YouTube Shorts and Reels.
 From this timestamped transcript, pick the {n} best self-contained moments.
 Each clip must be {min_len}-{max_len} seconds, start right on a strong hook (no slow intro),
 end on a payoff, and not overlap with other clips. Vary the type of moment.
 Campaign brief: {brief or 'none, pick the most engaging moments'}
-
+{chat}
 Return JSON: a list of objects with keys
 start (seconds), end (seconds), title (under 60 chars, for the post),
 hook (first line the viewer hears, quoted), caption (post caption under 150 chars, 2-4 relevant hashtags),
@@ -99,7 +103,7 @@ Transcript:
 HYPE = re.compile(r"(!|\?|no way|what|oh my|let'?s go|insane|crazy|wow|haha|lol|wait|bro)", re.I)
 
 
-def pick_heuristic(words, n, min_len, max_len) -> list[dict]:
+def pick_heuristic(words, n, min_len, max_len, spikes=None) -> list[dict]:
     """Free fallback: score windows by speech density and excitement words."""
     if not words:
         return []
@@ -110,6 +114,8 @@ def pick_heuristic(words, n, min_len, max_len) -> list[dict]:
         ws = [w for w in words if t <= w["s"] < t + L]
         text = " ".join(w["w"] for w in ws)
         score = len(ws) / L + 2.0 * len(HYPE.findall(text)) / max(1, len(ws)) * 10
+        # chat exploded inside this window: strongest signal we have
+        score += sum(sp["score"] for sp in (spikes or []) if t + 3 <= sp["peak"] <= t + L)
         cands.append((score, t, text))
         t += 5
     cands.sort(reverse=True)
@@ -210,6 +216,7 @@ def main():
     ap.add_argument("--whisper", default="small", help="whisper model: tiny/base/small/medium/large-v3")
     ap.add_argument("--transcript", help="use an existing words JSON instead of transcribing")
     ap.add_argument("--heuristic", action="store_true", help="skip Gemini even if a key is set")
+    ap.add_argument("--chat", help="spikes.json from chat_spikes.py: chat hype peaks steer the picks")
     a = ap.parse_args()
 
     out = Path(a.out)
@@ -222,12 +229,15 @@ def main():
         transcribe(video, run / "transcript.json", a.whisper)
     print(f"Transcript: {len(words)} words")
 
+    spikes = json.loads(Path(a.chat).read_text()) if a.chat else None
+    if spikes:
+        print(f"Using {len(spikes)} chat spikes to steer the picks")
     if have_gemini() and not a.heuristic:
         print("Picking moments with Gemini...")
-        clips = pick_with_gemini(words, a.n, a.min_len, a.max_len, a.brief)
+        clips = pick_with_gemini(words, a.n, a.min_len, a.max_len, a.brief, spikes)
     else:
         print("Picking moments with the free heuristic (set GEMINI_API_KEY for smarter picks)...")
-        clips = pick_heuristic(words, a.n, a.min_len, a.max_len)
+        clips = pick_heuristic(words, a.n, a.min_len, a.max_len, spikes)
 
     results = []
     for i, c in enumerate(clips, 1):

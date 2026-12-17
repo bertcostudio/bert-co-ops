@@ -41,6 +41,7 @@ def main():
     ap.add_argument("--out", default="assets/thumbnails/portfolio")
     ap.add_argument("--config", default="config.yaml")
     ap.add_argument("--spend", default="data/spend.jsonl")
+    ap.add_argument("--raw-dir", help="use backgrounds already made (01.png..10.png), e.g. from the free Gemini app; no API spend")
     a = ap.parse_args()
 
     cfg = yaml.safe_load(Path(a.config).read_text())
@@ -59,6 +60,12 @@ def main():
         name = f"{i:02d}-{slug(b['video_title'], 30)}"
         final = out / f"{name}.jpg"
         if final.exists():
+            made.append((final, b)); continue
+        if a.raw_dir:
+            raw = Path(a.raw_dir) / f"{i:02d}.png"
+            if not raw.exists():
+                print(f"missing {raw}"); continue
+            add_text(Image.open(raw), b["overlay_text"], b["text_side"]).save(final, quality=90, optimize=True)
             made.append((final, b)); continue
         used = month_spend(spend)
         if used + COST > cap:

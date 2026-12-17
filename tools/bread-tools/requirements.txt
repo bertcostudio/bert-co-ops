@@ -6,3 +6,4 @@ yt-dlp
 faster-whisper
 # optional, better background removal for asset packs (downloads a ~170 MB model on first use):
 # rembg onnxruntime
+chat-downloader

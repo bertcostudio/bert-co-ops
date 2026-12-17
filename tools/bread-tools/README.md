@@ -38,6 +38,12 @@ Gemini makes every image. Everything runs on your own computer at no cost beyond
 python clipper/clip.py "<campaign source video URL or file>" --n 8 --disclosure "#ad" --brief "<what the campaign wants>"
 python clipper/clip.py gameplay.mp4 --layout fit --n 5     # gameplay: keeps the full frame over a blurred background
 ```
+Twitch VODs: find the moments chat went wild for first, then clip around them:
+```
+python clipper/chat_spikes.py https://www.twitch.tv/videos/<id> --out output/spikes.json
+python clipper/clip.py https://www.twitch.tv/videos/<id> --chat output/spikes.json --n 8
+```
+More on streamer picking and Opus Clip as a second opinion: `research/clipping-tools.md`.
 Clips and `clips.json` (titles, hooks, captions) land in `output/clips/<video>/`. Watch each one, post it, and submit
 the link to the campaign within 30 minutes. Never buy views.
 The first run downloads the Whisper speech model (about 500 MB for `small`). Use `--whisper base` on a slow PC.
@@ -67,7 +73,3 @@ Then list it on itch.io with `templates/itch-asset-listing.md`.
 ## Model settings
 Defaults: `gemini-3.1-flash-image` for images, `gemini-flash-latest` for text. Override with the
 `GEMINI_IMAGE_MODEL` and `GEMINI_TEXT_MODEL` environment variables if Google renames models.
-
-## In the ops repo
-This copy lives in bertcostudio/bert-co-ops under `tools/bread-tools/`. The `thumbnail-portfolio` GitHub
-workflow runs `thumbs/portfolio.py` with the repo's Gemini key and the monthly spend cap.
