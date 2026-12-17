@@ -5,7 +5,7 @@ on:
       jobs: { description: "brand_art.py job names (space separated, blank = all)", required: false, default: "" }
 permissions:
   contents: write
-concurrency: { group: pod, cancel-in-progress: false }
+concurrency: { group: brand-art, cancel-in-progress: false }
 jobs:
   art:
     runs-on: ubuntu-latest
