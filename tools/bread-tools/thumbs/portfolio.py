@@ -23,7 +23,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 from bread_common import FONT_BOLD, gemini_image, slug  # noqa: E402
-from thumb import add_text  # noqa: E402
+from thumb import add_labels, add_text  # noqa: E402
 
 COST = 0.034
 
@@ -65,7 +65,10 @@ def main():
             raw = Path(a.raw_dir) / f"{i:02d}.png"
             if not raw.exists():
                 print(f"missing {raw}"); continue
-            add_text(Image.open(raw), b["overlay_text"], b["text_side"], valign=b.get("text_valign", "center")).save(final, quality=90, optimize=True)
+            src = Image.open(raw)
+            img = add_labels(src, b["labels"]) if b.get("labels") else \
+                add_text(src, b["overlay_text"], b["text_side"], valign=b.get("text_valign", "center"))
+            img.save(final, quality=90, optimize=True)
             made.append((final, b)); continue
         used = month_spend(spend)
         if used + COST > cap:
@@ -88,7 +91,7 @@ def main():
 
     # report.json in the format qa/qc.py reads (overlay text per file)
     (out / "report.json").write_text(json.dumps(
-        [{"file": str(p), "concept": {"text": b["overlay_text"], "scene": b["scene"]}, "title": b["video_title"],
+        [{"file": str(p), "concept": {"text": b["overlay_text"] or " ".join(l[0] for l in b.get("labels", [])), "scene": b["scene"]}, "title": b["video_title"],
           "niche": b["niche"]} for p, b in made], indent=2))
     # gallery grid for the Fiverr gig (1280x769 style, 2 columns x 5 rows, captions under each)
     if made:
@@ -100,7 +103,7 @@ def main():
         for k, (p, b) in enumerate(made):
             x, y = pad + (k % 2) * (tw + pad), pad + (k // 2) * (th + cap_h + pad)
             grid.paste(Image.open(p).resize((tw, th)), (x, y))
-            d.text((x, y + th + 6), f"{b['niche'].upper()}  •  {b['video_title']}", font=f, fill=(230, 220, 250))
+            d.text((x, y + th + 6), f"{b.get('type', b['niche']).upper()}  •  {b['video_title']}", font=f, fill=(230, 220, 250))
         grid.save(out / "portfolio-grid.jpg", quality=88)
     # rename for qc.py, which looks for v*.jpg
     rc = subprocess.run([sys.executable, str(HERE.parent / "qa" / "qc.py"), "thumbs", str(out), "--no-ai"]).returncode

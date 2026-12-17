@@ -165,7 +165,7 @@ def qc_clips(folder: Path, a) -> Report:
 # ---------------- thumbnails ----------------
 
 LIVING = ("man", "woman", "person", "people", "kid", "child", "face", "guy", "girl", "boy", "chef", "athlete",
-          "dog", "cat", "puppy", "kitten", "pet", "animal", "bird", "horse")
+          "couple", "dog", "cat", "puppy", "kitten", "pet", "animal", "bird", "horse")
 
 
 def ai_look(img: Path) -> dict:

@@ -88,5 +88,59 @@
     },
     "title": "My Dog Tested 100 Dog Toys",
     "niche": "pets"
+  },
+  {
+    "file": "assets/thumbnails/portfolio/11-is-your-bank-quietly-charging-.jpg",
+    "concept": {
+      "text": "HIDDEN FEES?",
+      "scene": "Real photo: skeptical young woman with a bank statement against a dark navy wall"
+    },
+    "title": "Is Your Bank Quietly Charging You Fees?",
+    "niche": "finance"
+  },
+  {
+    "file": "assets/thumbnails/portfolio/12-200-laptop-vs-2-000-laptop.jpg",
+    "concept": {
+      "text": "$200 VS $2,000",
+      "scene": "Real product photo: cheap gray laptop beside a thin silver laptop on a navy desk, no logos"
+    },
+    "title": "$200 Laptop vs $2,000 Laptop",
+    "niche": "tech review"
+  },
+  {
+    "file": "assets/thumbnails/portfolio/13-i-finally-beat-the-hardest-lev.jpg",
+    "concept": {
+      "text": "NO WAY",
+      "scene": "Real photo: shocked young gamer in a headset, face lit by blue monitor glow"
+    },
+    "title": "I Finally Beat the Hardest Level",
+    "niche": "gaming"
+  },
+  {
+    "file": "assets/thumbnails/portfolio/14-i-tried-cooking-breakfast-blin.jpg",
+    "concept": {
+      "text": "I RUINED IT",
+      "scene": "Real candid photo: flour-covered man laughing at a smoking pan in a messy kitchen"
+    },
+    "title": "I Tried Cooking Breakfast Blindfolded",
+    "niche": "cooking"
+  },
+  {
+    "file": "assets/thumbnails/portfolio/15-we-bought-our-first-house-at-2.jpg",
+    "concept": {
+      "text": "WE DID IT",
+      "scene": "Real candid photo: teary happy couple holding up a house key on their porch at dusk"
+    },
+    "title": "We Bought Our First House at 28",
+    "niche": "finance vlog"
+  },
+  {
+    "file": "assets/thumbnails/portfolio/16-why-i-quit-my-job-to-travel-fo.jpg",
+    "concept": {
+      "text": "\"I QUIT\"",
+      "scene": "Real candid photo: relaxed man on a train at golden hour, mountains outside"
+    },
+    "title": "Why I Quit My Job to Travel for a Year",
+    "niche": "travel vlog"
   }
 ]

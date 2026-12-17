@@ -69,11 +69,12 @@ def add_text(img: Image.Image, text: str, side: str = "right", color=(255, 230, 
     if not text:
         return img
     words = text.upper().split()
-    lines = [" ".join(words[:2]), " ".join(words[2:])] if len(words) > 2 else [" ".join(words)]
-    txt = "\n".join(l for l in lines if l)
     d = ImageDraw.Draw(img)
     box_w, box_h = int(SIZE[0] * 0.46), int(SIZE[1] * 0.55)
-    f = fit_font(d, txt, box_w, box_h)
+    # try every 1- or 2-line split and keep the one that allows the biggest type (reads at 120px)
+    options = [" ".join(words)] + [" ".join(words[:k]) + "\n" + " ".join(words[k:]) for k in range(1, len(words))
+                                     if len(" ".join(words[k:])) > 2 and len(" ".join(words[:k])) > 1]  # no orphan "IT" or "I"
+    txt, f = max(((o, fit_font(d, o, box_w, box_h)) for o in options), key=lambda x: x[1].size)
     l, t, r, b = d.multiline_textbbox((0, 0), txt, font=f, spacing=6, stroke_width=f.size // 12)
     x = 50 if side == "left" else SIZE[0] - (r - l) - 50
     y = (SIZE[1] - (b - t)) // 2 - t
@@ -87,6 +88,19 @@ def add_text(img: Image.Image, text: str, side: str = "right", color=(255, 230, 
     d = ImageDraw.Draw(img)
     d.multiline_text((x, y), txt, font=f, fill=color, spacing=6, stroke_width=f.size // 12,
                      stroke_fill=(0, 0, 0), align="left" if side == "left" else "right")
+    return img
+
+
+def add_labels(img: Image.Image, labels: list, color=(255, 230, 0)) -> Image.Image:
+    """Place short labels at relative spots, e.g. prices on two products in a versus shot.
+    labels: [[text, x_frac, y_frac, height_frac], ...] (x,y = centre)."""
+    img = img.convert("RGB").resize(SIZE, Image.LANCZOS)
+    d = ImageDraw.Draw(img)
+    for text, xf, yf, hf in labels:
+        f = ImageFont.truetype(str(FONT_BOLD), max(20, int(SIZE[1] * hf)))
+        l, t, r, b = d.textbbox((0, 0), text, font=f, stroke_width=f.size // 12)
+        x, y = int(SIZE[0] * xf - (r - l) / 2 - l), int(SIZE[1] * yf - (b - t) / 2 - t)
+        d.text((x, y), text, font=f, fill=color, stroke_width=f.size // 12, stroke_fill=(0, 0, 0))
     return img
 
 

@@ -73,5 +73,57 @@
     ],
     "ok": [],
     "status": "WARN"
+  },
+  {
+    "item": "11-is-your-bank-quietly-charging-.jpg",
+    "fail": [],
+    "warn": [
+      "person or animal in shot: a human must confirm it doesn't look obviously AI (plastic skin, glossy fur, cartoon face)"
+    ],
+    "ok": [],
+    "status": "WARN"
+  },
+  {
+    "item": "12-200-laptop-vs-2-000-laptop.jpg",
+    "fail": [],
+    "warn": [],
+    "ok": [],
+    "status": "PASS"
+  },
+  {
+    "item": "13-i-finally-beat-the-hardest-lev.jpg",
+    "fail": [],
+    "warn": [
+      "person or animal in shot: a human must confirm it doesn't look obviously AI (plastic skin, glossy fur, cartoon face)"
+    ],
+    "ok": [],
+    "status": "WARN"
+  },
+  {
+    "item": "14-i-tried-cooking-breakfast-blin.jpg",
+    "fail": [],
+    "warn": [
+      "person or animal in shot: a human must confirm it doesn't look obviously AI (plastic skin, glossy fur, cartoon face)"
+    ],
+    "ok": [],
+    "status": "WARN"
+  },
+  {
+    "item": "15-we-bought-our-first-house-at-2.jpg",
+    "fail": [],
+    "warn": [
+      "person or animal in shot: a human must confirm it doesn't look obviously AI (plastic skin, glossy fur, cartoon face)"
+    ],
+    "ok": [],
+    "status": "WARN"
+  },
+  {
+    "item": "16-why-i-quit-my-job-to-travel-fo.jpg",
+    "fail": [],
+    "warn": [
+      "person or animal in shot: a human must confirm it doesn't look obviously AI (plastic skin, glossy fur, cartoon face)"
+    ],
+    "ok": [],
+    "status": "WARN"
   }
 ]
