@@ -40,3 +40,7 @@ Dune Awakening Wave 2 (Clip Farm): gameplay and trailer content from the brief f
 "Now up to 50% off. Blood and Ice expansion free." (in the caption, not a comment), include #DuneAwakening
 #BloodAndIce, tag @Funcom on YouTube and @duneawakening on TikTok/Instagram. Needs 50%+ US/UK/CA/AU audience.
 $1.50/1K all platforms, min $2.25 ($3 YouTube), max $300 per clip.
+GTA Clips (ArthurTV): TikTok only, $1.50/1K, min $15, max $300. Source: his YouTube GTA playlist only. Tag
+@arthurtvlive. No AI-generated footage or narration (AI-assisted editing and captions are fine), no
+low-effort or duplicate cuts; every clip needs a beginning, middle and end. All clips are approved before pay.
+Note: all 3 campaigns pay on TikTok, so one TikTok clip account unlocks all of them.
