@@ -35,6 +35,7 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 OUT = ROOT / "output"
 LOG = DATA / "log.jsonl"
+WINNERS = DATA / "winners.yaml"   # proven sellers to remake as our own version (see research/winners-playbook.md)
 SPEND = DATA / "spend.jsonl"
 QC_LOG = DATA / "qc.jsonl"
 CONFIG = ROOT / "config.yaml"
@@ -389,12 +390,33 @@ def active_niches(cfg: dict) -> dict[str, float]:
             if w and w > 0 and lines(f"niches/{n}/subjects.txt") and lines(f"niches/{n}/styles.txt")}
 
 
+def winner_ideas(cfg: dict, used: set[str]) -> list[dict]:
+    """Unused rows from data/winners.yaml: a proven product type, subject, style and phrase format to remake
+    with our own art. Only niches that are switched on count."""
+    if not WINNERS.exists():
+        return []
+    niches = active_niches(cfg)
+    out = []
+    for w in (yaml.safe_load(WINNERS.read_text()) or {}).get("winners") or []:
+        if w.get("niche") not in niches or not w.get("subject") or not w.get("style"):
+            continue
+        phrase = (w.get("phrase") or "").format(subject=w["subject"].title())
+        key = f"{w['niche']}|{w['subject']}|{w['style']}|{phrase}"
+        if key not in used:
+            out.append({"niche": w["niche"], "subject": w["subject"], "style": w["style"], "phrase": phrase,
+                        "idea_key": key, "source": "winners"})
+    return out
+
+
 def next_idea(cfg: dict) -> dict:
     used = used_ideas()
     niches = active_niches(cfg)
     if not niches:
         raise CapReached("no active niches in config.yaml")
     rng = random.Random(now().isoformat())
+    winners = winner_ideas(cfg, used)
+    if winners and rng.random() < cfg.get("winners_share", 0.5):
+        return winners[0]
     for _ in range(1000):
         niche = rng.choices(list(niches), weights=list(niches.values()))[0]
         subjects, styles = lines(f"niches/{niche}/subjects.txt"), lines(f"niches/{niche}/styles.txt")
@@ -436,6 +458,9 @@ def write_listing(cfg: dict, idea: dict, brief: dict) -> dict:
     return claude_json(cfg, f"""Write Shopify listings for an original design: "{brief['design_name']}".
 Niche: {idea['niche']}. Subject: {idea['subject']}. Style: {idea['style']}. Text on design: {json.dumps(idea['phrase'])}.
 Products: {kinds}. Write for the words real buyers of this niche search, such as "{idea['subject']} gift" or "{idea['subject']} mug".
+Use the structure top Etsy and Shopify sellers use: title starts with subject + product type + who it is for
+(e.g. "Corgi Mom Mug, Funny Corgi Gift for Dog Lovers"), then one style or occasion detail; first sentence of the
+description repeats the main keyword naturally. Write every word fresh; never reuse another seller's text.
 Rules: honest; never say handmade or hand drawn; end the description with this exact line:
 "{cfg.get('disclosure_line', '')}"; no brand or trademark terms; no medical or false claims;
 title under 70 characters, buyer search words first.

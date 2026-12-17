@@ -281,6 +281,13 @@ limit instead of retrying.
 
 ## 11. Copyright and IP
 
+**Model on winners (alberto, Dec 17).** In every lane, find what already sells (bestseller searches, top shops,
+top itch packs, top gigs, high-performing videos and thumbnails) and make our own version fast: same product
+type, same subject (for example the same dog breed on the same kind of shirt), same layout, style, palette,
+phrase format, listing structure, price point and video format, with our own Gemini images and our own words.
+What we never copy, even slightly changed: a specific design, image, photo, listing text, video or script.
+Proven rows to remake live in `data/winners.yaml`; findings in `research/winners-playbook.md` (refresh monthly).
+
 Everything sold or posted is original or properly licensed. When in doubt, leave it out and flag it.
 (Working policy, not legal advice.)
 - Designs: never copy, trace or recreate existing art, logos, products, characters or mascots. Gemini
@@ -382,3 +389,8 @@ run nightly only. Claude plan: Pro, $20/month, with tight usage limits, so keep 
 - 2026-12-16 alberto approved all recommended numbers (profit goal, floor, reinvest, payback, pause
   threshold, Etsy and clip caps, nightly store run) and said his Claude plan is Pro at $20/month; added to
   Money and the expense ledger, with a rule to keep Claude runs lean.
+- 2026-12-17 alberto (thread "Model all lines on top sellers"): model every lane on top sellers and make our own
+  version of proven product types (same type, subject, layout, style, price, format; our own art and words).
+  Added the rule to section 11, `research/winners-playbook.md`, `data/winners.yaml` (pod.py takes proven rows
+  first for half of daily ideas), two niches (introvert-humor, cozy-fantasy). IP line unchanged: no copying or
+  light edits of a specific design, image, text or video; lookalike QA stays.
