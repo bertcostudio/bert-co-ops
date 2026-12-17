@@ -110,9 +110,19 @@ def _video(tmp_path, size="1080x1920", secs=5, color="0x4B1A6B", noise=True):
 GOOD = "Connie's pick for corgi people: the Corgi Mom Mug. Shop it: https://bertandconnies.com/products/corgi-mom-mug #corgi #giftideas"
 
 
+VIDEO_OK = "Connie's pick for corgi people.\n\nCorgi Mom Mug, $17.99\n\nTap the link in our bio to shop. #corgi #giftideas"
+LINK = "https://bertandconnies.com/products/corgi-mom-mug"
+
+
 def test_qc_passes_good_video(tmp_path):
-    r = Q.check_post(_video(tmp_path), "tiktok", "video", GOOD)
+    r = Q.check_post(_video(tmp_path), "tiktok", "video", VIDEO_OK, link=LINK)
     assert r["ok"], r
+
+
+def test_qc_holds_dead_links_in_tiktok_caption(tmp_path):
+    r = Q.check_post(_video(tmp_path), "instagram", "video", GOOD, link=LINK)
+    j = " ".join(r["errors"])
+    assert not r["ok"] and "not clickable" in j and "link in our bio" in j
 
 
 def test_qc_holds_bad_video_and_caption(tmp_path):

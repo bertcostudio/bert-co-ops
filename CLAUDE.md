@@ -237,7 +237,10 @@ One brand account per platform markets every lane via Buffer; clips go on separa
 | Facebook Page | software case studies, products | via "share Reels to Facebook" |
 
 - Every store post features the real product and links to its bertandconnies.com/products/ page (QC
-  enforces). Connie is the shop's "store manager" persona.
+  enforces): pins carry the product link; TikTok and Instagram captions can't hold clickable links, so they
+  name the product and price and say "Tap the link in our bio to shop", and every profile bio links the store.
+- Music: popular tracks from free commercial-use libraries (Pixabay now) in `social/music/` with
+  `LICENSES.md`; alberto vets every track. Generated music only after his OK (parked in `social/music-pending/`). Connie is the shop's "store manager" persona.
 - Weekly batch on Sundays: Scout pulls trends, Writer drafts next week's posts; QA-passed posts go to Buffer.
 - Every post: hook in the first line or 2 seconds, one call to action, alt text, AI disclosure where required.
 - Engagement: agents draft replies to comments and DMs; alberto posts them. No automated comments, likes, DMs.
@@ -395,3 +398,5 @@ run nightly only. Claude plan: Pro, $20/month, with tight usage limits, so keep 
   first for half of daily ideas), two niches (introvert-humor, cozy-fantasy). IP line unchanged: no copying or
   light edits of a specific design, image, text or video; lookalike QA stays.
 - 2026-12-17 alberto: delete browser tab groups once the work in them is done; they clutter his toolbar.
+- 2026-12-17 alberto: no generated music unless he vets it; use popular free audio (Pixabay tracks, commercial
+  use OK). TikTok/IG captions: no URLs (not clickable), "link in our bio" instead; store link in every bio.

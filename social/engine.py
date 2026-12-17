@@ -267,7 +267,8 @@ def cmd_run(args) -> None:
                 post_id = B.create_post(ch["buffer_channel_id"], text, when.isoformat().replace("+00:00", "Z"),
                                         asset, "video" if ch["kind"] == "video" else "image", meta)
                 row.update({"buffer_post_id": post_id, "shopify_file": gid,
-                            "music": ch["kind"] == "video" and ("library" if any(MUSIC.glob("*.mp3")) else False)})
+                            "music": ch["kind"] == "video" and ("library" if any(MUSIC.glob("*.mp3")) else False),
+                            "caption_v": 2})
                 real_log.append(row)
                 print(f"{name} {when:%a %H:%M} UTC {plan['format']} -> buffer {post_id}")
             C.append_jsonl(LOG, row)
@@ -381,7 +382,7 @@ def cmd_remusic(args) -> None:
     done = 0
     for row in log:
         if (row.get("dry") or row.get("held") or row.get("kind") != "video" or not row.get("buffer_post_id")
-                or row.get("music") == "library" or dt.datetime.fromisoformat(row["due_at"]) < now() + dt.timedelta(minutes=40)):
+                or (row.get("music") == "library" and row.get("caption_v") == 2) or dt.datetime.fromisoformat(row["due_at"]) < now() + dt.timedelta(minutes=40)):
             continue
         picks = [products[i] for i in row["product_ids"] if i in products]
         if len(picks) != len(row["product_ids"]):
@@ -390,6 +391,10 @@ def cmd_remusic(args) -> None:
         when = dt.datetime.fromisoformat(row["due_at"])
         plan = C.build_video_plan(row["format"], picks, hooks, cfg, rnd, when.date(),
                                   any(p.get("gift_card") for p in products.values()))
+        if row.get("caption_v") != 2 and "\n\nShop it:" in row["text"]:
+            head, rest = row["text"].split("\n\nShop it:", 1)
+            tags = rest.rsplit("\n\n", 1)[-1]
+            row["text"] = f"{head}\n\n{C.shop_block(row['format'], picks)}\n\n{tags}"
         path = render_video(plan, folder / f"{row['channel']}-{when:%m%d-%H%M}.mp4", rnd.randint(0, 999), rnd, cfg)
         res = Q.check_post(path, row["service"], "video", row["text"], link=plan.get("link", ""))
         if not res["ok"]:
@@ -402,6 +407,7 @@ def cmd_remusic(args) -> None:
                           when.astimezone(dt.timezone.utc).isoformat().replace("+00:00", "Z"),
                           ch["buffer_channel_id"], meta)
         row["music"] = "library"
+        row["caption_v"] = 2
         row["file"] = str(path.relative_to(PIPELINE))
         done += 1
         print(f"music added: {row['channel']} {when:%a %H:%M} -> {row['buffer_post_id']}")

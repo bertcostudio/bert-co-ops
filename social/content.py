@@ -170,6 +170,16 @@ def price_label(price: float) -> str:
     return f"${price:,.2f}".replace(".00", "")
 
 
+def shop_block(fmt: str, products: list[dict]) -> str:
+    """Product names and prices, then the call to action. TikTok and Instagram captions can't hold
+    clickable links, so the store link lives in each profile's bio and captions point there."""
+    lines = []
+    for i, p in enumerate(products):
+        label = ("A: " if i == 0 else "B: ") if fmt == "this_or_that" else ""
+        lines.append(f"{label}{short_title(p['title'])}, {price_label(p['price'])}")
+    return "\n".join(lines) + "\n\nTap the link in our bio to shop. Printed to order and shipped in the US."
+
+
 def build_video_plan(fmt: str, products: list[dict], hooks: dict, cfg: dict, rnd: random.Random,
                      today: dt.date, has_gift_card: bool = False) -> dict:
     """Everything the renderer and poster need for one video: hook, slides, caption, products."""
@@ -190,10 +200,7 @@ def build_video_plan(fmt: str, products: list[dict], hooks: dict, cfg: dict, rnd
                        "price": price_label(p["price"]) if fmt != "this_or_that" else None})
     tags = list(dict.fromkeys(info["tags"] + hooks["brand_tags"]))[:5]
     caption = spec["caption"].format(**fill)
-    shop = "\n".join(f"{('A' if fmt == 'this_or_that' and i == 0 else 'B' if fmt == 'this_or_that' else '')}"
-                     f"{': ' if fmt == 'this_or_that' else ''}{short_title(p['title'])} → {p['url']}"
-                     for i, p in enumerate(products))
-    caption = f"{caption}\n\nShop it:\n{shop}\n\n" + " ".join(tags)
+    caption = f"{caption}\n\n{shop_block(fmt, products)}\n\n" + " ".join(tags)
     return {"format": fmt, "hook": hook, "slides": slides, "caption": caption,
             "end_line": rnd.choice(hooks["end_card"]), "product_ids": [p["id"] for p in products],
             "link": products[0]["url"]}
