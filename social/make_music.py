@@ -1,6 +1,6 @@
 """Makes original background music for the videos, so every track is ours to use (no licences, $0).
 
-  python social/make_music.py            # writes social/music/bc-*.m4a (cheerful 30-second loops)
+  python social/make_music.py            # writes social/music/bc-*.m4a (generated tracks are parked in social/music-pending/ until alberto vets them) (cheerful 30-second loops)
 
 Small synth in numpy: plucked arpeggios, soft pads, bass, and a light kick/hat groove, in a few keys and tempos.
 """
