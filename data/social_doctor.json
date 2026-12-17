@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-16T23:02:12.947055+00:00",
+ "ts": "2026-12-17T08:53:54.372242+00:00",
  "shopify_error": "400 Client Error: Bad Request for url: https://8p6tay-ei.myshopify.com/admin/oauth/access_token",
  "buffer_org": "6b21ee9eb4c6b8b10d023d9f",
  "channels": [
@@ -1302,21 +1302,21 @@
   "create": [
    201,
    {
-    "Date": "Wed, 16 Dec 2026 23:02:20 GMT",
+    "Date": "Thu, 17 Dec 2026 08:53:59 GMT",
     "Content-Type": "text/plain;charset=UTF-8",
     "Transfer-Encoding": "chunked",
     "Connection": "keep-alive",
-    "Location": "https://uploads.buffer.com/uploads/NmIyMWVlOWViNGM2YjhiMTBkMDIzZDlmLzZiMjMxODdiN2I4ZTk5NjM3NWQzOWUyNA",
-    "CF-Ray": "a6b150a68df2f500-SEA",
+    "Location": "https://uploads.buffer.com/uploads/NmIyMWVlOWViNGM2YjhiMTBkMDIzZDlmLzZiMjNhMzI3NTUwZDdmZmQ2YjkyNzQ0NQ",
+    "CF-Ray": "a6b4b355eb79314d-MSP",
     "CF-Cache-Status": "DYNAMIC",
     "Server": "cloudflare",
-    "Set-Cookie": "AWSALBTG=ui+ImiNTuVePNAONhervtv06g1cinoChTnFQPYFtlMoKH5HxgIdQkSZwkxfEb5AbwCH3LS4VrWKVRWyHHjjg3RtUoKo1oqOOhV9sjSPygwtjr1IcoHXky7o+g6uuMnthHs1d/9X8SwUnbvcNRWvBpgh0P2Ejk/fAFgHLrN6jwIQa; Expires=Wed, 23 Dec 2026 23:02:19 GMT; Path=/, AWSALBTGCORS=ui+ImiNTuVePNAONhervtv06g1cinoChTnFQPYFtlMoKH5HxgIdQkSZwkxfEb5AbwCH3LS4VrWKVRWyHHjjg3RtUoKo1oqOOhV9sjSPygwtjr1IcoHXky7o+g6uuMnthHs1d/9X8SwUnbvcNRWvBpgh0P2Ejk/fAFgHLrN6jwIQa; Expires=Wed, 23 Dec 2026 23:02:19 GMT; Path=/; SameSite=None; Secure",
+    "Set-Cookie": "AWSALBTG=Jhhq/7G3TUhYVpUFUwaAdRMzSmywNabMlsNBD+u7XfbAT3OwBVfHzF1pSZhzBs/BKpLW+z5/wnDSdOP5GCYfyp8wQ3TlW8oar919P4jFjYYeLmf0hYPwJLgVb26VyaQ4HDiePldOY8Zm0Lqgr6f3atdNqHviOmWrFqNN5MJcLIdw; Expires=Thu, 24 Dec 2026 08:53:59 GMT; Path=/, AWSALBTGCORS=Jhhq/7G3TUhYVpUFUwaAdRMzSmywNabMlsNBD+u7XfbAT3OwBVfHzF1pSZhzBs/BKpLW+z5/wnDSdOP5GCYfyp8wQ3TlW8oar919P4jFjYYeLmf0hYPwJLgVb26VyaQ4HDiePldOY8Zm0Lqgr6f3atdNqHviOmWrFqNN5MJcLIdw; Expires=Thu, 24 Dec 2026 08:53:59 GMT; Path=/; SameSite=None; Secure",
     "Strict-Transport-Security": "max-age=15552000",
     "Vary": "Origin, accept-encoding",
     "X-Content-Type-Options": "nosniff",
     "access-control-allow-credentials": "true",
     "access-control-expose-headers": "Authorization, Content-Type, Location, Tus-Extension, Tus-Max-Size, Tus-Resumable, Tus-Version, Upload-Concat, Upload-Defer-Length, Upload-Length, Upload-Metadata, Upload-Offset, X-HTTP-Method-Override, X-Requested-With, X-Forwarded-Host, X-Forwarded-Proto, Forwarded, RateLimit,RateLimit-Policy",
-    "asset-id": "6b23187b7b8e996375d39e24",
+    "asset-id": "6b23a327550d7ffd6b927445",
     "ratelimit": "\"1m\"; r=29; t=60",
     "ratelimit-policy": "\"1m\"; q=30; w=60",
     "tus-resumable": "1.0.0",
@@ -1327,14 +1327,14 @@
   "patch": [
    200,
    {
-    "Date": "Wed, 16 Dec 2026 23:02:20 GMT",
+    "Date": "Thu, 17 Dec 2026 08:54:00 GMT",
     "Content-Type": "application/json",
     "Transfer-Encoding": "chunked",
     "Connection": "keep-alive",
-    "CF-Ray": "a6b150a7dba51b68-SEA",
+    "CF-Ray": "a6b4b357ac7f9007-MSP",
     "CF-Cache-Status": "DYNAMIC",
     "Server": "cloudflare",
-    "Set-Cookie": "AWSALBTG=xIDZwVgvRSK2YXiuQPe41p5yn5bnd49sTRXq4QEu7Q+QeFkIGfgMqK0DW71B5lAgDInsWH1mpaZqUGY7lDrXpBEfXb8CSP4FsPeaVutre3Tm5vONOVrFdW8h1kxn5KRdSlf0sDzH7cNRpdc/3gBFagQ42tWE1DuzbIQL8CK+za1j; Expires=Wed, 23 Dec 2026 23:02:20 GMT; Path=/, AWSALBTGCORS=xIDZwVgvRSK2YXiuQPe41p5yn5bnd49sTRXq4QEu7Q+QeFkIGfgMqK0DW71B5lAgDInsWH1mpaZqUGY7lDrXpBEfXb8CSP4FsPeaVutre3Tm5vONOVrFdW8h1kxn5KRdSlf0sDzH7cNRpdc/3gBFagQ42tWE1DuzbIQL8CK+za1j; Expires=Wed, 23 Dec 2026 23:02:20 GMT; Path=/; SameSite=None; Secure",
+    "Set-Cookie": "AWSALBTG=gbacc8i38pKQiBl+B2yE5xjLB8JV4XyI4YNxHTMNuYnGqWovtYJCVbCWDy2EfZ4qBDAZEFTbMYYNNxL08FpbS7TcM3pY/zfg6FxoUuiGW7BrPanZSDBTy6lVWchZ8d+WS6VUHT7MhzCarV77nk2KGPZm5a43jW7HnBr+a7kPejLg; Expires=Thu, 24 Dec 2026 08:53:59 GMT; Path=/, AWSALBTGCORS=gbacc8i38pKQiBl+B2yE5xjLB8JV4XyI4YNxHTMNuYnGqWovtYJCVbCWDy2EfZ4qBDAZEFTbMYYNNxL08FpbS7TcM3pY/zfg6FxoUuiGW7BrPanZSDBTy6lVWchZ8d+WS6VUHT7MhzCarV77nk2KGPZm5a43jW7HnBr+a7kPejLg; Expires=Thu, 24 Dec 2026 08:53:59 GMT; Path=/; SameSite=None; Secure",
     "Strict-Transport-Security": "max-age=15552000",
     "Vary": "Origin, accept-encoding",
     "X-Content-Type-Options": "nosniff",
@@ -1345,19 +1345,19 @@
     "Content-Encoding": "gzip",
     "alt-svc": "h3=\":443\"; ma=86400"
    },
-   "{\"id\":\"6b23187b7b8e996375d39e24\",\"type\":\"image\",\"mimeType\":\"image/png\",\"size\":787152,\"status\":\"ready\",\"source\":\"https://buffer-media-uploads.s3.amazonaws.com/6b21ee9eb4c6b8b10d023d9f/6b23187b7b8e996375d39e24\",\"thumbnail\":\"https://buffer-media-uploads.s3.amazonaws.com/6b21ee9eb4c6b8b10d023d9f/6b23187b7b8e996375d39e24\",\"image\":{\"width\":900,\"height\":900}}"
+   "{\"id\":\"6b23a327550d7ffd6b927445\",\"type\":\"image\",\"mimeType\":\"image/png\",\"size\":787152,\"status\":\"ready\",\"source\":\"https://buffer-media-uploads.s3.amazonaws.com/6b21ee9eb4c6b8b10d023d9f/6b23a327550d7ffd6b927445\",\"thumbnail\":\"https://buffer-media-uploads.s3.amazonaws.com/6b21ee9eb4c6b8b10d023d9f/6b23a327550d7ffd6b927445\",\"image\":{\"width\":900,\"height\":900}}"
   ],
   "head": [
    200,
    {
-    "Date": "Wed, 16 Dec 2026 23:02:21 GMT",
+    "Date": "Thu, 17 Dec 2026 08:54:00 GMT",
     "Content-Type": "text/plain;charset=UTF-8",
     "Connection": "keep-alive",
-    "CF-Ray": "a6b150ab4b85a32f-SEA",
+    "CF-Ray": "a6b4b35c1fe0f6da-MSP",
     "CF-Cache-Status": "DYNAMIC",
     "Cache-Control": "no-store",
     "Server": "cloudflare",
-    "Set-Cookie": "AWSALBTG=UtJ1UkmBln70KZ51GsoxnzVmzgqutJUkxE+Dm6MdxYd3/WkVjrWXShes/F46hHA9AeWPpyKHRv5Y2hHW7DpzUf8DlGG2+CiAXRedQz7xoRDYhoVKDQtkjJFd5Jjh7VWcPSGROPFn2ysAmKb2pH+dxA+UWs0bX0/Dqbj/kPflmxlM; Expires=Wed, 23 Dec 2026 23:02:20 GMT; Path=/, AWSALBTGCORS=UtJ1UkmBln70KZ51GsoxnzVmzgqutJUkxE+Dm6MdxYd3/WkVjrWXShes/F46hHA9AeWPpyKHRv5Y2hHW7DpzUf8DlGG2+CiAXRedQz7xoRDYhoVKDQtkjJFd5Jjh7VWcPSGROPFn2ysAmKb2pH+dxA+UWs0bX0/Dqbj/kPflmxlM; Expires=Wed, 23 Dec 2026 23:02:20 GMT; Path=/; SameSite=None; Secure",
+    "Set-Cookie": "AWSALBTG=NpqZaNF2JtwxIl6XAeSHNF2Vf+Uz+wv63zt1AKkY+JajBpO58Xynn8YBv9+OYprmeoG5CbN7OXi1lHdKDcYqTplIyEO/U0nDikxerzWkh1pNxOoXgob6KtZXfso9gLzZ3smU4Ykq+v9Sj/BOqfCFJO6Odes5ZhekoZoRaPGeKaJv; Expires=Thu, 24 Dec 2026 08:54:00 GMT; Path=/, AWSALBTGCORS=NpqZaNF2JtwxIl6XAeSHNF2Vf+Uz+wv63zt1AKkY+JajBpO58Xynn8YBv9+OYprmeoG5CbN7OXi1lHdKDcYqTplIyEO/U0nDikxerzWkh1pNxOoXgob6KtZXfso9gLzZ3smU4Ykq+v9Sj/BOqfCFJO6Odes5ZhekoZoRaPGeKaJv; Expires=Thu, 24 Dec 2026 08:54:00 GMT; Path=/; SameSite=None; Secure",
     "Strict-Transport-Security": "max-age=15552000",
     "Vary": "Origin, accept-encoding",
     "X-Content-Type-Options": "nosniff",
