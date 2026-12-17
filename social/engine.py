@@ -266,7 +266,8 @@ def cmd_run(args) -> None:
                 meta = B.build_metadata(ch["service"], wanted)
                 post_id = B.create_post(ch["buffer_channel_id"], text, when.isoformat().replace("+00:00", "Z"),
                                         asset, "video" if ch["kind"] == "video" else "image", meta)
-                row.update({"buffer_post_id": post_id, "shopify_file": gid})
+                row.update({"buffer_post_id": post_id, "shopify_file": gid,
+                            "music": ch["kind"] == "video" and any(MUSIC.glob("*.m4a"))})
                 real_log.append(row)
                 print(f"{name} {when:%a %H:%M} UTC {plan['format']} -> buffer {post_id}")
             C.append_jsonl(LOG, row)
@@ -368,6 +369,46 @@ def cmd_doctor(args) -> None:
     print(json.dumps({k: v for k, v in out.items() if k not in ("types", "Channel")}, indent=1, default=str)[:4000])
 
 
+def cmd_remusic(args) -> None:
+    """Re-renders queued videos that went out silent, with a music track, and swaps the file on the Buffer post."""
+    cfg, hooks = C.load_yaml("config.yaml"), C.load_yaml("hooks.yaml")
+    import buffer as B
+    log = C.read_jsonl(LOG)
+    products = {p["id"]: p for p in C.fetch_products(cfg["site"])}
+    org = B.organization_id()
+    rnd = random.Random()
+    folder = OUT / f"{now():%Y%m%d}-music"
+    done = 0
+    for row in log:
+        if (row.get("dry") or row.get("held") or row.get("kind") != "video" or not row.get("buffer_post_id")
+                or row.get("music") or dt.datetime.fromisoformat(row["due_at"]) < now() + dt.timedelta(minutes=40)):
+            continue
+        picks = [products[i] for i in row["product_ids"] if i in products]
+        if len(picks) != len(row["product_ids"]):
+            print(f"skip {row['buffer_post_id']}: product gone")
+            continue
+        when = dt.datetime.fromisoformat(row["due_at"])
+        plan = C.build_video_plan(row["format"], picks, hooks, cfg, rnd, when.date(),
+                                  any(p.get("gift_card") for p in products.values()))
+        path = render_video(plan, folder / f"{row['channel']}-{when:%m%d-%H%M}.mp4", rnd.randint(0, 999), rnd, cfg)
+        res = Q.check_post(path, row["service"], "video", row["text"], link=plan.get("link", ""))
+        if not res["ok"]:
+            print(f"[qc hold] {row['buffer_post_id']}: {res['errors']}")
+            continue
+        ch = cfg["channels"][row["channel"]]
+        meta = B.build_metadata(ch["service"], dict(cfg["service_metadata"].get(ch["service"]) or {}))
+        asset = B.upload_file(path, org)
+        B.edit_post_media(row["buffer_post_id"], asset, "video", row["text"],
+                          when.astimezone(dt.timezone.utc).isoformat().replace("+00:00", "Z"),
+                          ch["buffer_channel_id"], meta)
+        row["music"] = True
+        row["file"] = str(path.relative_to(PIPELINE))
+        done += 1
+        print(f"music added: {row['channel']} {when:%a %H:%M} -> {row['buffer_post_id']}")
+    LOG.write_text("".join(json.dumps(r) + "\n" for r in log))
+    print(f"done: {done} video(s) re-made with music")
+
+
 def cmd_cleanup(args) -> None:
     cfg = C.load_yaml("config.yaml")
     import buffer as B
@@ -398,9 +439,10 @@ def main() -> None:
     r.add_argument("--dry", action="store_true")
     sub.add_parser("buffer-check")
     sub.add_parser("doctor")
+    sub.add_parser("remusic")
     sub.add_parser("cleanup")
     a = ap.parse_args()
-    {"demo": cmd_demo, "make": cmd_make, "run": cmd_run, "buffer-check": cmd_buffer_check, "doctor": cmd_doctor,
+    {"demo": cmd_demo, "make": cmd_make, "run": cmd_run, "buffer-check": cmd_buffer_check, "doctor": cmd_doctor, "remusic": cmd_remusic,
      "cleanup": cmd_cleanup}[a.cmd](a)
 
 

@@ -102,7 +102,7 @@ def _video(tmp_path, size="1080x1920", secs=5, color="0x4B1A6B", noise=True):
     src = f"testsrc2=size={size}:rate=30:duration={secs}" if noise else f"color=c={color}:size={size}:rate=30:duration={secs}"
     import subprocess
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", src, "-f", "lavfi", "-i",
-                    f"anullsrc=r=44100:cl=stereo", "-t", str(secs), "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                    "sine=frequency=440:sample_rate=44100", "-t", str(secs), "-c:v", "libx264", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", str(out)], check=True)
     return out
 
