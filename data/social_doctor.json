@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-17T08:53:54.372242+00:00",
+ "ts": "2026-12-17T15:40:07.574043+00:00",
  "shopify_error": "400 Client Error: Bad Request for url: https://8p6tay-ei.myshopify.com/admin/oauth/access_token",
  "buffer_org": "6b21ee9eb4c6b8b10d023d9f",
  "channels": [
@@ -1251,6 +1251,9 @@
   "createIdea"
  ],
  "public_products": [
+  "https://bertandconnies.com/products/goldendoodle-mom-mug-minimalist-line-art-dog-lover-gift",
+  "https://bertandconnies.com/products/french-bulldog-mama-shirt-frenchie-mom-gift-embroidery-look-tee",
+  "https://bertandconnies.com/products/french-bulldog-mama-mug-frenchie-gift-for-dog-lovers-stitched-look",
   "https://bertandconnies.com/products/just-one-more-chapter-mug-book-lover-coffee-mug-reading-gift",
   "https://bertandconnies.com/products/corgi-line-art-mug-minimalist-corgi-coffee-mug-corgi-lover-gift",
   "https://bertandconnies.com/products/easily-distracted-by-birds-tee-retro-birding-shirt-bird-lover-gift",
@@ -1302,21 +1305,21 @@
   "create": [
    201,
    {
-    "Date": "Thu, 17 Dec 2026 08:53:59 GMT",
+    "Date": "Thu, 17 Dec 2026 15:40:14 GMT",
     "Content-Type": "text/plain;charset=UTF-8",
     "Transfer-Encoding": "chunked",
     "Connection": "keep-alive",
-    "Location": "https://uploads.buffer.com/uploads/NmIyMWVlOWViNGM2YjhiMTBkMDIzZDlmLzZiMjNhMzI3NTUwZDdmZmQ2YjkyNzQ0NQ",
-    "CF-Ray": "a6b4b355eb79314d-MSP",
+    "Location": "https://uploads.buffer.com/uploads/NmIyMWVlOWViNGM2YjhiMTBkMDIzZDlmLzZiMjQwMjVkYTJiNDJlZGQ2YjhiMDI5OA",
+    "CF-Ray": "a6b7066a2a2a1924-DFW",
     "CF-Cache-Status": "DYNAMIC",
     "Server": "cloudflare",
-    "Set-Cookie": "AWSALBTG=Jhhq/7G3TUhYVpUFUwaAdRMzSmywNabMlsNBD+u7XfbAT3OwBVfHzF1pSZhzBs/BKpLW+z5/wnDSdOP5GCYfyp8wQ3TlW8oar919P4jFjYYeLmf0hYPwJLgVb26VyaQ4HDiePldOY8Zm0Lqgr6f3atdNqHviOmWrFqNN5MJcLIdw; Expires=Thu, 24 Dec 2026 08:53:59 GMT; Path=/, AWSALBTGCORS=Jhhq/7G3TUhYVpUFUwaAdRMzSmywNabMlsNBD+u7XfbAT3OwBVfHzF1pSZhzBs/BKpLW+z5/wnDSdOP5GCYfyp8wQ3TlW8oar919P4jFjYYeLmf0hYPwJLgVb26VyaQ4HDiePldOY8Zm0Lqgr6f3atdNqHviOmWrFqNN5MJcLIdw; Expires=Thu, 24 Dec 2026 08:53:59 GMT; Path=/; SameSite=None; Secure",
+    "Set-Cookie": "AWSALBTG=r0nwBYTyyrhV5iLwGU89+I50tKCw1NFAYYfmPuMjbLDQd8ZDMDxmAFl1ZwecHkJRzLHPOvB96pBPF9ozRK1NaR6v5z/JRNjdVKnfm3YiEh5M1t1BefdwEJ9+MuWYgHMQFTFkY3cYzHflneR34dQaJ/Ycd2Y/KBrlpn01CYP/CEWf; Expires=Thu, 24 Dec 2026 15:40:13 GMT; Path=/, AWSALBTGCORS=r0nwBYTyyrhV5iLwGU89+I50tKCw1NFAYYfmPuMjbLDQd8ZDMDxmAFl1ZwecHkJRzLHPOvB96pBPF9ozRK1NaR6v5z/JRNjdVKnfm3YiEh5M1t1BefdwEJ9+MuWYgHMQFTFkY3cYzHflneR34dQaJ/Ycd2Y/KBrlpn01CYP/CEWf; Expires=Thu, 24 Dec 2026 15:40:13 GMT; Path=/; SameSite=None; Secure",
     "Strict-Transport-Security": "max-age=15552000",
     "Vary": "Origin, accept-encoding",
     "X-Content-Type-Options": "nosniff",
     "access-control-allow-credentials": "true",
     "access-control-expose-headers": "Authorization, Content-Type, Location, Tus-Extension, Tus-Max-Size, Tus-Resumable, Tus-Version, Upload-Concat, Upload-Defer-Length, Upload-Length, Upload-Metadata, Upload-Offset, X-HTTP-Method-Override, X-Requested-With, X-Forwarded-Host, X-Forwarded-Proto, Forwarded, RateLimit,RateLimit-Policy",
-    "asset-id": "6b23a327550d7ffd6b927445",
+    "asset-id": "6b24025da2b42edd6b8b0298",
     "ratelimit": "\"1m\"; r=29; t=60",
     "ratelimit-policy": "\"1m\"; q=30; w=60",
     "tus-resumable": "1.0.0",
@@ -1327,14 +1330,14 @@
   "patch": [
    200,
    {
-    "Date": "Thu, 17 Dec 2026 08:54:00 GMT",
+    "Date": "Thu, 17 Dec 2026 15:40:14 GMT",
     "Content-Type": "application/json",
     "Transfer-Encoding": "chunked",
     "Connection": "keep-alive",
-    "CF-Ray": "a6b4b357ac7f9007-MSP",
+    "CF-Ray": "a6b7066c4cacccc4-DFW",
     "CF-Cache-Status": "DYNAMIC",
     "Server": "cloudflare",
-    "Set-Cookie": "AWSALBTG=gbacc8i38pKQiBl+B2yE5xjLB8JV4XyI4YNxHTMNuYnGqWovtYJCVbCWDy2EfZ4qBDAZEFTbMYYNNxL08FpbS7TcM3pY/zfg6FxoUuiGW7BrPanZSDBTy6lVWchZ8d+WS6VUHT7MhzCarV77nk2KGPZm5a43jW7HnBr+a7kPejLg; Expires=Thu, 24 Dec 2026 08:53:59 GMT; Path=/, AWSALBTGCORS=gbacc8i38pKQiBl+B2yE5xjLB8JV4XyI4YNxHTMNuYnGqWovtYJCVbCWDy2EfZ4qBDAZEFTbMYYNNxL08FpbS7TcM3pY/zfg6FxoUuiGW7BrPanZSDBTy6lVWchZ8d+WS6VUHT7MhzCarV77nk2KGPZm5a43jW7HnBr+a7kPejLg; Expires=Thu, 24 Dec 2026 08:53:59 GMT; Path=/; SameSite=None; Secure",
+    "Set-Cookie": "AWSALBTG=03l3HSKgMJSGDKVMSYw83AszIstPFnkfdzKG955w3ogpucsNqbJcZSDv5Jz5q6zO8jWLQesk9rLJQYM2e7znCrPV6PSAQ/zOnxwqTKDpFtLiQbxMrgimeR0E6rqgtFAbMvJfTYzR2CQ7ZM8QrlKkCFrZ4SKkTvDC1Cu+fSpHY9NP; Expires=Thu, 24 Dec 2026 15:40:14 GMT; Path=/, AWSALBTGCORS=03l3HSKgMJSGDKVMSYw83AszIstPFnkfdzKG955w3ogpucsNqbJcZSDv5Jz5q6zO8jWLQesk9rLJQYM2e7znCrPV6PSAQ/zOnxwqTKDpFtLiQbxMrgimeR0E6rqgtFAbMvJfTYzR2CQ7ZM8QrlKkCFrZ4SKkTvDC1Cu+fSpHY9NP; Expires=Thu, 24 Dec 2026 15:40:14 GMT; Path=/; SameSite=None; Secure",
     "Strict-Transport-Security": "max-age=15552000",
     "Vary": "Origin, accept-encoding",
     "X-Content-Type-Options": "nosniff",
@@ -1345,19 +1348,19 @@
     "Content-Encoding": "gzip",
     "alt-svc": "h3=\":443\"; ma=86400"
    },
-   "{\"id\":\"6b23a327550d7ffd6b927445\",\"type\":\"image\",\"mimeType\":\"image/png\",\"size\":787152,\"status\":\"ready\",\"source\":\"https://buffer-media-uploads.s3.amazonaws.com/6b21ee9eb4c6b8b10d023d9f/6b23a327550d7ffd6b927445\",\"thumbnail\":\"https://buffer-media-uploads.s3.amazonaws.com/6b21ee9eb4c6b8b10d023d9f/6b23a327550d7ffd6b927445\",\"image\":{\"width\":900,\"height\":900}}"
+   "{\"id\":\"6b24025da2b42edd6b8b0298\",\"type\":\"image\",\"mimeType\":\"image/png\",\"size\":787152,\"status\":\"ready\",\"source\":\"https://buffer-media-uploads.s3.amazonaws.com/6b21ee9eb4c6b8b10d023d9f/6b24025da2b42edd6b8b0298\",\"thumbnail\":\"https://buffer-media-uploads.s3.amazonaws.com/6b21ee9eb4c6b8b10d023d9f/6b24025da2b42edd6b8b0298\",\"image\":{\"width\":900,\"height\":900}}"
   ],
   "head": [
    200,
    {
-    "Date": "Thu, 17 Dec 2026 08:54:00 GMT",
+    "Date": "Thu, 17 Dec 2026 15:40:14 GMT",
     "Content-Type": "text/plain;charset=UTF-8",
     "Connection": "keep-alive",
-    "CF-Ray": "a6b4b35c1fe0f6da-MSP",
+    "CF-Ray": "a6b706703dd51807-DFW",
     "CF-Cache-Status": "DYNAMIC",
     "Cache-Control": "no-store",
     "Server": "cloudflare",
-    "Set-Cookie": "AWSALBTG=NpqZaNF2JtwxIl6XAeSHNF2Vf+Uz+wv63zt1AKkY+JajBpO58Xynn8YBv9+OYprmeoG5CbN7OXi1lHdKDcYqTplIyEO/U0nDikxerzWkh1pNxOoXgob6KtZXfso9gLzZ3smU4Ykq+v9Sj/BOqfCFJO6Odes5ZhekoZoRaPGeKaJv; Expires=Thu, 24 Dec 2026 08:54:00 GMT; Path=/, AWSALBTGCORS=NpqZaNF2JtwxIl6XAeSHNF2Vf+Uz+wv63zt1AKkY+JajBpO58Xynn8YBv9+OYprmeoG5CbN7OXi1lHdKDcYqTplIyEO/U0nDikxerzWkh1pNxOoXgob6KtZXfso9gLzZ3smU4Ykq+v9Sj/BOqfCFJO6Odes5ZhekoZoRaPGeKaJv; Expires=Thu, 24 Dec 2026 08:54:00 GMT; Path=/; SameSite=None; Secure",
+    "Set-Cookie": "AWSALBTG=P6+8MYg+MI/Tz+xbFrP+oPsle7bzp8/GRNyYP8OwkuUYfCUOMNKZmEUaaN1468Xq226pIliQhlqRBbEUq9JC90vAR/I07F7tVsYZuIm0WOuyDmqUAxVuCsuA5qX3YJY6gHKddT18ym5lUbUfy7buPxX30ZcBIx2meam83slxBPB+; Expires=Thu, 24 Dec 2026 15:40:14 GMT; Path=/, AWSALBTGCORS=P6+8MYg+MI/Tz+xbFrP+oPsle7bzp8/GRNyYP8OwkuUYfCUOMNKZmEUaaN1468Xq226pIliQhlqRBbEUq9JC90vAR/I07F7tVsYZuIm0WOuyDmqUAxVuCsuA5qX3YJY6gHKddT18ym5lUbUfy7buPxX30ZcBIx2meam83slxBPB+; Expires=Thu, 24 Dec 2026 15:40:14 GMT; Path=/; SameSite=None; Secure",
     "Strict-Transport-Security": "max-age=15552000",
     "Vary": "Origin, accept-encoding",
     "X-Content-Type-Options": "nosniff",
