@@ -1,6 +1,6 @@
 Last 7 days: {'blocked_gemini_quota': 5, 'qc_failed': 9, 'rejected': 1, 'published': 2, 'published_draft': 3, 'etsy_draft': 2}
 Live products (log): 7 / cap 200
-Spend this month: gemini $0.48, claude $0.44
+Spend this month: gemini $0.48, claude $0.45
 Support last 7 days: {}
 QC last 7 days: 6 passed, 13 held back as drafts
   QC held: Corgi Line Art Mug, Minimalist Corgi Coffee Mug, Corgi Lover Gift: mockup: Design is off-center, shifted to the left side of the mug; mockup: The left ear is cut off or clipped at the mug's left edge; mockup: The tail is close to the right edge, so the art looks crowded and unbalanced

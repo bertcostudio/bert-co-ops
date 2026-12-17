@@ -494,6 +494,9 @@ def make_one(cfg: dict) -> dict:
     if not final_verdict.get("pass"):
         final = draft  # draft already passed; use it rather than an unchecked final
     listing = write_listing(cfg, idea, brief)
+    shop_tag = (cfg.get("collection_tags") or {}).get(idea.get("niche"))
+    if shop_tag:  # first, so the 13-tag cut never drops it
+        listing["tags"] = [shop_tag] + [t for t in listing.get("tags", []) if t != shop_tag]
     hit = blocked(json.dumps(listing))
     if hit:
         return {**idea, "status": "blocked", "reason": hit}
