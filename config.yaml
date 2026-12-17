@@ -11,7 +11,11 @@ niches:
   job-pride: 1
   nature-outdoors: 1
   coffee-and-books: 1
+  introvert-humor: 1      # added Dec 17 from bestseller research (research/winners-playbook.md)
+  cozy-fantasy: 1         # cottagecore/whimsy trend; matches the wizard-hat brand
 max_niches: 10          # new-niche stops adding past this
+# Share of daily ideas taken from data/winners.yaml (proven product types remade with our own art) while rows remain.
+winners_share: 0.5
 # auto = phase0 until the first order, phase1 until 10 orders, then phase2 (order count read from Printify).
 # Rule: nothing beyond the bare minimum is spent until orders exist. No ads, samples or inventory, ever, without alberto's yes.
 phase: auto

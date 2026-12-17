@@ -299,3 +299,23 @@ def test_publish_hand_made_drafts(tmp_path, monkeypatch):
 def test_qc_listing_handles_html_entities():
     desc = GOOD_DESC.replace(DISC, DISC.replace(" ", "&nbsp;", 3))
     assert qc.check_listing("Just One More Chapter Mug, Book Lover Coffee Mug", desc, GOOD_TAGS, DISC, []) == []
+
+def test_winners_first_and_skip_used(tmp_path, monkeypatch):
+    monkeypatch.setattr(pod, "LOG", tmp_path / "log.jsonl")
+    w = tmp_path / "winners.yaml"
+    w.write_text('winners:\n  - {niche: dog-breed-gifts, subject: Corgi, style: "line art", phrase: "{subject} Mama"}\n'
+                 '  - {niche: no-such-niche, subject: X, style: "y"}\n')
+    monkeypatch.setattr(pod, "WINNERS", w)
+    cfg = pod.load_config()
+    cfg["winners_share"] = 1
+    a = pod.next_idea(cfg)
+    assert a["source"] == "winners" and a["subject"] == "Corgi" and a["phrase"] == "Corgi Mama"
+    pod.append_jsonl(pod.LOG, {"idea_key": a["idea_key"], "status": "draft", "at": "x"})
+    assert pod.next_idea(cfg).get("source") != "winners"   # used up, and unknown niches are ignored
+
+def test_seed_winners_are_valid():
+    cfg = pod.load_config()
+    rows = pod.winner_ideas(cfg, set())
+    assert len(rows) >= 5
+    for r in rows:
+        assert pod.blocked(" ".join(str(v) for v in r.values())) is None

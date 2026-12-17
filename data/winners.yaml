@@ -1,0 +1,19 @@
+# Proven sellers to remake as OUR OWN version (alberto, Dec 17): same product type, same subject (e.g. the
+# same dog breed), same kind of placement, style and phrase FORMAT, with our own Gemini art and our own words.
+# Never copy or trace a listing's design, photo or text; the QA lookalike check still runs on every design.
+# Scout adds rows from bestseller research (Etsy/Shopify search, Printify bestsellers). pod.py takes unused rows
+# first for `winners_share` of daily ideas. niche must be switched on in config.yaml. phrase may use {subject}.
+winners:
+  # Etsy "dog breed sweatshirt" / "dog mom mug", page 1, Dec 17: breed portraits with Mama/Mom text,
+  # floral and embroidery looks, minimalist line art.
+  - {niche: dog-breed-gifts, subject: Golden Retriever, style: "portrait framed by a loose wreath of wildflowers, soft muted colors", phrase: "{subject} Mama", seen: "Etsy dog breed sweatshirt p1, 2026-12-17"}
+  - {niche: dog-breed-gifts, subject: French Bulldog, style: "embroidery-look stitched outline portrait, one thread color", phrase: "{subject} Mama", seen: "Etsy dog breed sweatshirt p1, 2026-12-17"}
+  - {niche: dog-breed-gifts, subject: Goldendoodle, style: "minimalist single-line art, black ink on transparent background", phrase: "{subject} Mom", seen: "Etsy dog mom mug p1, 2026-12-17"}
+  - {niche: dog-breed-gifts, subject: Dachshund, style: "distressed vintage arched collegiate lettering above a small portrait", phrase: "{subject} Mama", seen: "Etsy dog breed sweatshirt p1, 2026-12-17"}
+  - {niche: dog-breed-gifts, subject: German Shepherd, style: "portrait framed by a loose wreath of wildflowers, soft muted colors", phrase: "", seen: "Etsy dog breed sweatshirt p1, 2026-12-17"}
+  - {niche: dog-breed-gifts, subject: Labrador Retriever, style: "minimalist single-line art, black ink on transparent background", phrase: "Life Is Better With a {subject}", seen: "Etsy dog mom mug p1, 2026-12-17"}
+  - {niche: cat-breed-gifts, subject: Black Cat, style: "embroidery-look stitched outline portrait, one thread color", phrase: "Cat Mama Club", seen: "Etsy cat book sweatshirt p1, 2026-12-17"}
+  # Etsy "book lover sweatshirt" p1, Dec 17: floral book stacks, embroidery look, "one more chapter" phrasing.
+  - {niche: coffee-and-books, subject: stack of books, style: "stack of books with wildflowers growing out of the pages, soft muted colors", phrase: "Just One More Chapter", seen: "Etsy book lover sweatshirt p1, 2026-12-17"}
+  - {niche: coffee-and-books, subject: cat on a book stack, style: "embroidery-look stitched outline, one thread color", phrase: "", seen: "Etsy book lover sweatshirt p1, 2026-12-17"}
+  - {niche: introvert-humor, subject: goose in a sweater, style: "embroidery-look stitched outline, one thread color", phrase: "Staying In Is My Favorite Plan", seen: "Etsy book lover sweatshirt p1 (goose reading), 2026-12-17"}

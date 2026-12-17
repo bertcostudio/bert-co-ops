@@ -26,6 +26,14 @@ niches:
     who: "book and coffee people"
     who_short: readers
     tags: ["#booktok", "#booklover", "#coffeelover"]
+  introvert-humor:
+    who: "the friend who'd rather stay in"
+    who_short: homebodies
+    tags: ["#introvert", "#homebody", "#giftideas"]
+  cozy-fantasy:
+    who: "cozy fantasy fans"
+    who_short: cozy fantasy fans
+    tags: ["#cottagecore", "#cozyfantasy", "#giftideas"]
   _default:
     who: "someone who has everything"
     who_short: gift hunters
@@ -50,6 +58,9 @@ formats:
       - "Stop buying {who} candles. Try these"
       - "Under ${price}: gifts for {who}"
       - "If you know {who}, send them this"
+      - "Calling all {who_short}"
+      - "A gift {who_short} will actually use"
+      - "Found the {subject} gift. Done shopping"
     slide: "{title}"
     caption: "Gift ideas for {who}. Original designs, printed when you order and shipped in the US."
   this_or_that:
