@@ -14,6 +14,8 @@ niches:
   introvert-humor: 1      # added Dec 17 from bestseller research (research/winners-playbook.md)
   cozy-fantasy: 1         # cottagecore/whimsy trend; matches the wizard-hat brand
 max_niches: 10          # new-niche stops adding past this
+# Permanent brand products (Berner line). Nightly runs never publish or retire them.
+brand_line_tag: Brand line
 # Each product gets its niche's shop tag, which fills the storefront's buyer collections (smart collections, tag equals).
 collection_tags:
   dog-breed-gifts: Dog people

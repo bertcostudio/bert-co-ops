@@ -552,6 +552,8 @@ def publish_drafts(cfg: dict, limit: int = 5) -> list[dict]:
             continue
         if (prod["id"], prod.get("updated_at")) in held or str(prod["id"]) in ours:
             continue
+        if cfg.get("brand_line_tag") in (prod.get("tags") or []):
+            continue  # brand line: alberto approves and we publish by hand; never logged, so never retired
         kind = kinds[prod["blueprint_id"]]
         ship = shipping_cents(prod["blueprint_id"], prod["print_provider_id"])
         problems, score = run_qc(cfg, kind, shop, prod["id"], {}, ship, cfg["pricing"]["bands_usd"][kind], None,

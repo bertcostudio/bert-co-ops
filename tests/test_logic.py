@@ -319,3 +319,13 @@ def test_seed_winners_are_valid():
     assert len(rows) >= 5
     for r in rows:
         assert pod.blocked(" ".join(str(v) for v in r.values())) is None
+
+
+def test_brand_line_drafts_are_left_for_alberto(tmp_path, monkeypatch):
+    monkeypatch.setattr(pod, "LOG", tmp_path / "log.jsonl")
+    monkeypatch.setattr(pod, "QC_LOG", tmp_path / "qc.jsonl")
+    monkeypatch.setenv("PRINTIFY_SHOP_ID", "s")
+    berner = {"id": "z", "blueprint_id": 635, "print_provider_id": 99, "updated_at": "u1", "title": "Berner Mug",
+              "tags": ["Brand line", "berner mug"], "external": {"id": ""}}
+    monkeypatch.setattr(pod, "pf", lambda m, p, **kw: {"data": [berner]} if p.endswith("products.json") else {})
+    assert pod.publish_drafts(pod.load_config()) == []
