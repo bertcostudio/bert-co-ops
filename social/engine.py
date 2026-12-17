@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import re
 import random
 import sys
 from pathlib import Path
@@ -268,7 +269,7 @@ def cmd_run(args) -> None:
                                         asset, "video" if ch["kind"] == "video" else "image", meta)
                 row.update({"buffer_post_id": post_id, "shopify_file": gid,
                             "music": ch["kind"] == "video" and ("library" if any(MUSIC.glob("*.mp3")) else False),
-                            "caption_v": 2})
+                            "caption_v": 3})
                 real_log.append(row)
                 print(f"{name} {when:%a %H:%M} UTC {plan['format']} -> buffer {post_id}")
             C.append_jsonl(LOG, row)
@@ -382,7 +383,7 @@ def cmd_remusic(args) -> None:
     done = 0
     for row in log:
         if (row.get("dry") or row.get("held") or row.get("kind") != "video" or not row.get("buffer_post_id")
-                or (row.get("music") == "library" and row.get("caption_v") == 2) or dt.datetime.fromisoformat(row["due_at"]) < now() + dt.timedelta(minutes=40)):
+                or (row.get("music") == "library" and row.get("caption_v") == 3) or dt.datetime.fromisoformat(row["due_at"]) < now() + dt.timedelta(minutes=40)):
             continue
         picks = [products[i] for i in row["product_ids"] if i in products]
         if len(picks) != len(row["product_ids"]):
@@ -395,6 +396,7 @@ def cmd_remusic(args) -> None:
             head, rest = row["text"].split("\n\nShop it:", 1)
             tags = rest.rsplit("\n\n", 1)[-1]
             row["text"] = f"{head}\n\n{C.shop_block(row['format'], picks)}\n\n{tags}"
+        row["text"] = re.sub(r"\s*\b[\w-]+\.(?:com|shop|store)\b/?\S*", "", row["text"])
         path = render_video(plan, folder / f"{row['channel']}-{when:%m%d-%H%M}.mp4", rnd.randint(0, 999), rnd, cfg)
         res = Q.check_post(path, row["service"], "video", row["text"], link=plan.get("link", ""))
         if not res["ok"]:
@@ -407,7 +409,7 @@ def cmd_remusic(args) -> None:
                           when.astimezone(dt.timezone.utc).isoformat().replace("+00:00", "Z"),
                           ch["buffer_channel_id"], meta)
         row["music"] = "library"
-        row["caption_v"] = 2
+        row["caption_v"] = 3
         row["file"] = str(path.relative_to(PIPELINE))
         done += 1
         print(f"music added: {row['channel']} {when:%a %H:%M} -> {row['buffer_post_id']}")

@@ -193,7 +193,7 @@ def check_post(path: Path, service: str, kind: str, text: str, *, title: str = "
     if "/products/" not in (text or "") and "/products/" not in (link or ""):
         errors.append("no product link to the store")
     if service in ("tiktok", "instagram"):
-        if re.search(r"https?://|\w+\.(?:com|shop|store)/", text or ""):
+        if re.search(r"https?://|\b\w+\.(?:com|shop|store)\b", text or ""):
             errors.append("link in caption (not clickable on this platform; use 'link in our bio')")
         if "link in our bio" not in (text or "").lower():
             errors.append("caption has no 'link in our bio' call to action")
