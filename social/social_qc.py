@@ -87,7 +87,13 @@ def check_video(path: Path, service: str, errors: list, warnings: list) -> None:
     if v[0].get("pix_fmt") not in ("yuv420p", "yuvj420p"):
         warnings.append(f"pixel format {v[0].get('pix_fmt')}")
     if not a:
-        warnings.append("no audio track (some apps reject silent uploads)")
+        errors.append("no audio track")
+    else:
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", "volumedetect", "-f", "null", "-"],
+                           capture_output=True, text=True)
+        m = re.search(r"mean_volume: (-?[0-9.]+) dB", r.stderr)
+        if m and float(m.group(1)) < -45:
+            errors.append("no music (audio is silent)")
     if path.stat().st_size > MAX_BYTES:
         errors.append("file over 250 MB")
     for i, frame in enumerate(_frames(path, dur)):

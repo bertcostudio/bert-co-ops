@@ -192,6 +192,26 @@ def create_post(channel_id: str, text: str, due_at_iso: str, asset_id: str, kind
     return res["post"]["id"]
 
 
+def edit_post_media(post_id: str, asset_id: str, kind: str, text: str, due_at_iso: str, channel_id: str,
+                    metadata: dict | None = None) -> str:
+    """Swaps the media on a queued post (keeps its time). Tries the smallest input the schema accepts."""
+    t = gql('{ __type(name: "EditPostInput") { inputFields { name type { kind name ofType { name } } } } }')["__type"]
+    fields = {f["name"]: f for f in (t or {}).get("inputFields") or []}
+    asset = {"video": {"id": asset_id}} if kind == "video" else {"image": {"id": asset_id}}
+    full = {"id": post_id, "postId": post_id, "text": text, "assets": [asset], "dueAt": due_at_iso,
+            "schedulingType": "automatic", "mode": "customScheduled", "channelId": channel_id}
+    if metadata:
+        full["metadata"] = metadata
+    inp = {k: v for k, v in full.items() if k in fields}
+    data = gql("""mutation($input: EditPostInput!) { editPost(input: $input) {
+                    __typename ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }""",
+               {"input": inp})
+    res = data["editPost"]
+    if "post" not in res:
+        raise RuntimeError(f"Buffer refused the edit ({sorted(fields)}): {res.get('message') or res}")
+    return res["post"]["id"]
+
+
 # ---------------------------------------------------------------- hosting on the store's Files CDN
 
 def host_on_shopify(path: Path, alt: str) -> tuple[str, str]:
