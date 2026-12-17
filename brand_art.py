@@ -46,6 +46,55 @@ def run(name: str, n: int) -> None:
         print("saved", path)
 
 
+LINE = [  # alberto's Berner brand line (Dec 17): permanent, never auto-published or retired
+    {"kind": "mug", "art": "print-connie-badge.png", "scale": 0.42, "slug": "connie-mug",
+     "title": "Connie the Wizard Berner Mug, Bernese Mountain Dog Coffee Mug",
+     "body": "<p>Meet Connie, our Bernese Mountain Dog and the official store manager of Bert &amp; Connie's. "
+             "Here she is in her purple wizard hat, on a glossy 11 oz mug with a colored handle and inside.</p>"
+             "<p>A cozy pick for Berner owners, dog moms and anyone who likes their coffee with a little magic.</p>"},
+    {"kind": "tee", "art": "print-connie-badge.png", "scale": 0.75, "slug": "connie-tee",
+     "title": "Connie the Wizard Berner Tee, Bernese Mountain Dog Shirt",
+     "body": "<p>Connie, our Bernese Mountain Dog and store manager, in her starry purple wizard hat. "
+             "Printed on a soft heavy cotton tee in classic colors.</p>"
+             "<p>Made for Berner people and anyone whose dog is a little bit magic.</p>"},
+    {"kind": "tee", "art": "print-berner-sitting.png", "scale": 0.6, "slug": "happy-berner-tee",
+     "title": "Happy Bernese Mountain Dog Tee, Berner Lover Shirt",
+     "body": "<p>A big, happy Bernese Mountain Dog sitting pretty, drawn in our own flat sticker style "
+             "with a little gold sparkle. Printed on a soft heavy cotton tee.</p>"
+             "<p>A gift for Berner owners, dog moms and dog dads.</p>"},
+]
+TAGS = ["Brand line", "Dog people", "bernese mountain dog", "berner gift", "berner mom", "dog lover gift",
+        "dog mom gift", "bernese gift", "dog owner gift", "berner", "cute dog", "pet lover gift"]
+
+
+def make_line() -> None:
+    """Create the 3 brand-line products as unpublished Printify drafts and save their mockups."""
+    cfg = pod.load_config()
+    pod.ensure_shop_id()
+    shop = os.environ["PRINTIFY_SHOP_ID"]
+    uploads = {}
+    for item in LINE:
+        if item["art"] not in uploads:
+            png = (OUT / item["art"]).read_bytes()
+            uploads[item["art"]] = pod.pf("POST", "/uploads/images.json", json={
+                "file_name": item["art"], "contents": base64.b64encode(png).decode()})["id"]
+        kind = item["kind"]
+        cfg["products"][kind]["scale"] = item["scale"]
+        listing = {"titles": {kind: item["title"]}, "tags": TAGS,
+                   "description_html": item["body"] + f"<p>{cfg['disclosure_line']}</p>"}
+        res = pod.create_product(cfg, kind, uploads[item["art"]], listing, None, shop=shop, publish=False,
+                                 phrase="")
+        print(item["slug"], res)
+        mock = pod.first_mockup_png(shop, res["product_id"])
+        if mock:
+            (OUT / f"mockup-{item['slug']}.jpg").write_bytes(mock)
+        pod.append_jsonl(OUT / "line.jsonl", {"slug": item["slug"], **res})
+
+
 if __name__ == "__main__":
-    for job in (sys.argv[1:] or list(JOBS)):
-        run(job, 2)
+    args = sys.argv[1:]
+    if args == ["line"]:
+        make_line()
+    else:
+        for job in (args or list(JOBS)):
+            run(job, 2)
