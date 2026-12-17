@@ -36,3 +36,7 @@ Canva AI 2.1 (Clipping Culture): only videos/images from Canva's official folder
 campaign page); add on-screen text explaining the new feature; for everyday creators or business
 audiences; no explicit content. TikTok/YouTube $2/1K, Instagram $1.50/1K (paid by follower country; under
 100 followers = lowest rate). Min $2, max $800 per clip. Tier-3 country views unpaid.
+Dune Awakening Wave 2 (Clip Farm): gameplay and trailer content from the brief folder. Caption must say
+"Now up to 50% off. Blood and Ice expansion free." (in the caption, not a comment), include #DuneAwakening
+#BloodAndIce, tag @Funcom on YouTube and @duneawakening on TikTok/Instagram. Needs 50%+ US/UK/CA/AU audience.
+$1.50/1K all platforms, min $2.25 ($3 YouTube), max $300 per clip.
