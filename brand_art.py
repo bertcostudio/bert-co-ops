@@ -49,7 +49,7 @@ def run(name: str, n: int) -> None:
 LINE = [  # alberto's Berner brand line (Dec 17): permanent, never auto-published or retired
     {"kind": "mug", "art": "print-connie-badge.png", "scale": 0.42, "slug": "connie-mug",
      "title": "Connie the Wizard Berner Mug, Bernese Mountain Dog Coffee Mug",
-     "body": "<p>Meet Connie, our Bernese Mountain Dog and the official store manager of Bert &amp; Connie's. "
+     "body": "<p>Meet Connie, our Bernese Mountain Dog and the store manager of Bert &amp; Connie's. "
              "Here she is in her purple wizard hat, on a glossy 11 oz mug with a colored handle and inside.</p>"
              "<p>A cozy pick for Berner owners, dog moms and anyone who likes their coffee with a little magic.</p>"},
     {"kind": "tee", "art": "print-connie-badge.png", "scale": 0.75, "slug": "connie-tee",
@@ -91,10 +91,29 @@ def make_line() -> None:
         pod.append_jsonl(OUT / "line.jsonl", {"slug": item["slug"], **res})
 
 
+def publish_line() -> None:
+    """After alberto's yes: push the current copy from LINE, then publish the drafts to Shopify."""
+    cfg = pod.load_config()
+    pod.ensure_shop_id()
+    shop = os.environ["PRINTIFY_SHOP_ID"]
+    made = {r["slug"]: r["product_id"] for r in pod.read_jsonl(OUT / "line.jsonl")}
+    for item in LINE:
+        pid = made[item["slug"]]
+        pod.pf("PUT", f"/shops/{shop}/products/{pid}.json", json={
+            "title": item["title"], "tags": TAGS,
+            "description": item["body"] + f"<p>{cfg['disclosure_line']}</p>"})
+        pod.pf("POST", f"/shops/{shop}/products/{pid}/publish.json",
+               json={"title": True, "description": True, "images": True, "variants": True,
+                     "tags": True, "keyFeatures": True, "shipping_template": True})
+        print("published", item["slug"], pid)
+
+
 if __name__ == "__main__":
     args = sys.argv[1:]
     if args == ["line"]:
         make_line()
+    elif args == ["publish-line"]:
+        publish_line()
     else:
         for job in (args or list(JOBS)):
             run(job, 2)
