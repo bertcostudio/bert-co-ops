@@ -30,3 +30,9 @@ timestamps. Never post an Opus export (watermark). Our clipper renders the final
 - Fiverr gig "Twitch/YouTube stream to vertical clips": draft `drafts/fiverr-clip-gig.md`. Goes live
   after the W-9 review clears, inside the 4-gig rotation.
 - Whop campaigns stay as the zero-outreach baseline (3 lined up in `drafts/tonight-owner-steps.md`).
+
+## Joined campaign rules (Dec 17)
+Canva AI 2.1 (Clipping Culture): only videos/images from Canva's official folder (Brief Google Doc on the
+campaign page); add on-screen text explaining the new feature; for everyday creators or business
+audiences; no explicit content. TikTok/YouTube $2/1K, Instagram $1.50/1K (paid by follower country; under
+100 followers = lowest rate). Min $2, max $800 per clip. Tier-3 country views unpaid.
