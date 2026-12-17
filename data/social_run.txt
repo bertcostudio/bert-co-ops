@@ -1,7 +1,4 @@
-pinterest Fri 21:00 UTC pin -> buffer 6b240263587a335829498d75
-pinterest Sat 04:30 UTC pin -> buffer 6b240265587a335829498d79
-pinterest Sat 15:30 UTC pin -> buffer 6b240267b3471151f1690c84
 [qc hold] pinterest Sat 21:00 pin: same caption already posted on this channel
 [qc hold] pinterest Sun 04:30 pin: same caption already posted on this channel
 [qc hold] pinterest Sun 15:30 pin: same caption already posted on this channel
-done: 3 item(s)
+done: 0 item(s)
