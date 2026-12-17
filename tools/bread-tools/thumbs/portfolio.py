@@ -65,7 +65,7 @@ def main():
             raw = Path(a.raw_dir) / f"{i:02d}.png"
             if not raw.exists():
                 print(f"missing {raw}"); continue
-            add_text(Image.open(raw), b["overlay_text"], b["text_side"]).save(final, quality=90, optimize=True)
+            add_text(Image.open(raw), b["overlay_text"], b["text_side"], valign=b.get("text_valign", "center")).save(final, quality=90, optimize=True)
             made.append((final, b)); continue
         used = month_spend(spend)
         if used + COST > cap:
@@ -74,13 +74,15 @@ def main():
                   f"Bold, vivid, high contrast, one clear focal subject on the left two thirds. "
                   f"Keep the {b['text_side']} third simple and uncluttered for a big title. "
                   "Absolutely no text, letters, numbers, logos, brand names or watermarks anywhere in the image. "
-                  "No real people or recognizable characters.")
+                  "No real people or recognizable characters. "
+                  "If a person or animal is in shot it must look like a real, unedited photo: real skin texture, "
+                  "natural fur, normal proportions, natural light, no 3D-render or cartoon look, no glossy plastic finish.")
         print(f"[{i}/{len(briefs)}] {b['video_title']}")
         raw = gemini_image(prompt, out / "_raw" / name, aspect_ratio="16:9")
         with spend.open("a") as f:
             f.write(json.dumps({"month": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m"), "service": "gemini",
                                 "kind": "thumbnail_portfolio", "usd": COST, "at": dt.datetime.now(dt.timezone.utc).isoformat()}) + "\n")
-        img = add_text(Image.open(raw), b["overlay_text"], b["text_side"])
+        img = add_text(Image.open(raw), b["overlay_text"], b["text_side"], valign=b.get("text_valign", "center"))
         img.save(final, quality=90, optimize=True)
         made.append((final, b))
 

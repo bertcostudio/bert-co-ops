@@ -64,7 +64,7 @@ def fit_font(draw, text, max_w, max_h, start=200):
     return ImageFont.truetype(str(FONT_BOLD), 30)
 
 
-def add_text(img: Image.Image, text: str, side: str = "right", color=(255, 230, 0)) -> Image.Image:
+def add_text(img: Image.Image, text: str, side: str = "right", color=(255, 230, 0), valign: str = "center") -> Image.Image:
     img = img.convert("RGB").resize(SIZE, Image.LANCZOS)
     if not text:
         return img
@@ -77,6 +77,8 @@ def add_text(img: Image.Image, text: str, side: str = "right", color=(255, 230, 
     l, t, r, b = d.multiline_textbbox((0, 0), txt, font=f, spacing=6, stroke_width=f.size // 12)
     x = 50 if side == "left" else SIZE[0] - (r - l) - 50
     y = (SIZE[1] - (b - t)) // 2 - t
+    if valign == "bottom":  # keep faces at the top clear
+        y = SIZE[1] - (b - t) - 70 - t
     # soft dark glow behind the text for contrast on busy backgrounds
     glow = Image.new("L", SIZE, 0)
     ImageDraw.Draw(glow).multiline_text((x, y), txt, font=f, fill=200, spacing=6, stroke_width=f.size // 6)
@@ -141,7 +143,9 @@ def main():
         else:
             prompt = (f"YouTube thumbnail background, 16:9. {c['scene']}. Style: {brief.get('style', 'bold, vivid')}. "
                       f"Keep the {c.get('text_side', 'right')} third of the frame simple and uncluttered for a title. "
-                      "Absolutely no text, letters, logos or watermarks in the image.")
+                      "Absolutely no text, letters, logos or watermarks in the image. "
+                      "People and animals must look like a real, unedited photo: real skin and fur texture, natural "
+                      "light, normal proportions, no 3D-render, cartoon or glossy plastic look.")
             if face:
                 prompt = ("Use the person in the attached photo as the main subject, keep their face recognisable "
                           "with an expressive, exaggerated emotion. " + prompt)

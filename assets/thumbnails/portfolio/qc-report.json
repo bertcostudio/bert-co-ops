@@ -16,9 +16,12 @@
   {
     "item": "03-i-did-100-push-ups-every-day-f.jpg",
     "fail": [],
-    "warn": [],
+    "warn": [
+      "dull colours (58)",
+      "person or animal in shot: a human must confirm it doesn't look obviously AI (plastic skin, glossy fur, cartoon face)"
+    ],
     "ok": [],
-    "status": "PASS"
+    "status": "WARN"
   },
   {
     "item": "04-is-this-20-keyboard-actually-g.jpg",
@@ -65,8 +68,10 @@
   {
     "item": "10-my-dog-tested-100-dog-toys.jpg",
     "fail": [],
-    "warn": [],
+    "warn": [
+      "person or animal in shot: a human must confirm it doesn't look obviously AI (plastic skin, glossy fur, cartoon face)"
+    ],
     "ok": [],
-    "status": "PASS"
+    "status": "WARN"
   }
 ]

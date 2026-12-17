@@ -15,3 +15,7 @@ the best 10.
 - 2026-12-17 Designer: 10 backgrounds made free in the Gemini app (no API spend), text added with
   thumb.py (Anton font), all 1280x720 JPG under 300 KB. QA (qa/qc.py): 10 pass, 0 warn, 0 fail. Files and
   portfolio-grid.jpg in assets/thumbnails/portfolio/. Gate: alberto picks the gig gallery (recommend all 10).
+- 2026-12-17 alberto: pets and fitness looked too obviously AI. Redone as realistic photos (real skin and fur,
+  natural light); fitness title moved to the bottom so it clears the face. QC now has an "obvious AI look"
+  check (Gemini score; fails at 6+, or 5+ with a person/animal) and, offline, asks a human to confirm any
+  shot with a person or animal. Prompts in thumb.py/portfolio.py now demand a real-photo look for living subjects.

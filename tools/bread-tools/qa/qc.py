@@ -164,6 +164,21 @@ def qc_clips(folder: Path, a) -> Report:
 
 # ---------------- thumbnails ----------------
 
+LIVING = ("man", "woman", "person", "people", "kid", "child", "face", "guy", "girl", "boy", "chef", "athlete",
+          "dog", "cat", "puppy", "kitten", "pet", "animal", "bird", "horse")
+
+
+def ai_look(img: Path) -> dict:
+    """How obviously AI-made does it look to a normal viewer? alberto (Dec 17): people and pets
+    that look plastic, glossy or cartoonish fail."""
+    v = gemini_json(
+        "Rate how obviously AI-generated this image looks to an ordinary YouTube viewer, 1 (looks like a real "
+        "photo or a deliberate pro design) to 10 (screams AI). Look hardest at people and animals: plastic or "
+        "waxy skin, glossy over-smooth fur, cartoon or 3D-render faces on a 'photo', giant eyes, perfect "
+        "symmetry, rim-light glow everywhere, extra or fused fingers, melted objects. "
+        'Return JSON {"score": int, "tells": [short strings]}.', images=[img])
+    return v[0] if isinstance(v, list) else v
+
 def ai_visual(img: Path, what: str) -> list[str]:
     v = gemini_json(
         f"You are a strict quality reviewer for {what}. List only real problems: misspelled or garbled text, "
@@ -201,11 +216,23 @@ def qc_thumbs(folder: Path, a) -> Report:
         text = (report.get(p.name, {}).get("concept") or {}).get("text", "")
         if len(text.split()) > 4:
             r["fail"].append(f"overlay text has {len(text.split())} words (max 4)")
+        scene = json.dumps(report.get(p.name, {})).lower()
+        living = any(f" {w}" in scene or f"{w} " in scene for w in LIVING)
         if have_gemini() and not a.no_ai:
             try:
                 r["warn"] += [f"AI: {x}" for x in ai_visual(p, "YouTube thumbnails")]
+                look = ai_look(p)
+                score = int(look.get("score", 0))
+                tells = ", ".join(look.get("tells", [])[:4])
+                if score >= 6 or (living and score >= 5):
+                    r["fail"].append(f"looks obviously AI ({score}/10): {tells}. Regenerate as a real photo.")
+                elif score >= 4:
+                    r["warn"].append(f"a bit AI-looking ({score}/10): {tells}")
             except Exception as e:
                 r["warn"].append(f"AI review failed: {e}")
+        elif living:
+            r["warn"].append("person or animal in shot: a human must confirm it doesn't look obviously AI "
+                             "(plastic skin, glossy fur, cartoon face)")
     return rep
 
 
