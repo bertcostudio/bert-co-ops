@@ -1,4 +1,4 @@
-# Status (updated 2026-12-17 morning run; every run updates this)
+# Status (updated 2026-12-18 morning run; every run updates this)
 
 Money: $0 sales so far. Spent: domain $17, Shopify trial $1, Gemini prepaid $5 (used ~$0.48 this month).
 
@@ -12,7 +12,7 @@ Money: $0 sales so far. Spent: domain $17, Shopify trial $1, Gemini prepaid $5 (
 | 6 Clipping | 3 | Whop "Bert Co." ready; 3 campaigns shortlisted; clip accounts not made. | T004: alberto approves campaigns one at a time. |
 | Social | - | Buffer posting live: TikTok, Instagram, Pinterest (FB via IG share). | Weekly batch Sundays. |
 
-Pipelines: nightly build now has a 5:07 AM PT retry (Claude 5-hour limit hit Dec 17). Last morning report: reports/2026-12-17.md.
+Pipelines: nightly build now has a 5:07 AM PT retry (Claude 5-hour limit hit Dec 17). Last morning report: reports/2026-12-18.md. Support inbox job live (app password set Dec 17).
 
 Blocked on alberto (one at a time): Gmail app password for support drafts (parked: passkey issue);
 Shopify Dev Dashboard app for SHOPIFY_CLIENT_ID/SECRET.
