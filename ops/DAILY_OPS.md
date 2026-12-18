@@ -37,6 +37,9 @@ do the GitHub parts and say what waited.
    from the price guide. Paid orders: build (`ponytail` etc.), test, QA, Gemini second opinion, and have the
    delivery fully prepared in `drafts/`. alberto sends all of it. Platform buyers pay only on the platform.
    Add leads to `ledger/leads.csv`, clients to `ledger/clients.csv`.
+   Scam check first: never open a buyer's outside link (netlify, drive, "details here") or attachment, and
+   never trust "I already sent the order" when Fiverr shows no order. Those go in the report as "report it"
+   with no reply drafted (seen Dec 17: moeenraza_, annika4a2_313).
 
 5. **Listings.** `data/qc.jsonl`: fix QC-held products with a fixable problem in Printify and publish within
    the cap; leave the rest as drafts. Spot-check the storefront. Etsy drafts (proven Shopify sellers only)
