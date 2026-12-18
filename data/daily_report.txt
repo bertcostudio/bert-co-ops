@@ -1,8 +1,8 @@
-Last 7 days: {'blocked_gemini_quota': 5, 'qc_failed': 9, 'rejected': 1, 'published': 2, 'published_draft': 3, 'etsy_draft': 2}
-Live products (log): 7 / cap 200
-Spend this month: gemini $0.48, claude $0.45
-Support last 7 days: {}
-QC last 7 days: 6 passed, 13 held back as drafts
+Last 7 days: {'blocked_gemini_quota': 5, 'qc_failed': 10, 'rejected': 1, 'published': 4, 'published_draft': 3, 'etsy_draft': 2}
+Live products (log): 11 / cap 200
+Spend this month: gemini $0.75, claude $0.70
+Support last 7 days: {'spam': 9}
+QC last 7 days: 11 passed, 16 held back as drafts
   QC held: Corgi Line Art Mug, Minimalist Corgi Coffee Mug, Corgi Lover Gift: mockup: Design is off-center, shifted to the left side of the mug; mockup: The left ear is cut off or clipped at the mug's left edge; mockup: The tail is close to the right edge, so the art looks crowded and unbalanced
   QC held: Just One More Chapter Mug, Book Lover Coffee Mug, Reading Gift: description is missing the AI and production-partner line; mockup: Text 'Just One More Chapter' is placed too close to the rim and touches or runs into the top edge of the printable area; mockup: Text is wider than the mug body and appears clipped at the left and right edges ('J' and 'r')
   QC held: Easily Distracted by Birds Tee, Retro Birding Shirt, Bird Lover Gift: description is missing the AI and production-partner line (ends: ...", Printify. Design created with AI assistance and reviewed by a person at Bert & Connie's.")
