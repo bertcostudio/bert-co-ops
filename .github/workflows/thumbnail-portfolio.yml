@@ -1,0 +1,29 @@
+name: thumbnail-portfolio
+# Queue task T001: makes the 10 portfolio thumbnails with Gemini (counts against the $5/month cap
+# in data/spend.jsonl) and commits them to assets/thumbnails/portfolio/. Run by hand only.
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: { group: pod, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install google-genai pillow numpy imagehash pyyaml
+      - run: python tools/bread-tools/thumbs/portfolio.py --out assets/thumbnails/portfolio
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_IMAGE_MODEL: gemini-2.5-flash-image
+      - name: Save thumbnails and spend ledger
+        if: always()
+        run: |
+          git config user.name "pod-bot"
+          git config user.email "pod-bot@users.noreply.github.com"
+          git add assets/thumbnails data/spend.jsonl
+          git diff --cached --quiet || git commit -m "thumbnail portfolio $(date -u +%F)"
+          git pull --rebase && git push

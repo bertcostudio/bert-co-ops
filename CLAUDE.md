@@ -132,6 +132,8 @@ Price guides marked est. are estimates to check against real orders.
 3. alberto picks and polishes the best one, then sends the delivery.
 4. Before launch, build 10 portfolio pieces (queue task T001).
 - Done: 1280x720, under 2 MB, readable at phone size, 5 words or fewer, one focal point, matches the brief.
+  People and animals must look like real photos, never obviously AI (plastic skin, glossy fur, cartoon faces);
+  QC fails anything that does (alberto, Dec 17).
 - Faces only from photos the client supplies with permission. No celebrity faces, no misleading clickbait.
 
 ### 5. 2D game assets
@@ -146,14 +148,18 @@ Price guides marked est. are estimates to check against real orders.
 ### 6. Clipping
 1. Scout finds paid clipping campaigns (Whop Content Rewards) or streamers with written permission. alberto
    approves each one.
-2. Clipper pulls the VOD, finds 20-60 second moments, cuts 9:16, adds captions and a hook in the first 2
-   seconds (runs on alberto's PC; the cloud container can't reach YouTube).
+2. Clipper pulls the VOD and its chat replay, finds 20-60 second moments (chat spikes first via
+   `chat_spikes.py`, then the transcript; Opus Clip free tier only as a second opinion, never its exports),
+   cuts 9:16, adds captions and a hook in the first 2 seconds (runs on alberto's PC; the cloud container
+   can't reach YouTube or Twitch). Scout picks streamers from TwitchTracker-style stats by hand.
 3. QA checks the campaign's rules; Writer queues posts in Buffer for TikTok and Reels.
 4. Reporter logs views per campaign for payout (`ledger/campaigns.csv`).
 - Done: accurate captions, streamer credited, campaign tags and rules met, no dead air at the start.
 - Cap: 3 clip posts per account a day. Clips go on separate clip accounts, never the brand accounts
   (not created yet; alberto makes accounts).
 - Add real editing or commentary; YouTube stops monetizing generic, repetitive content.
+- Better-paying offers to test (Whop pays ~$1-3/1K): monthly clipping retainers for small streamers and a
+  Fiverr clip-editing gig (`drafts/`). alberto approves every streamer before contact and sends every pitch.
 
 ## 5. Tools and how far agents may act
 
@@ -398,6 +404,11 @@ run nightly only. Claude plan: Pro, $20/month, with tight usage limits, so keep 
   Added the rule to section 11, `research/winners-playbook.md`, `data/winners.yaml` (pod.py takes proven rows
   first for half of daily ideas), two niches (introvert-humor, cozy-fantasy). IP line unchanged: no copying or
   light edits of a specific design, image, text or video; lookalike QA stays.
+- 2026-12-17 alberto (call): don't rely on Gemini alone for clipping. Added chat-spike moment finding,
+  TwitchTracker-style streamer picking, Opus Clip free tier as a second opinion (paid plans need his yes),
+  and retainer/Fiverr clip offers to lane 6.
+- 2026-12-17 alberto: thumbnails with people or pets must not look obviously AI; added to lane 4 done
+  check and thumbnail QC.
 - 2026-12-17 alberto: delete browser tab groups once the work in them is done; they clutter his toolbar.
 - 2026-12-17 alberto: no generated music unless he vets it; use popular free audio (Pixabay tracks, commercial
   use OK). TikTok/IG captions: no URLs (not clickable), "link in our bio" instead; store link in every bio.

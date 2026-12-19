@@ -1,0 +1,146 @@
+[
+  {
+    "file": "assets/thumbnails/portfolio/01-i-built-a-sky-castle-in-100-da.jpg",
+    "concept": {
+      "text": "100 DAYS",
+      "scene": "a huge stone castle on a floating island at golden sunset, tiny blocky builder character waving from the gate, waterfalls pouring off the island, epic sense of scale"
+    },
+    "title": "I Built a Sky Castle in 100 Days",
+    "niche": "gaming"
+  },
+  {
+    "file": "assets/thumbnails/portfolio/02-the-5-minute-ramen-upgrade.jpg",
+    "concept": {
+      "text": "5 MIN RAMEN",
+      "scene": "overhead close-up of a steaming bowl of upgraded instant ramen with a jammy soft egg, green onions and chili oil on a dark slate table, chopsticks lifting noodles, steam backlit"
+    },
+    "title": "The 5-Minute Ramen Upgrade",
+    "niche": "cooking"
+  },
+  {
+    "file": "assets/thumbnails/portfolio/03-i-did-100-push-ups-every-day-f.jpg",
+    "concept": {
+      "text": "DAY 30",
+      "scene": "Real documentary photo: an ordinary adult man mid push-up on a rubber mat in a small garage gym, natural daylight, real skin texture"
+    },
+    "title": "I Did 100 Push-Ups Every Day for 30 Days",
+    "niche": "fitness"
+  },
+  {
+    "file": "assets/thumbnails/portfolio/04-is-this-20-keyboard-actually-g.jpg",
+    "concept": {
+      "text": "$20?!",
+      "scene": "a glowing unbranded mechanical keyboard with rainbow backlight floating at an angle on a dark gradient, a few keycaps popping off in the air, product-shot lighting"
+    },
+    "title": "Is This $20 Keyboard Actually Good?",
+    "niche": "tech review"
+  },
+  {
+    "file": "assets/thumbnails/portfolio/05-how-i-save-500-every-month.jpg",
+    "concept": {
+      "text": "SAVE $500",
+      "scene": "a cute ceramic piggy bank overflowing with gold coins and dollar bills, coins mid-air, bright green background, crisp studio lighting"
+    },
+    "title": "How I Save $500 Every Month",
+    "niche": "personal finance"
+  },
+  {
+    "file": "assets/thumbnails/portfolio/06-the-hidden-beach-nobody-visits.jpg",
+    "concept": {
+      "text": "SECRET BEACH",
+      "scene": "aerial view of a tiny turquoise cove hidden between tall cliffs, white sand, one small boat, crystal clear water, vivid saturated colors"
+    },
+    "title": "The Hidden Beach Nobody Visits",
+    "niche": "travel"
+  },
+  {
+    "file": "assets/thumbnails/portfolio/07-i-restored-a-5-thrift-store-ch.jpg",
+    "concept": {
+      "text": "$5 CHAIR",
+      "scene": "split image of the same wooden armchair: left side old, scratched and faded, right side restored with glossy wood and bright teal upholstery, workshop background"
+    },
+    "title": "I Restored a $5 Thrift Store Chair",
+    "niche": "DIY"
+  },
+  {
+    "file": "assets/thumbnails/portfolio/08-black-holes-explained-in-60-se.jpg",
+    "concept": {
+      "text": "60 SECONDS",
+      "scene": "a glowing black hole with a bright orange accretion disk bending starlight in deep space, cinematic, high contrast"
+    },
+    "title": "Black Holes Explained in 60 Seconds",
+    "niche": "science education"
+  },
+  {
+    "file": "assets/thumbnails/portfolio/09-growing-50-lbs-of-tomatoes-on-.jpg",
+    "concept": {
+      "text": "50 LBS",
+      "scene": "a small apartment balcony overflowing with tomato plants heavy with ripe red tomatoes, a city skyline behind, warm morning light"
+    },
+    "title": "Growing 50 lbs of Tomatoes on a Tiny Balcony",
+    "niche": "gardening"
+  },
+  {
+    "file": "assets/thumbnails/portfolio/10-my-dog-tested-100-dog-toys.jpg",
+    "concept": {
+      "text": "100 TOYS",
+      "scene": "Real candid photo: a scruffy mixed-breed dog lying on a living-room rug among a pile of worn dog toys, natural window light, real fur"
+    },
+    "title": "My Dog Tested 100 Dog Toys",
+    "niche": "pets"
+  },
+  {
+    "file": "assets/thumbnails/portfolio/11-is-your-bank-quietly-charging-.jpg",
+    "concept": {
+      "text": "HIDDEN FEES?",
+      "scene": "Real photo: skeptical young woman with a bank statement against a dark navy wall"
+    },
+    "title": "Is Your Bank Quietly Charging You Fees?",
+    "niche": "finance"
+  },
+  {
+    "file": "assets/thumbnails/portfolio/12-200-laptop-vs-2-000-laptop.jpg",
+    "concept": {
+      "text": "$200 VS $2,000",
+      "scene": "Real product photo: cheap gray laptop beside a thin silver laptop on a navy desk, no logos"
+    },
+    "title": "$200 Laptop vs $2,000 Laptop",
+    "niche": "tech review"
+  },
+  {
+    "file": "assets/thumbnails/portfolio/13-i-finally-beat-the-hardest-lev.jpg",
+    "concept": {
+      "text": "NO WAY",
+      "scene": "Real photo: shocked young gamer in a headset, face lit by blue monitor glow"
+    },
+    "title": "I Finally Beat the Hardest Level",
+    "niche": "gaming"
+  },
+  {
+    "file": "assets/thumbnails/portfolio/14-i-tried-cooking-breakfast-blin.jpg",
+    "concept": {
+      "text": "I RUINED IT",
+      "scene": "Real candid photo: flour-covered man laughing at a smoking pan in a messy kitchen"
+    },
+    "title": "I Tried Cooking Breakfast Blindfolded",
+    "niche": "cooking"
+  },
+  {
+    "file": "assets/thumbnails/portfolio/15-we-bought-our-first-house-at-2.jpg",
+    "concept": {
+      "text": "WE DID IT",
+      "scene": "Real candid photo: teary happy couple holding up a house key on their porch at dusk"
+    },
+    "title": "We Bought Our First House at 28",
+    "niche": "finance vlog"
+  },
+  {
+    "file": "assets/thumbnails/portfolio/16-why-i-quit-my-job-to-travel-fo.jpg",
+    "concept": {
+      "text": "\"I QUIT\"",
+      "scene": "Real candid photo: relaxed man on a train at golden hour, mountains outside"
+    },
+    "title": "Why I Quit My Job to Travel for a Year",
+    "niche": "travel vlog"
+  }
+]

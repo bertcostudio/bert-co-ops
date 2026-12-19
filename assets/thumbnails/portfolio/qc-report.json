@@ -1,0 +1,129 @@
+[
+  {
+    "item": "01-i-built-a-sky-castle-in-100-da.jpg",
+    "fail": [],
+    "warn": [],
+    "ok": [],
+    "status": "PASS"
+  },
+  {
+    "item": "02-the-5-minute-ramen-upgrade.jpg",
+    "fail": [],
+    "warn": [],
+    "ok": [],
+    "status": "PASS"
+  },
+  {
+    "item": "03-i-did-100-push-ups-every-day-f.jpg",
+    "fail": [],
+    "warn": [
+      "dull colours (58)",
+      "person or animal in shot: a human must confirm it doesn't look obviously AI (plastic skin, glossy fur, cartoon face)"
+    ],
+    "ok": [],
+    "status": "WARN"
+  },
+  {
+    "item": "04-is-this-20-keyboard-actually-g.jpg",
+    "fail": [],
+    "warn": [],
+    "ok": [],
+    "status": "PASS"
+  },
+  {
+    "item": "05-how-i-save-500-every-month.jpg",
+    "fail": [],
+    "warn": [],
+    "ok": [],
+    "status": "PASS"
+  },
+  {
+    "item": "06-the-hidden-beach-nobody-visits.jpg",
+    "fail": [],
+    "warn": [],
+    "ok": [],
+    "status": "PASS"
+  },
+  {
+    "item": "07-i-restored-a-5-thrift-store-ch.jpg",
+    "fail": [],
+    "warn": [],
+    "ok": [],
+    "status": "PASS"
+  },
+  {
+    "item": "08-black-holes-explained-in-60-se.jpg",
+    "fail": [],
+    "warn": [],
+    "ok": [],
+    "status": "PASS"
+  },
+  {
+    "item": "09-growing-50-lbs-of-tomatoes-on-.jpg",
+    "fail": [],
+    "warn": [],
+    "ok": [],
+    "status": "PASS"
+  },
+  {
+    "item": "10-my-dog-tested-100-dog-toys.jpg",
+    "fail": [],
+    "warn": [
+      "person or animal in shot: a human must confirm it doesn't look obviously AI (plastic skin, glossy fur, cartoon face)"
+    ],
+    "ok": [],
+    "status": "WARN"
+  },
+  {
+    "item": "11-is-your-bank-quietly-charging-.jpg",
+    "fail": [],
+    "warn": [
+      "person or animal in shot: a human must confirm it doesn't look obviously AI (plastic skin, glossy fur, cartoon face)"
+    ],
+    "ok": [],
+    "status": "WARN"
+  },
+  {
+    "item": "12-200-laptop-vs-2-000-laptop.jpg",
+    "fail": [],
+    "warn": [],
+    "ok": [],
+    "status": "PASS"
+  },
+  {
+    "item": "13-i-finally-beat-the-hardest-lev.jpg",
+    "fail": [],
+    "warn": [
+      "person or animal in shot: a human must confirm it doesn't look obviously AI (plastic skin, glossy fur, cartoon face)"
+    ],
+    "ok": [],
+    "status": "WARN"
+  },
+  {
+    "item": "14-i-tried-cooking-breakfast-blin.jpg",
+    "fail": [],
+    "warn": [
+      "person or animal in shot: a human must confirm it doesn't look obviously AI (plastic skin, glossy fur, cartoon face)"
+    ],
+    "ok": [],
+    "status": "WARN"
+  },
+  {
+    "item": "15-we-bought-our-first-house-at-2.jpg",
+    "fail": [],
+    "warn": [
+      "person or animal in shot: a human must confirm it doesn't look obviously AI (plastic skin, glossy fur, cartoon face)"
+    ],
+    "ok": [],
+    "status": "WARN"
+  },
+  {
+    "item": "16-why-i-quit-my-job-to-travel-fo.jpg",
+    "fail": [],
+    "warn": [
+      "person or animal in shot: a human must confirm it doesn't look obviously AI (plastic skin, glossy fur, cartoon face)"
+    ],
+    "ok": [],
+    "status": "WARN"
+  }
+]
